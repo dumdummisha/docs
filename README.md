@@ -9,7 +9,7 @@ Misha is a Mac app that answers routine Slack questions through your own Slack a
 - **Got a reply from someone's clone?** Read [Talking with a clone](https://docs.dumdummisha.ai/understand/slack).
 - **Deciding whether to try it?** Start at [Try it](https://docs.dumdummisha.ai/start/try).
 - **Setting up your own?** Follow [Get started](https://docs.dumdummisha.ai/start/get-started), then [Make it yours](https://docs.dumdummisha.ai/use/make-it-yours) and [Put Misha to work](https://docs.dumdummisha.ai/use/workflows).
-- **Checking how it works?** Read [How Misha works](https://docs.dumdummisha.ai/understand/how-it-works) and [Privacy and security](https://docs.dumdummisha.ai/privacy).
+- **Checking how it works?** Read [How Misha works](https://docs.dumdummisha.ai/understand/how-it-works), [Privacy and security](https://docs.dumdummisha.ai/privacy) and the [Terms of use](https://docs.dumdummisha.ai/terms).
 - **Fixing or adding to the docs?** See [Contributing](#contributing).
 
 **Status:** invite only. Ask for an invite on [dumdummisha.ai](https://dumdummisha.ai), then download the app from [the latest release](https://github.com/dumdummisha/desktop-downloads/releases/latest).

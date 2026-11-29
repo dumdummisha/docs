@@ -24,7 +24,7 @@ The Mac has to be awake, with the browser open and Slack signed in. Messages fro
 
 ## Slack without a Slack app {#without-a-slack-app}
 
-Misha has no Slack app, bot user or token of its own, so there is nothing for a workspace admin to approve, and in Slack its posts are yours. Your Slack session token stays in your Slack tab: only the extension's code inside that page uses it, sends it only to Slack and never passes it to the app ([where Slack's credentials go](/reference/permissions#where-slack-credentials-go)). The extension writes nothing in your Slack page, so the clone's calls start and extend no Slack activity session ([Slack identity](/privacy#slack-identity)).
+Misha has no Slack app, bot user or token of its own, so there is nothing for a workspace admin to approve, and in Slack its posts are yours. Your Slack session token stays in your Slack tab: only the extension's code inside that page uses it, sends it only to Slack and never passes it to the app ([where Slack's credentials go](/reference/permissions#where-slack-credentials-go)). The clone's calls carry the Slack activity session your own use of the tab has open, if any, and start or extend none of their own: the extension writes nothing to your Slack page's storage ([Slack identity](/privacy#slack-identity)).
 
 Misha depends on how Slack's web client works today, so a change there can stop it hearing or posting until the extension is updated. There is no promised repair time.
 
@@ -68,7 +68,7 @@ The app enforces this, not the clone's instructions. It sends only what matches 
 - **Who may ask for work**, **Channels I watch**, **Who I ignore** and **Repositories** decide who the clone answers, who can start work and which code it reads ([Make it yours](/use/make-it-yours)).
 - **Routines** are your standing instructions for work. They grant nothing: access stays in your settings, and a colleague's message can't change them.
 - **Extensions** is where you add and remove the services Misha may use.
-- **Your own Claude Code or OpenCode session** on the Mac reaches Misha too, and it's the place to ask for a change: in plain words, or with the setup command, and Misha makes it with the same checks as the window. The clone in Slack changes none of its settings and, asked in your self-DM, tells you to ask there ([Settings and commands](/reference/settings)).
+- **Your own Claude Code or OpenCode session** on the Mac reaches Misha too, and it's the place to ask for a change: in plain words, or with the setup command, and Misha makes it with the same checks as the window. The clone in Slack changes none of its settings and, asked in your self-DM, gives you the self-DM command when there is one and tells you to ask there ([Settings and commands](/reference/settings)).
 
 Misha also installs its tools, skills and commands into your own Claude Code and OpenCode, and moves aside any file of yours where it writes ([What Misha changes on your Mac](/start/get-started#before-you-install)).
 

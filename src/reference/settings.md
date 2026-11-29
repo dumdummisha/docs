@@ -7,7 +7,7 @@ next: false
 
 # Settings and commands
 
-Most settings are in the Misha window, on **Settings**, with connectors and programs in the **Catalogue** on **Extensions**. Some also have an exact Slack command that you type in your self-DM (your direct message to yourself in Slack), and colleagues have two commands of their own. To choose settings the first time, follow [Make it yours](/use/make-it-yours). The tables describe the desktop app at the version named in the footer.
+Most settings are in the Misha window, on **Settings**, with connectors and programs in the **Catalogue** on **Extensions**. Some also have an exact Slack command that you type in your self-DM (your direct message to yourself in Slack), and colleagues have two commands of their own. Every change the tables below list for the window can also be made from the terminal: in your own Claude Code or OpenCode session on the Mac where Misha runs, ask in plain words and Misha makes the change with the same checks as the window (the **Setup tool** column). Apart from those exact commands, nothing you write to the clone in Slack changes a setting. To choose settings the first time, follow [Make it yours](/use/make-it-yours). The tables describe the desktop app at the version named in the footer.
 
 ## Common changes {#recipes}
 
@@ -24,7 +24,7 @@ Each row names the control in the Misha window, where the sidebar is the window'
 | Keep the clone from answering others in a thread or a DM conversation. | None | `:misha: hands off`<br>You, with the icon, in the conversation or thread it is for, not your self-DM | None |
 | A colleague has the clone answer them only when they call it. | None | `soft-ignore me`<br>A colleague, in a one-to-one DM with you | None |
 
-**None** in the Slack column means no command exists: typing "stop allowing Emma" in your self-DM is ordinary conversation and changes nothing. [Control and maintain Misha](/operate/manage) explains what Pause stops and what it can't.
+**None** in the Slack column means no command exists: typing "stop allowing Emma" in your self-DM is ordinary conversation and changes nothing. The clone is instructed to answer such a request by saying that Misha makes the change when you ask in your own Claude Code or OpenCode session on the Mac where Misha runs, or in the window. For a change that has a command, it gives you the command first. [Control and maintain Misha](/operate/manage) explains what Pause stops and what it can't.
 
 ## Slack commands {#commands}
 
@@ -91,7 +91,7 @@ These work only in a one-to-one DM with you, never in a group DM or channel. Som
 | `connectors` | The connectors you added from the Catalogue, which Misha loads everywhere while they are added and nowhere once removed. | Handoff compaction. | Each one of `atlassian`, `aws`, `browser`, `compaction`, `figma`, `fireflies`, `google` |
 | `programs` | The programs you added from the Catalogue for Extensions to check: `opencode`, shown as GPT, and `github`, the GitHub CLI. Adding one grants nothing and withholds nothing. | None, except `opencode` when the window creates the settings on OpenCode signed in to OpenAI. | Each one of `opencode`, `github` |
 | `requireApproval` | Whether everything Misha would do in Slack, and new work a message would start, waits for your OK on Home. | On for a new account. Settings saved before approvals existed got it off; settings saved with the two earlier switches got it on if either was on. |  |
-| `shouldShowUncheckedRequests` | Whether Home also shows the kinds of Slack request Misha hasn't been able to check yet. For whoever maintains Misha. | Off. |  |
+| `shouldShowUncheckedRequests` | Whether Home shows Misha's checks with Slack: each kind of request Misha sends that's unlike your Slack page's, and each kind your Slack page hasn't sent yet. For whoever maintains Misha. | Off. |  |
 | `compactAtTokens` | How many tokens the clone's session grows to before it is compacted. On OpenCode it must be below the model's input limit. | Empty, so 750000 tokens on Claude Code, and OpenCode's own threshold there. | Whole number; at least 1 token |
 | `runtime` | The runtime the clone runs on. Switching to the other one starts a new session there; the settings, notes and routines stay. | Claude Code. | One of Claude Code, OpenCode |
 | `models` | For each runtime, the model and effort the clone thinks with there, from the models that runtime offers. A change takes effect on the next message, in the same session. | Empty for each, so claude-opus-5-5 at high on Claude Code and openai/gpt-6-astra at medium on OpenCode. |  |
@@ -123,7 +123,7 @@ Every change, in the columns [Common changes](#recipes) explains. The window and
 | Add or remove a connector. | Extensions › Catalogue › **Add** or **Remove** (On each connector's card.) | None | `misha_apply_setting` |
 | Add or remove GPT or the GitHub CLI for Extensions to check. | Extensions › Catalogue › **Add** or **Remove** | None | `misha_apply_setting` |
 | Turn the approval switch on or off. | Settings › **Require my approval** | None | `misha_apply_setting` |
-| Show the Slack requests not checked yet on Home, or stop. | Settings › For whoever maintains me › **Show requests not checked yet** | None | `misha_apply_setting` |
+| Show Misha's checks with Slack on Home, or stop. | Settings › For whoever maintains me › **Show my checks with Slack** | None | `misha_apply_setting` |
 | Change when the clone's session is compacted, or go back to the default. | Settings › My conversation › When I tidy my conversation › **Save** | None | `misha_apply_setting` |
 | Switch the runtime the clone runs on, which starts a new session there. | Settings › What I think with › What I run on › **OpenCode** or **Claude Code** (Then Switch to it in the dialog it opens.) | `use claude code`<br>You, in your self-DM<br>`use opencode`<br>You, in your self-DM | `misha_apply_setting` |
 | Change the selected runtime's model and effort, or go back to its default. | Settings › What I think with › **Save** (After picking a model and its effort from those it offers, or Default.) | None | `misha_apply_setting` |

@@ -60,7 +60,7 @@ A change takes effect as the same change in the window does ([When a change take
 | `set-approval` | `isRequired` | Turns **Require my approval** on or off. It counts from the next thing Misha starts or sends. |
 | `set-connector` | `connector`, `isOn` | Adds or removes a connector, as **Add** and **Remove** in the Catalogue do. |
 | `set-program` | `program`: `opencode` (GPT) or `github`, `isOn` | Adds or removes a program for Extensions to check. It grants nothing. |
-| `set-unchecked-requests` | `isShown` | Whether Home also shows the Slack requests not checked yet. |
+| `set-unchecked-requests` | `isShown` | Whether Home shows Misha's checks with Slack, **Show my checks with Slack** in the window. |
 | `describe` | None | Changes nothing. |
 
 People and channels are named by their Slack ids, which your Slack tools in the same session can find. The colleagues' commands, `hands off`, `hands on`, `pause` and `resume` aren't settings changes here: pause with `misha_pause` and `misha_resume`, and send the others in Slack.

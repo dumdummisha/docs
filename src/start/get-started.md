@@ -13,6 +13,8 @@ next:
 
 ::: info Set up in the window, or from your own agent
 This page walks through setup in Misha's window, which gets you familiar with the app before you start automating. Misha also has an automated setup: once Misha is open, it installs [MCP tools](/reference/tools) in your own Claude Code and OpenCode that check and configure it, and `/misha-core:misha-setup` in Claude Code (`/misha-core/misha-setup` in OpenCode) goes through setup with you using them. A session already open before Misha first ran sees them after a restart. The clone is instructed to add the command, in its own words, to its first answer to you in your self-DM.
+
+After setup, your own Claude Code or OpenCode session is where you reach Misha for a change: ask in plain words, such as "link the folder /Volumes/Code/shop-backend", and Misha makes it with the same checks as the window. The clone in Slack changes none of its settings: asked in your self-DM, it gives you the self-DM command when there is one and tells you to ask there.
 :::
 
 Getting to your clone's first answer takes a download, your invite key, two steps in Misha's window, then a hi in Slack that you approve on Home.
@@ -37,8 +39,10 @@ The browser part adds the Misha Browser extension and the helper that connects i
 ## Download and install {#download}
 
 1. Download `Misha-<version>-darwin-arm64.zip` from [the latest release](https://github.com/dumdummisha/desktop-downloads/releases/latest). The release lists the ZIP's SHA-256: to check your download, run `shasum -a 256` on the file in Terminal and compare.
-2. Open the ZIP, and move `Misha.app` to your Applications folder before you open it. Misha writes the app's location into Claude Code and OpenCode, so put it where it will stay.
+2. Open the ZIP, and move `Misha.app` to your Applications folder (`/Applications`) before you open it. Misha runs only from there, because it writes the app's location into Claude Code and OpenCode.
 3. Open Misha. The first time, macOS says that "Misha" is an app downloaded from the Internet and asks whether you're sure you want to open it. Click **Open**. Misha is signed with an Apple Developer ID and notarized by Apple, so after this it opens normally.
+
+Opened from anywhere else, such as your Downloads folder or `~/Applications`, Misha first asks "Move to Applications folder?" and sets up nothing until you answer: no menu bar icon, no update check and nothing in `~/.misha`. **Move to Applications Folder** copies it into `/Applications`, replacing an older copy there that isn't running, and opens it from there; **Quit** quits. When it can't move itself, it says "Misha couldn't move itself", with the reason when there is one, and "Drag Misha to your Applications folder in Finder, then open it there.", then quits.
 
 Misha appears in the menu bar and opens its window on **Get started**, which asks for your invite key.
 

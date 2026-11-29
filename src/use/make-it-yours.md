@@ -17,6 +17,8 @@ Your clone runs on your own Claude Code or OpenCode, and its workers are ordinar
 
 Everything below is in Misha's window, on **Settings** and **Extensions**. Each category on Settings opens with **Open**, and **All settings** takes you back.
 
+Every setting below can also be changed from the terminal, and that's the place to ask for one: in your own Claude Code or OpenCode session on the Mac where Misha runs, ask in plain words, such as "link the folder /Volumes/Code/shop-backend for Misha", and Misha makes the change with the same checks as the window. The setup command, `/misha-core:misha-setup` in Claude Code or `/misha-core/misha-setup` in OpenCode, runs there too. The clone in Slack doesn't change its settings. Ask it in your self-DM and it gives you the self-DM command when there is one, then tells you to ask in your Claude Code or OpenCode session, with the window as the other way ([Settings and commands](/reference/settings) lists every way to make each change).
+
 ## What it listens to {#listens}
 
 By default your clone answers only DMs to you, mentions of you and threads you're in. **Settings › How I take work › Channels I watch** adds channels it reads in full: it reads every message there and answers what asks something of you or your work.

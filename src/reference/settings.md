@@ -7,7 +7,7 @@ next: false
 
 # Settings and commands
 
-Most settings are in the Misha window, on **Settings**, with connectors and programs in the **Catalogue** on **Extensions**. Some also have an exact Slack command that you type in your self-DM (your direct message to yourself in Slack), and colleagues have two commands of their own. To choose settings the first time, follow [Make it yours](/use/make-it-yours). The tables describe the desktop app at the version named in the footer.
+Most settings are in the Misha window, on **Settings**, with connectors and programs in the **Catalogue** on **Extensions**. Some also have an exact Slack command that you type in your self-DM (your direct message to yourself in Slack), and colleagues have two commands of their own. Every setting the window changes can also be changed from the terminal: in your own Claude Code or OpenCode session on the Mac where Misha runs, ask in plain words and Misha makes the change with the same checks as the window (the **Setup tool** column below). The clone in Slack changes none of its settings. To choose settings the first time, follow [Make it yours](/use/make-it-yours). The tables describe the desktop app at the version named in the footer.
 
 ## Common changes {#recipes}
 
@@ -24,7 +24,7 @@ Each row names the control in the Misha window, where the sidebar is the window'
 | Keep the clone from answering others in a thread or a DM conversation. | None | `:misha: hands off`<br>You, with the icon, in the conversation or thread it is for, not your self-DM | None |
 | A colleague has the clone answer them only when they call it. | None | `soft-ignore me`<br>A colleague, in a one-to-one DM with you | None |
 
-**None** in the Slack column means no command exists: typing "stop allowing Emma" in your self-DM is ordinary conversation and changes nothing. [Control and maintain Misha](/operate/manage) explains what Pause stops and what it can't.
+**None** in the Slack column means no command exists: typing "stop allowing Emma" in your self-DM is ordinary conversation and changes nothing. The clone is instructed to answer such a request by saying that Misha makes the change when you ask in your own Claude Code or OpenCode session on this Mac, and that the window is the other way; when a command exists, it gives you that first. [Control and maintain Misha](/operate/manage) explains what Pause stops and what it can't.
 
 ## Slack commands {#commands}
 

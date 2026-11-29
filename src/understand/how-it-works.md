@@ -68,6 +68,7 @@ The app enforces this, not the clone's instructions. It sends only what matches 
 - **Who may ask for work**, **Channels I watch**, **Who I ignore** and **Repositories** decide who the clone answers, who can start work and which code it reads ([Make it yours](/use/make-it-yours)).
 - **Routines** are your standing instructions for work. They grant nothing: access stays in your settings, and a colleague's message can't change them.
 - **Extensions** is where you add and remove the services Misha may use.
+- **Your own Claude Code or OpenCode session** on the Mac reaches Misha too, and it's the place to ask for a change: in plain words, or with the setup command, and Misha makes it with the same checks as the window. The clone in Slack changes none of its settings and, asked in your self-DM, tells you to ask there ([Settings and commands](/reference/settings)).
 
 Misha also installs its tools, skills and commands into your own Claude Code and OpenCode, and moves aside any file of yours where it writes ([What Misha changes on your Mac](/start/get-started#before-you-install)).
 

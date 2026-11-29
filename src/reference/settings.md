@@ -104,7 +104,7 @@ Every change, in the columns [Common changes](#recipes) explains. The window and
 
 | Change | In the window | In Slack | Setup tool |
 | --- | --- | --- | --- |
-| The first save of the whole settings, for an account that has none. | Get started › Let me hear Slack (Misha creates them by itself once it can think and hear Slack; with several Slack accounts, one click on the account it answers as.) | None | `misha_apply_setting` |
+| The first save of the whole settings, for an account that has none. | Get started › Let me hear Slack (Once Misha can think and hear Slack, click the Slack account it should answer as, even when only one is listed. Misha creates the settings from that click.) | None | `misha_apply_setting` |
 | Ignore or soft-ignore a person. | Settings › Who I ignore › **Ignore** (On someone Find someone in Slack found.)<br>Settings › Who I ignore › **Soft-ignore** (On someone Find someone in Slack found.) | `ignore @Max Becker`<br>You, in your self-DM<br>`soft-ignore @Max Becker`<br>You, in your self-DM | `misha_apply_setting` |
 | Stop ignoring or soft-ignoring a person. | Settings › Who I ignore › **Stop ignoring** | `stop ignoring @Max Becker`<br>You, in your self-DM | `misha_apply_setting` |
 | Let people ask the clone for work. | Settings › How I take work › Who may ask me for work › **Allow** (On someone Find someone in Slack found.) | `allow @Emma Lee @Max Becker`<br>You, in your self-DM | `misha_apply_setting` |
@@ -200,12 +200,12 @@ It walks you through setup and can make any change with an [MCP tool](/reference
 
 | Item | Ready shows | What Extensions says when ready | Actions |
 | --- | --- | --- | --- |
-| The runtime the clone runs on (before there are settings, the one Misha found or you picked on Get started, Claude Code when it found neither) | Signed in, or Ready when its model needs no sign-in of its own | Claude Code: "Signed in. I answer and run workers on your own subscription." OpenCode: "Signed in for the model I think with." Both end "You choose what I think with in Settings." | Sign in to Claude or Sign in to OpenCode<br>[Get Claude Code](https://claude.com/product/claude-code) or [Get OpenCode](https://opencode.ai/) |
+| The runtime the clone runs on (before there are settings, the one Misha found or you picked on Get started, Claude Code when it found neither) | Signed in, or Ready when its model needs no sign-in of its own | Claude Code: "Signed in. I answer and run workers on your own Claude plan." OpenCode: "Signed in for the model I think with." With no sign-in needed: "Runs {model}, the model I think with, without a sign-in." Once there are settings, the card also says "You choose what I think with in Settings." | Sign in to Claude or Sign in to OpenCode<br>[Get Claude Code](https://claude.com/product/claude-code) or [Get OpenCode](https://opencode.ai/) |
 | git | Found | "On this Mac. My workers commit as {name}, {email}." | None |
 | Browser extension | Running | "Running in your browser. It reads Slack for me and posts what I write." | Show the extension<br>Install the helper, while the extension is silent and its helper is missing |
 | Slack | Signed in | "Signed in to {workspace}. That's where I answer as you." | Open Slack |
 
-**Added by you** ("What you added from the catalogue. I check each one and tell you when it needs you.") has a card for each connector and program you added from the **Catalogue**. Adding a program "only asks me to check it; it works either way."
+**Added tools** ("What you added from the catalogue, and what I added while setting myself up. I check each one and tell you when it needs you.") has a card for each connector and program added, from the **Catalogue** or by Misha while it set itself up. Adding a program "only asks me to check it; it works either way."
 
 | Item | What the Catalogue says | Ready shows | Actions |
 | --- | --- | --- | --- |

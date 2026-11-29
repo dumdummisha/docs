@@ -37,8 +37,10 @@ The browser part adds the Misha Browser extension and the helper that connects i
 ## Download and install {#download}
 
 1. Download `Misha-<version>-darwin-arm64.zip` from [the latest release](https://github.com/dumdummisha/desktop-downloads/releases/latest). The release lists the ZIP's SHA-256: to check your download, run `shasum -a 256` on the file in Terminal and compare.
-2. Open the ZIP, and move `Misha.app` to your Applications folder before you open it. Misha writes the app's location into Claude Code and OpenCode, so put it where it will stay.
+2. Open the ZIP, and move `Misha.app` to your Applications folder (`/Applications`) before you open it. Misha runs only from there, because it writes the app's location into Claude Code and OpenCode.
 3. Open Misha. The first time, macOS says that "Misha" is an app downloaded from the Internet and asks whether you're sure you want to open it. Click **Open**. Misha is signed with an Apple Developer ID and notarized by Apple, so after this it opens normally.
+
+Opened from anywhere else, such as your Downloads folder or `~/Applications`, Misha first asks "Move to Applications folder?" and sets up nothing until you answer: no menu bar icon, no update check and nothing in `~/.misha`. **Move to Applications Folder** copies it into `/Applications`, replacing an older copy there that isn't running, and opens it from there; **Quit** quits. When it can't move itself, it says "Misha couldn't move itself", with the reason when there is one, and "Drag Misha to your Applications folder in Finder, then open it there.", then quits.
 
 Misha appears in the menu bar and opens its window on **Get started**, which asks for your invite key.
 

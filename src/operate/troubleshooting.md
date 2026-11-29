@@ -93,7 +93,7 @@ It worked when **Extensions › What I can't run without** shows your clone's ru
 
 ## "I couldn't check whether Claude Code is signed in." {#sign-in-check-failed}
 
-The card names the runtime your clone uses and shows **Couldn't check** with the error that kept the check from answering, such as OpenCode not answering in time, or OpenCode offering the model's provider from its configuration without saying whether it has a key. It doesn't mean you are signed out. Misha checks again by itself every few minutes. Fix what the error names, for example by adding a key for that provider in OpenCode, then click **Check again**. It worked when the card leaves Home. If the same error comes back, [ask for help](#asking-for-help) with its wording.
+The card shows **Couldn't check Claude Code** or **Couldn't check OpenCode**, with the error that kept the check from answering, such as OpenCode not answering in time, or OpenCode offering the model's provider from its configuration without saying whether it has a key. It doesn't mean you are signed out. Misha checks again by itself every few minutes. Fix what the error names, then click **Check again**. When OpenCode offers the provider but can't say whether it has a key, restore that provider's sign-in with `opencode auth login`, or pick another offered model on **Settings › What I think with**. Don't put a key into the provider's configuration for this: the clone runs on a configuration of its own, which never takes your keys. It worked when the card leaves Home. If the same error comes back, [ask for help](#asking-for-help) with its wording.
 
 ## "I can't think: Claude Code can't run ..." {#model-unavailable}
 
@@ -107,7 +107,7 @@ It worked when the reset time passes and the card leaves Home. The messages that
 
 ## "Attempt failed in ..." {#attempt-failed}
 
-Under **Working on now**, a row says an attempt to answer a message failed, with where, what kind of message it was and who wrote it, and Misha's own short words for what went wrong. The full error is in Misha's log, in `~/.misha/logs` ([where to find it](/operate/manage#activity)). "Attempt failed in ..." with a pill such as "Attempt 1 of 3 failed" means Misha tries that message again by itself; nothing to do yet. "Last attempt failed in ..." means no attempts remain: Misha won't try it again and queues a notice about it for your self-DM. If the message still needs an answer, answer it yourself or ask the clone again. If attempts keep failing, [ask for help](#asking-for-help) with the words the row shows.
+Under **Working on now**, a row says an attempt to answer a message failed, with where, what kind of message it was and who wrote it, and Misha's own short words for what went wrong. The full error is in Misha's log, in `~/.misha/logs` ([where to find it](/operate/manage#activity)). "Attempt failed in ..." with a pill such as "Attempt 1 of 3 failed" means another attempt remains: Misha tries again by itself once it is running, not paused and able to use its runtime. "Last attempt failed in ..." means no attempts remain and Misha won't try it again. Misha then queues a notice about it for your self-DM, unless what failed was itself a notice for you. If the message still needs an answer, answer it yourself or ask the clone again. If attempts keep failing, [ask for help](#asking-for-help) with the words the row shows.
 
 ## "Something's wrong on my side." {#something-wrong}
 
@@ -119,9 +119,9 @@ Get started shows this while Misha sets itself up, when the Slack tab was opened
 
 ## A program is missing, or Misha needs a restart {#program-missing}
 
-**Extensions › What I can't run without** marks what Misha can't run without (the runtime the clone runs on, Claude Code or OpenCode, git, the browser extension with its helper, and Slack) as **Missing** when it isn't found. A program you added from the Catalogue, such as the GitHub CLI, shows **Not installed** under **Added by you**. Each card offers its next step, such as **Get Claude Code**, **Get OpenCode**, **Get the GitHub CLI**, **Show the extension** or **Install the helper**. The menu bar's **Programs** list says where Misha found each program it uses, or where it looked; a connector's program, such as `aws`, shows only while that connector is on.
+**Extensions › What I can't run without** marks what Misha can't run without (the runtime the clone runs on, Claude Code or OpenCode, git, the browser extension with its helper, and Slack) as **Missing** when it isn't found. A program you added from the Catalogue, such as the GitHub CLI, shows **Not installed** under **Added tools**. Each card offers its next step, such as **Get Claude Code**, **Get OpenCode**, **Get the GitHub CLI**, **Show the extension** or **Install the helper**. The menu bar's **Programs** list says where Misha found each program it uses, or where it looked; a connector's program, such as `aws`, shows only while that connector is on.
 
-After you install a program while Misha runs, its card says "I found it, but I started before it was installed. Restart me to use it." within a few seconds. Click **Restart Misha**. It worked when the card shows its ready word, such as **Signed in** or **Found**. [What Extensions checks](/reference/settings#detection) lists every item.
+Misha runs the programs it found when it started. When the runtime the clone runs on was missing, Misha looks for it every few seconds while Get started or Extensions is on screen, and once it finds it the card says "I found it, but I started before it was installed. Restart me to use it." For any other program you install while Misha runs, click **Check again** on Extensions. Click **Restart Misha** when the card offers it. It worked when the card shows its ready word, such as **Signed in** or **Found**. [What Extensions checks](/reference/settings#detection) lists every item.
 
 ## "Misha was updated." {#updated}
 
@@ -155,7 +155,7 @@ Misha refuses to link a folder, or can't read one you linked, when a check fails
 
 ## A connector needs you to sign in again {#integration-sign-in}
 
-Home's **Needs you** lists, for example, "Jira needs you to sign in again" with "I can't use Jira until you do.", and its card under **Extensions › Added by you** shows **Needs sign-in**. A connector you haven't added has no card: add it from the **Catalogue** first. Fill in any field on the card, such as Jira's site, then click its sign-in button, such as **Sign in to Jira**, or **Open Extensions** on Home's card. The sign-in happens in that service's own program or browser page, never in Misha.
+Home's **Needs you** lists, for example, "Jira needs you to sign in again" with "I can't use Jira until you do.", and its card under **Extensions › Added tools** shows **Needs sign-in**. A connector you haven't added has no card: add it from the **Catalogue** first. Fill in any field on the card, such as Jira's site, then click its sign-in button, such as **Sign in to Jira**, or **Open Extensions** on Home's card. The sign-in happens in that service's own program or browser page, never in Misha.
 
 Once the browser has opened, the page says so, for example "Opened Google's sign-in in your browser: approve it there." If it couldn't start, the card says why, such as "I couldn't open Jira's sign-in: it failed with ..."; try again, and if it keeps failing, [ask for help](#asking-for-help). Extensions checks again every 3 seconds for two minutes after a sign-in starts, and when you click **Check again**. It worked when the card shows **Works** and the item leaves Home. Requests that needed the service meanwhile may have been answered without it; ask again.
 
@@ -167,7 +167,7 @@ When the clone or a worker reports it doesn't have a tool while **Extensions** s
 
 A fresh setup requires no GPT review. If your request or your Routines ask for one, it needs OpenCode signed in to that model's provider, with usage left. When it isn't, the review waits, there's no Home card for the wait, and you learn of it from what the clone reports.
 
-Add **GPT** from the **Catalogue** on Extensions, and check its card under **Added by you**: it shows **Signed in** once OpenCode is signed in to OpenAI. Sign in with **Sign in to OpenAI** if it says so, or wait for the reset the worker reports. Whether the waiting review then starts by itself isn't established, so if nothing moves once the model works again, ask the clone in the same thread to continue.
+Add **GPT** from the **Catalogue** on Extensions, and check its card under **Added tools**: it shows **Signed in** once OpenCode is signed in to OpenAI. Sign in with **Sign in to OpenAI** if it says so, or wait for the reset the worker reports. Whether the waiting review then starts by itself isn't established, so if nothing moves once the model works again, ask the clone in the same thread to continue.
 
 ## What I think with can't list models or refuses a choice {#model-choice}
 

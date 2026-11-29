@@ -45,7 +45,7 @@ The manifest asks for no other permission. Among those it does not request: `deb
 
 ## Browser access and macOS grants {#macos-grants}
 
-Browser permissions and macOS permissions are separate. The extension's permissions let it read pages, observe requests and capture a tab's visible part through the browser. Tools that move the real mouse, press keys or capture the whole screen go through one macOS input session instead, which needs Accessibility, to post mouse and keyboard events, and Screen Recording, for the screen capture. That session asks for both when it starts, and its input fails without either.
+Browser permissions and macOS permissions are separate. The extension's permissions let it read pages, observe requests and capture a tab's visible part through the browser. Tools that move the real mouse, press keys or capture the whole screen go through one macOS input session instead, which needs Accessibility, to post mouse and keyboard events, and Screen Recording, for the screen capture. That session checks for both when it starts, and its input fails without either. macOS may not ask for them on its own.
 
 | What runs | Needs the extension and native host | Needs Accessibility and Screen Recording |
 | --- | --- | --- |
@@ -56,9 +56,16 @@ Browser permissions and macOS permissions are separate. The extension's permissi
 | Desktop tools: every `macos_mouse_*` and `macos_keyboard_*` tool, and `macos_screen_capture` | No | Yes |
 | `macos_list_apps` and `macos_focus_app` | No | No |
 
-The grants go to the app that runs the agent (the terminal, the editor whose terminal you use, or the desktop app), not to the browser. After a click, drag, typing or key press, the same save-dialog Return goes through the input session those tools already use. This matrix follows the browser tools' code at the commit above; the [misha-browser README](https://github.com/dumdummisha/browser-extension) groups `tab_select_option` with the extension-only tools without the download exception.
+The grants go to the program that runs the tool server, not to the browser. When Misha serves the tools, that program is Misha itself; a standalone misha-browser server outside an app is the executable that runs it, such as `node`. A tool that fails for a missing grant names the program in its error. Grant both in **System Settings › Privacy & Security**, under Accessibility and under Screen & System Audio Recording, adding the program with + if it isn't listed. A tool server that is already running may not see the grants until it starts again. After a click, drag, typing or key press, the same save-dialog Return goes through the input session those tools already use. This matrix follows the browser tools' code at the commit above; the [misha-browser README](https://github.com/dumdummisha/browser-extension) groups `tab_select_option` with the extension-only tools without the download exception.
 
 A permission says what the extension can do, not which agent may use it. Misha's clone does not get the general `tab_*` and `macos_*` tools. Add **Browser control** from the **Catalogue** on **Extensions** to make them available in your own Claude Code and OpenCode sessions; workers you start there also need a profile that grants the tools. That connector serves neither the Slack clone nor the workers it starts. Registering the standalone misha-browser server with your own Claude Code or OpenCode remains a separate route.
+
+Through **Browser control**, the tools that drive the real mouse and keyboard or send real input to a tab ask for your approval in your own sessions: `macos_mouse_move`, `macos_mouse_click`, `macos_mouse_drag`, `macos_mouse_scroll`, `macos_keyboard_type`, `macos_keyboard_press`, `tab_click`, `tab_drag`, `tab_type`, `tab_fill`, `tab_select_option`, `tab_press` and `tab_scroll`. Its reads, such as `tab_read` and `macos_screen_capture`, don't ask. How far that holds depends on the harness:
+
+- **Claude Code** asks before every call in every permission mode, auto and `bypassPermissions` included, and offers no "don't ask again". Where nobody can answer, in `dontAsk` mode or a `claude -p` run of your own, the call is denied.
+- **OpenCode** gets an ask rule for each of these tools in its global configuration while Browser control is on, removed when you turn it off. That doesn't guarantee a prompt on every call: a saved "always" approval stops the prompts for that tool in that project, `--auto` approves these calls, a later rule of your own for the tool wins, and a Misha agent whose profile grants the tools decides for itself.
+
+Workers you start through Misha aren't asked; a worker gets these tools only when its profile grants them. The prompts guard calls in your own sessions, not a program you run yourself that posts mouse and keyboard input without Misha.
 
 ## Limits to read first {#exceptions}
 

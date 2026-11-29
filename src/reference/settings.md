@@ -89,8 +89,8 @@ These work only in a one-to-one DM with you, never in a group DM or channel. Som
 | `watched` | The channels the clone reads in full. | None. | Names up to 80 characters; format checked when saved |
 | `repositories` | Your own folders the clone reads as they are, each with the remote its pull requests go to, and where its workers may merge. | None. | Format checked when saved |
 | `connectors` | The connectors you added from the Catalogue, which Misha loads everywhere while they are added and nowhere once removed. | Handoff compaction. | Each one of `atlassian`, `aws`, `browser`, `compaction`, `figma`, `fireflies`, `google` |
-| `programs` | The programs you added from the Catalogue for Extensions to check: `opencode`, shown as GPT, and `github`, the GitHub CLI. Adding one grants nothing and withholds nothing. | None. | Each one of `opencode`, `github` |
-| `requireApproval` | What waits for your OK on Home: `startWork`, new work a message would start, and `outgoing`, everything Misha would do in Slack. | Both on for a new account. Settings saved before approvals existed got both off. |  |
+| `programs` | The programs you added from the Catalogue for Extensions to check: `opencode`, shown as GPT, and `github`, the GitHub CLI. Adding one grants nothing and withholds nothing. | None, except `opencode` when the window creates the settings on OpenCode signed in to OpenAI. | Each one of `opencode`, `github` |
+| `requireApproval` | Whether everything Misha would do in Slack, and new work a message would start, waits for your OK on Home. | On for a new account. Settings saved before approvals existed got it off; settings saved with the two earlier switches got it on if either was on. |  |
 | `shouldShowUncheckedRequests` | Whether Home also shows the kinds of Slack request Misha hasn't been able to check yet. For whoever maintains Misha. | Off. |  |
 | `compactAtTokens` | How many tokens the clone's session grows to before it is compacted. On OpenCode it must be below the model's input limit. | Empty, so 750000 tokens on Claude Code, and OpenCode's own threshold there. | Whole number; at least 1 token |
 | `runtime` | The runtime the clone runs on. Switching to the other one starts a new session there; the settings, notes and routines stay. | Claude Code. | One of Claude Code, OpenCode |
@@ -104,7 +104,7 @@ Every change, in the columns [Common changes](#recipes) explains. The window and
 
 | Change | In the window | In Slack | Setup tool |
 | --- | --- | --- | --- |
-| The first save of the whole settings, for an account that has none. | Get started › Let me hear Slack (Misha creates them by itself once it can think and hear Slack; with several Slack accounts, one click on the account it answers as.) | None | `misha_apply_setting` |
+| The first save of the whole settings, for an account that has none. | Get started › Let me hear Slack (Once Misha can think and hear Slack, click the Slack account it should answer as, even when only one is listed. Misha creates the settings from that click.) | None | `misha_apply_setting` |
 | Ignore or soft-ignore a person. | Settings › Who I ignore › **Ignore** (On someone Find someone in Slack found.)<br>Settings › Who I ignore › **Soft-ignore** (On someone Find someone in Slack found.) | `ignore @Max Becker`<br>You, in your self-DM<br>`soft-ignore @Max Becker`<br>You, in your self-DM | `misha_apply_setting` |
 | Stop ignoring or soft-ignoring a person. | Settings › Who I ignore › **Stop ignoring** | `stop ignoring @Max Becker`<br>You, in your self-DM | `misha_apply_setting` |
 | Let people ask the clone for work. | Settings › How I take work › Who may ask me for work › **Allow** (On someone Find someone in Slack found.) | `allow @Emma Lee @Max Becker`<br>You, in your self-DM | `misha_apply_setting` |
@@ -122,7 +122,7 @@ Every change, in the columns [Common changes](#recipes) explains. The window and
 | Change your routines. | Settings › How I take work › **Save routines** | `set routines When someone asks for a fix, have a worker create or update its ticket with the steps and the affected service, fix it in its own worktree with a regression test, and open a pull request for my review.`<br>You, in your self-DM | `misha_apply_setting` |
 | Add or remove a connector. | Extensions › Catalogue › **Add** or **Remove** (On each connector's card.) | None | `misha_apply_setting` |
 | Add or remove GPT or the GitHub CLI for Extensions to check. | Extensions › Catalogue › **Add** or **Remove** | None | `misha_apply_setting` |
-| Turn an approval switch on or off. | Settings › Require my approval › **Before I start work**<br>Settings › Require my approval › **Before anything goes out** | None | `misha_apply_setting` |
+| Turn the approval switch on or off. | Settings › **Require my approval** | None | `misha_apply_setting` |
 | Show the Slack requests not checked yet on Home, or stop. | Settings › For whoever maintains me › **Show requests not checked yet** | None | `misha_apply_setting` |
 | Change when the clone's session is compacted, or go back to the default. | Settings › My conversation › When I tidy my conversation › **Save** | None | `misha_apply_setting` |
 | Switch the runtime the clone runs on, which starts a new session there. | Settings › What I think with › What I run on › **OpenCode** or **Claude Code** (Then Switch to it in the dialog it opens.) | `use claude code`<br>You, in your self-DM<br>`use opencode`<br>You, in your self-DM | `misha_apply_setting` |
@@ -141,14 +141,9 @@ Every change, in the columns [Common changes](#recipes) explains. The window and
 
 ### Require my approval {#approvals}
 
-Two switches, both on for a new account, that hold things on Home under **Waiting for your OK** until you approve them:
+One switch, on for a new account, that holds things on Home under **Waiting for your OK** until you approve them: replies, reactions, files, edits, new DMs, the clone's notes to you (including the reaction that shows it's on something), its workers' posts, and work a message would start. For work you see the worker's brief first; workers it starts after your OK don't ask again, and stopping it stops all of them.
 
-| Switch | What waits for your OK |
-| --- | --- |
-| **Before I start work** | Work a message would start. You see the worker's brief first; workers it starts after your OK don't ask again, and stopping it stops all of them. |
-| **Before anything goes out** | Replies, reactions, files, edits, new DMs and the clone's notes to you, including the reaction that shows it's on something. |
-
-Turning a switch on lets what is already on its way finish. Turning it off pre-approves new actions only: items already waiting still need your decision. Approving and declining happen on Home only; there is no Slack command for them. [How Misha works](/understand/how-it-works#approvals) explains how the app enforces them.
+Turning it on lets what is already on its way finish. Turning it off pre-approves new actions only: items already waiting still need your decision. Approving and declining happen on Home only; there is no Slack command for them. [How Misha works](/understand/how-it-works#approvals) explains how the app enforces them.
 
 ### Linked folders {#linked-folders}
 
@@ -158,7 +153,7 @@ A repository link is the full path to a real top-level git folder, not a symlink
 
 The icon, ignore, soft-ignore, watch and hands off decide which new Slack messages reach the clone from the moment they are saved. Watching doesn't reach back to earlier messages in the channel, while ignore, soft-ignore and hands off also drop what already waits, as their rows say.
 
-The Settings page puts the timing in one line: most changes count from the clone's next message, an approval switch from the next thing it starts or sends, and a switch for Home as soon as it saves. The rest reaches the clone on its next turn. A change to what it is told about you (personality, Routines, notes, who it ignores, who may ask for work, watched channels, where workers merge, start fresh, switching runtime) also drops an answer it was writing, and the message is answered again under the new settings.
+The Settings page puts the timing in one line: most changes count from the clone's next message, the approval switch from the next thing it starts or sends, and a switch for Home as soon as it saves. The rest reaches the clone on its next turn. A change to what it is told about you (personality, Routines, notes, who it ignores, who may ask for work, watched channels, where workers merge, start fresh, switching runtime) also drops an answer it was writing, and the message is answered again under the new settings.
 
 A change to who may ask for work or where workers merge doesn't reach into work already started. After **Stop allowing**, the clone's next turns can't start workers for that person, including a turn that handles a report on their earlier work. A turn already running when you save keeps the permissions it started with and may still start a worker, and a running worker keeps running. **May merge** is an instruction, not a lock: Misha tells the clone where merging is allowed on each turn, the clone passes it on when it briefs a worker, and nothing in the app blocks a merge. A worker briefed before you turned merging off isn't told again.
 
@@ -174,7 +169,7 @@ The window and the setup tool make each change against the settings they last lo
 
 Notes are settings: your exact words, numbered, given to the clone as standing context. **Remember** or `remember` adds one; only **Forget** in the window, or the setup tool, removes one.
 
-History is the clone's one session in the runtime you chose. Every conversation shares it, rather than each conversation or thread having its own, so the session remembers them all. Claude Code or OpenCode keeps its record on your Mac. At `compactAtTokens` the session is compacted and the clone is given your settings again. For each conversation and thread, Misha records the session it answers in and how far the clone has read there. When cleanup removes that record, the clone next reads the latest messages there again, and the session and its transcript stay:
+History is the clone's one session in the runtime you chose. Every conversation shares it, rather than each conversation or thread having its own, so the session remembers them all. Claude Code or OpenCode keeps its record on your Mac. At `compactAtTokens` the session is compacted and the clone is given your settings again. For each conversation and thread, Misha records the session it answers in and how far the clone has read there. When cleanup removes that record, the clone next reads the conversation as one it has no record of, one page from Slack ([what it reads](/privacy#data-flows)), and the session and its transcript stay:
 
 | Record | Deleted after |
 | --- | --- |
@@ -197,7 +192,7 @@ Start fresh replaces the shared session for every conversation at once, and so d
 | Claude Code | `/misha-core:misha-setup` |
 | OpenCode | `/misha-core/misha-setup` |
 
-It walks you through setup and can make any change with an [MCP tool](/reference/tools), as the [table above](#surfaces) shows. Claude Code and OpenCode can both run it, and it creates the settings with the runtime Misha found (Claude Code when it found both). Choose the clone's runtime later on **Settings › What I think with**.
+It walks you through setup and can make any change with an [MCP tool](/reference/tools), as the [table above](#surfaces) shows. Claude Code and OpenCode can both run it, and it creates the settings with the runtime Misha found, asking which one when it found both. Choose the clone's runtime later on **Settings › What I think with**.
 
 ## What Extensions checks {#detection}
 
@@ -205,12 +200,12 @@ It walks you through setup and can make any change with an [MCP tool](/reference
 
 | Item | Ready shows | What Extensions says when ready | Actions |
 | --- | --- | --- | --- |
-| The runtime the clone runs on (before there are settings, the one Misha found, Claude Code when it found both or neither) | Signed in | Claude Code: "Signed in. I answer and run workers on your own subscription." OpenCode: "Signed in for the model I think with." Both end "You choose what I think with in Settings." | Sign in to Claude or Sign in to OpenCode<br>[Get Claude Code](https://claude.com/product/claude-code) or [Get OpenCode](https://opencode.ai/) |
+| The runtime the clone runs on (before there are settings, the one Misha found or you picked on Get started, Claude Code when it found neither) | Signed in, or Ready when its model needs no sign-in of its own | Claude Code: "Signed in. I answer and run workers on your own Claude plan." OpenCode: "Signed in for the model I think with." With no sign-in needed: "Runs {model}, the model I think with, without a sign-in." Once there are settings, the card also says "You choose what I think with in Settings." | Sign in to Claude or Sign in to OpenCode<br>[Get Claude Code](https://claude.com/product/claude-code) or [Get OpenCode](https://opencode.ai/) |
 | git | Found | "On this Mac. My workers commit as {name}, {email}." | None |
 | Browser extension | Running | "Running in your browser. It reads Slack for me and posts what I write." | Show the extension<br>Install the helper, while the extension is silent and its helper is missing |
 | Slack | Signed in | "Signed in to {workspace}. That's where I answer as you." | Open Slack |
 
-**Added by you** ("What you added from the catalogue. I check each one and tell you when it needs you.") has a card for each connector and program you added from the **Catalogue**. Adding a program "only asks me to check it; it works either way."
+**Added tools** ("What you added from the catalogue, and what I added while setting myself up. I check each one and tell you when it needs you.") has a card for each connector and program added, from the **Catalogue** or by Misha while it set itself up. Adding a program "only asks me to check it; it works either way."
 
 | Item | What the Catalogue says | Ready shows | Actions |
 | --- | --- | --- | --- |

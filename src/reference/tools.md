@@ -57,7 +57,7 @@ A change takes effect as the same change in the window does ([When a change take
 | `set-runtime` | `runtime`: `claude-code` or `opencode` | Switches the runtime the clone runs on, which starts a new session there. |
 | `set-model` | `runtime`, `choice`: `model` and `effort` (or `null`), or `null` for the default | The model and effort the clone thinks with on that runtime. |
 | `set-compact-at-tokens` | `compactAtTokens`, or `null` for the default | When the clone's session is compacted. |
-| `set-approval` | `gate`: `start-work` or `outgoing`, `isRequired` | Turns one **Require my approval** switch on or off. It counts from the next thing Misha starts or sends. |
+| `set-approval` | `isRequired` | Turns **Require my approval** on or off. It counts from the next thing Misha starts or sends. |
 | `set-connector` | `connector`, `isOn` | Adds or removes a connector, as **Add** and **Remove** in the Catalogue do. |
 | `set-program` | `program`: `opencode` (GPT) or `github`, `isOn` | Adds or removes a program for Extensions to check. It grants nothing. |
 | `set-unchecked-requests` | `isShown` | Whether Home also shows the Slack requests not checked yet. |

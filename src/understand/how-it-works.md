@@ -58,9 +58,9 @@ Misha's records stay on your Mac, in `~/.misha`: your settings and notes, messag
 
 ## Approvals {#approvals}
 
-**Require my approval** in Settings has two switches, both on for a new account. With **Before anything goes out** on, replies, reactions, files, edits, new DMs and the clone's notes to you wait on Home under **Waiting for your OK**. With **Before I start work** on, a message that would start work shows you the worker's brief first; workers it starts after your OK don't ask again.
+**Require my approval** in Settings is one switch, on for a new account. While it is on, replies, reactions, files, edits, new DMs, the clone's notes to you and its workers' posts wait on Home under **Waiting for your OK**, and a message that would start work shows you the worker's brief first; workers it starts after your OK don't ask again.
 
-The app enforces this, not the clone's instructions. It sends only what matches what you approved: when the text or a file changed after you approved it, nothing goes out and the card says so. Turning a switch off counts from the next thing Misha starts or sends; items already waiting still need your decision. [Settings and commands](/reference/settings#approvals) has the switches.
+The app enforces this, not the clone's instructions. It sends only what matches what you approved: when the text or a file changed after you approved it, nothing goes out and the card says so. Turning the switch off counts from the next thing Misha starts or sends; items already waiting still need your decision. [Settings and commands](/reference/settings#approvals) explains the switch.
 
 ## What else you control {#control}
 

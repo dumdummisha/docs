@@ -23,7 +23,7 @@ By default your clone answers only DMs to you, mentions of you and threads you'r
 
 **Settings › Who I ignore** keeps it away from people. **Soft-ignore** someone and the clone answers them only when they call it with its emoji; **Ignore** them and it never answers them. Watching and ignoring count for new messages as soon as you save.
 
-There is no switch that keeps the clone out of a whole channel: a mention of you reaches it wherever it is. In a channel shared with a client, **Ignore** or **Soft-ignore** the client's people, send `:misha: hands off` in a thread to keep the clone out of that thread for 14 days ([Hands off](/reference/settings#hands-off)), and keep **Before anything goes out** on so nothing goes out without your OK.
+There is no switch that keeps the clone out of a whole channel: a mention of you reaches it wherever it is. In a channel shared with a client, **Ignore** or **Soft-ignore** the client's people, send `:misha: hands off` in a thread to keep the clone out of that thread for 14 days ([Hands off](/reference/settings#hands-off)), and keep **Require my approval** on so nothing goes out without your OK.
 
 ## Who may ask it for work {#who-may-ask}
 
@@ -63,18 +63,15 @@ Routines cover work anyone allowed asks for, not only yours. They react to messa
 
 ## Tools and services {#connect-for-a-task}
 
-Slack and GitHub are built in. To let the clone and its workers use Jira, Google, AWS, Figma or Fireflies, open **Extensions**, click **Open the catalogue** and **Add** the service. It then shows under **Added by you** on Extensions, with its sign-in button until it works. Add **GPT** there too if you want workers to use OpenAI's models through your OpenCode. A Claude Code or OpenCode session already open sees a change only after you restart it.
+Slack and GitHub are built in. To let the clone and its workers use Jira, Google, AWS, Figma or Fireflies, open **Extensions**, click **Open the catalogue** and **Add** the service. It then shows under **Added tools** on Extensions, with its sign-in button until it works. Add **GPT** there too if you want workers to use OpenAI's models through your OpenCode. A Claude Code or OpenCode session already open sees a change only after you restart it.
 
 ## When it asks for your OK {#approvals}
 
-**Settings › Require my approval** has two switches, and a new clone has both on:
-
-- **Before I start work**: when anyone's message would start work, Home shows you the work first and waits for your OK. Workers it starts after that don't ask again.
-- **Before anything goes out**: replies, reactions, files, edits, new DMs and the clone's notes to you wait for your OK.
+**Settings › Require my approval** is one switch, and a new clone has it on. While it is on, replies, reactions, files, edits, new DMs, the clone's notes to you and its workers' posts wait for your OK, and so does any work a message would start: Home shows you the work first. Workers it starts after that don't ask again.
 
 What waits shows on Home under **Waiting for your OK**, with the exact words that would go out. **Approve** lets it go and **Decline** drops it. On something the clone wrote, such as a reply, **Ask for changes** sends it your note to write it again. The menu bar shows "Waiting for your OK" with a count.
 
-Turn a switch off once you trust how the clone works. Turning one off pre-approves new actions only; anything already waiting still needs your decision.
+Turn it off once you trust how the clone works. Turning it off pre-approves new actions only; anything already waiting still needs your decision.
 
 ## Pause {#pause}
 
@@ -82,7 +79,7 @@ Turn a switch off once you trust how the clone works. Turning one off pre-approv
 
 ## What it runs on {#thinking}
 
-**Settings › What I think with** chooses whether the clone runs on Claude Code or OpenCode, and its model and effort. A new clone runs on the runtime Misha found, Claude Code when it found both, at that runtime's default model. Workers the clone starts use the runtime it runs on unless a request or a Routine names another model. Switching runtime starts a new conversation with the same settings and notes; changing only the model counts from the next message.
+**Settings › What I think with** chooses whether the clone runs on Claude Code or OpenCode, and its model and effort. A new clone runs on the runtime Misha found, or the one you picked on Get started when it found both, at that runtime's default model. Workers the clone starts use the runtime it runs on unless a request or a Routine names another model. Switching runtime starts a new conversation with the same settings and notes; changing only the model counts from the next message.
 
 ## Personality and look {#voice-and-marker}
 

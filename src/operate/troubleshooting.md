@@ -60,11 +60,11 @@ A Claude Code or OpenCode session says this when it calls Misha's tools while Mi
 
 ## Which card Home shows {#which-card}
 
-Home shows one status card at a time, the first that applies in this order: "Something's wrong on my side.", "I can't hear Slack.", "I'm paused.", "I can't think: Claude Code is signed out.", "I couldn't check whether Claude Code is signed in.", "I can't think: Claude Code can't run ...", with the model, and "I'm out of Claude usage until...", the last four naming OpenCode when that is the runtime your clone uses. Fixing one problem can uncover the next. A pause you set stays until you resume it: signing in again, getting Slack back or waiting out a usage limit doesn't resume Misha. "I'm listening in Slack." comes back only once none of these is left.
+Home shows one status card at a time, the first that applies in this order: "Something's wrong on my side.", "I can't hear Slack.", "I'm paused.", "I'm connecting to Slack.", "I can't think: Claude Code is signed out.", "I couldn't check whether Claude Code is signed in.", "I can't think: Claude Code can't run ...", with the model, and "I'm out of Claude usage until...", the last four naming OpenCode when that is the runtime your clone uses. Fixing one problem can uncover the next. A pause you set stays until you resume it: signing in again, getting Slack back or waiting out a usage limit doesn't resume Misha. "I'm listening in Slack." comes back only once none of these is left.
 
 ## "I can't hear Slack." {#slack-unheard}
 
-Home's card says **Not hearing Slack** and gives one of four reasons. While it shows, the clone answers nothing. Misha also shows a desktop notification, "Misha can't hear Slack", and, when it can still post, a notice in your self-DM. The card waits out a short grace period, so starting Misha or reloading Slack doesn't raise it.
+Home's card says **Not hearing Slack** and gives one of four reasons. While it shows, the clone answers nothing. Misha also shows a desktop notification, "Misha can't hear Slack", and, when it can still post, a notice in your self-DM. The card waits out a short grace period, so starting Misha or reloading Slack doesn't raise it. Until then Home says "I'm connecting to Slack." and "Nothing anyone writes in Slack reaches me until I'm connected.", and the window's sidebar and the menu bar's Misha menu say "connecting to Slack"; there is nothing to do yet.
 
 | The card says | Do this |
 | --- | --- |
@@ -206,7 +206,7 @@ In Home's **Recently**, a post marked **Not confirmed** went out without a reply
 
 ## Pills and cards that need nothing from you {#nothing-to-do}
 
-- **"... unlike your Slack"** on Home's status card names a kind of request Misha sends to Slack that isn't quite like the one your Slack page sends. It's nothing to worry about and you don't need to change anything; let whoever maintains Misha know. The pill stays until the extension restarts. **"... not checked yet"** pills show only while **Settings › For whoever maintains me › Show requests not checked yet** is on.
+- **"... unlike your Slack"** and **"... not checked yet"** pills on Home's status card, with **What my checks with Slack mean** under them, show only while **Settings › For whoever maintains me › Show my checks with Slack** is on. They are for whoever maintains Misha; nothing in them is yours to do. "... unlike your Slack" names a kind of request Misha sends to Slack that isn't quite like the one your Slack page sends, and the pill goes once your Slack page sends one like Misha's. "... not checked yet" names a kind your Slack page hasn't sent since the extension started.
 - **"My last cleanup left something in place"** in **Needs you** lists, under **What, and why**, paths Misha's cleanup didn't delete and why. It looks at them again at its next cleanup, and they don't stop the clone from answering.
 - **Sleep setting** with the minutes, under **Pause Misha** on **Settings**, means the Mac is set to sleep and the clone is offline while it sleeps. If `caffeinate` or another app keeps the Mac awake, ignore it; otherwise change the sleep setting as [Keep it running](/start/get-started#keep-it-running) says.
 

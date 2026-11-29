@@ -12,7 +12,7 @@ next:
 # Get started
 
 ::: info Set up in the window, or from your own agent
-This page walks through setup in Misha's window, which gets you familiar with the app before you start automating. Misha also has an automated setup: once Misha is open, it installs [MCP tools](/reference/tools) in your own Claude Code and OpenCode that check and configure it, and `/misha-core:misha-setup` in Claude Code (`/misha-core/misha-setup` in OpenCode) goes through setup with you using them. A session already open before Misha first ran sees them after a restart. Your clone's first answer in Slack points you to the same command.
+This page walks through setup in Misha's window, which gets you familiar with the app before you start automating. Misha also has an automated setup: once Misha is open, it installs [MCP tools](/reference/tools) in your own Claude Code and OpenCode that check and configure it, and `/misha-core:misha-setup` in Claude Code (`/misha-core/misha-setup` in OpenCode) goes through setup with you using them. A session already open before Misha first ran sees them after a restart. The clone is instructed to add the command, in its own words, to its first answer to you in your self-DM.
 :::
 
 Getting to your clone's first answer takes a download, your invite key, two steps in Misha's window, then a hi in Slack that you approve on Home.
@@ -64,8 +64,8 @@ Misha checks the key on your Mac, with no network call, and checks it again each
 
 | The step says | Do this |
 | --- | --- |
-| "I run on Claude Code, and it isn't on this Mac." (or OpenCode) | Click **Get Claude Code** or **Get OpenCode** and install it. With neither on this Mac the step names Claude Code; to use OpenCode instead, install it from [opencode.ai](https://opencode.ai/). |
-| "I found it, but I started before it was installed. Restart me to use it." | The step says this within a few seconds of the install. Click **Restart Misha**. |
+| "I run on Claude Code, and it isn't on this Mac." (or OpenCode) | Click **Get Claude Code** or **Get OpenCode** and install it. With neither on this Mac the step names Claude Code; to use OpenCode instead, install it from [opencode.ai](https://opencode.ai/), then quit Misha and open it again. |
+| "I found it, but I started before it was installed. Restart me to use it." | While this page is on screen, the step looks every few seconds for the runtime it names and says this once it finds it. Click **Restart Misha**. |
 | "Claude Code is on this Mac, but signed out." | Click **Sign in to Claude**, which opens Terminal with `claude auth login`, and finish signing in there. The step ticks by itself once you have. |
 | "OpenCode is on this Mac, but has no sign-in for openai/gpt-6-astra, the model I think with." | Click **Sign in to OpenCode**, which opens Terminal with `opencode auth login`, and sign in to the provider of the model it names. |
 | "I'm checking whether Claude Code is signed in." (or OpenCode) | Wait a few seconds. |
@@ -81,17 +81,14 @@ When OpenCode runs the model with no sign-in of its own (it names none for the m
 
 | The step says | Do this |
 | --- | --- |
-| "My extension reaches me through a small helper on this Mac, and the helper isn't installed." | Click **Install the helper**. Misha installs it itself, with no Terminal window and no password, on its own runtime, so the Mac needs no Node.js: it writes a launcher in `~/.misha/browser-bridge` and a small registration file in your Library folder for each browser you have. It then says which browsers got the helper, such as "Installed the helper my extension reaches me through for Chrome and Brave." If it says "I couldn't install the helper my extension reaches me through:" with a reason, fix what the reason names and click again. |
+| "My extension reaches me through a small helper on this Mac, and the helper isn't installed." | Click **Install the helper**. Misha installs it itself, with no Terminal window and no password, on its own runtime, so the Mac needs no Node.js: it writes a launcher in `~/.misha/browser-bridge` and registers it for Chrome and Brave wherever the browser already keeps a profile, with a small file in your Library folder. A browser you just installed has no profile until it has run, so open it once before you click. It then says which browsers got the helper, such as "Installed the helper my extension reaches me through for Chrome and Brave." If it says "I couldn't install the helper my extension reaches me through:" with a reason, fix what the reason names and click again. |
 | "My extension isn't running. It reads Slack for me, in the browser you already use." | Click **Show the extension**. Finder shows the extension's folder, and the window shows its path. Open `chrome://extensions` (Chrome) or `brave://extensions` (Brave), turn on Developer mode and click **Load unpacked**. The folder picker won't open the Misha app, so press Cmd+Shift+G there, paste the folder's path the window shows, press Return and click **Select**. Load it from that folder and not from a copy, because a copy never updates. |
 | "My extension is running, but no Slack tab is signed in." | Click **Open Slack** (or **Open Slack in Chrome** or **in Brave**) and sign in to your workspace. |
 | "I see Slack once my extension reports." | Wait a moment, with Slack open in the browser. |
 
 If Slack was already open before you loaded the extension, Misha asks you to reload it once (the first row of the table below).
 
-Once the extension hears Slack, Misha sets itself up as you. You don't fill in a form:
-
-- Signed in to one Slack workspace, the step names it, such as "Setting myself up as you in Shop.", and carries on by itself.
-- Signed in to several, it asks "Which Slack account do I answer as?" with a button per workspace. Click the one the clone should answer in. The clone answers only there: messages from your other workspaces reach Misha on this Mac and are dropped unanswered. Until setup finishes you can pick another; once it has, the account can't change.
+Once the extension hears Slack, Misha sets itself up as you. You don't fill in a form, but you do pick the account: the step asks "Which Slack account do I answer as?" with a button per workspace, even when only one is listed. Click the one the clone should answer in, and the step names it, such as "Setting myself up as you in Shop.". The clone answers only there: messages from your other workspaces reach Misha on this Mac and are dropped unanswered. Until setup finishes you can pick another; once it has, the account can't change.
 
 Misha starts with `:misha:` as the clone's emoji, no personality and no Routines, on the runtime it found or you picked, at that runtime's default model, and with **Require my approval** on, so everything the clone would send or start waits for your OK. On OpenCode signed in to OpenAI, it also adds **GPT** for Extensions to check. [Make it yours](/use/make-it-yours) changes all of this.
 
@@ -112,7 +109,7 @@ When Let me hear Slack is done, it says "Say hi in your self-DM. My answer waits
 2. Go back to Misha: nothing in Slack or on your desktop tells you the answer is waiting. Click **Go to Home**, or, with the window closed, click Misha in the menu bar and choose **Waiting for your OK: 1**, which opens Home. Under **Waiting for your OK**, a card headed "You wrote in your self-DM" shows your message, and the clone's answer under **My reply**.
 3. Click **Approve**.
 
-The answer arrives in your self-DM, starting with `:misha:` in italics. That is your clone working. It answers your message and adds a line, in its own words, inviting you to the automated setup, `/misha-core:misha-setup` in Claude Code or `/misha-core/misha-setup` in OpenCode. If you decline that first answer, the next one invites you again. If your workspace has no `:misha:` emoji, Slack shows the text `:misha:` instead; choose an emoji your workspace has on **Settings › How I look and sound › Icon**.
+The answer arrives in your self-DM, starting with `:misha:` in italics. That is your clone working. It answers your message and, as it is instructed to, adds a line in its own words inviting you to the automated setup, `/misha-core:misha-setup` in Claude Code or `/misha-core/misha-setup` in OpenCode. If you decline that first answer, the next one invites you again. If your workspace has no `:misha:` emoji, Slack shows the text `:misha:` instead; choose an emoji your workspace has on **Settings › How I look and sound › Icon**.
 
 From now on the clone answers DMs to you, mentions of you and threads you're in, and each answer waits on Home for your OK the same way until you turn **Require my approval** off ([Make it yours](/use/make-it-yours#approvals)). The menu bar's Misha menu shows "Waiting for your OK" with a count whenever something waits. If nothing reaches Home after your hi, see [Troubleshooting](/operate/troubleshooting).
 

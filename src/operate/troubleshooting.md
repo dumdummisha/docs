@@ -20,7 +20,10 @@ Each heading is a problem as Misha words it, mostly on Home's status card, with 
 - [Missed messages while the Mac slept](#mac-slept)
 - [I'm paused](#paused)
 - [Claude Code or OpenCode is signed out](#claude-signed-out)
+- [Misha couldn't check the sign-in](#sign-in-check-failed)
+- [The runtime can't run the model](#model-unavailable)
 - [Out of Claude or OpenCode usage](#claude-usage)
+- [An attempt to answer failed](#attempt-failed)
 - [Something's wrong on my side](#something-wrong)
 - [Slack's tab needs a reload](#slack-reload)
 - [A program is missing, or Misha needs a restart](#program-missing)
@@ -57,7 +60,7 @@ A Claude Code or OpenCode session says this when it calls Misha's tools while Mi
 
 ## Which card Home shows {#which-card}
 
-Home shows one status card at a time, the first that applies in this order: "Something's wrong on my side.", "I can't hear Slack.", "I'm paused.", "I can't think: Claude Code is signed out." and "I'm out of Claude usage until...", the last two naming OpenCode when that is the runtime your clone uses. Fixing one problem can uncover the next. A pause you set stays until you resume it: signing in again, getting Slack back or waiting out a usage limit doesn't resume Misha. "I'm listening in Slack." comes back only once none of these is left.
+Home shows one status card at a time, the first that applies in this order: "Something's wrong on my side.", "I can't hear Slack.", "I'm paused.", "I can't think: Claude Code is signed out.", "I couldn't check whether Claude Code is signed in.", "I can't think: Claude Code can't run ...", with the model, and "I'm out of Claude usage until...", the last four naming OpenCode when that is the runtime your clone uses. Fixing one problem can uncover the next. A pause you set stays until you resume it: signing in again, getting Slack back or waiting out a usage limit doesn't resume Misha. "I'm listening in Slack." comes back only once none of these is left.
 
 ## "I can't hear Slack." {#slack-unheard}
 
@@ -88,11 +91,23 @@ The card names the runtime your clone uses, Claude Code or OpenCode, and this se
 
 It worked when **Extensions › What I can't run without** shows your clone's runtime as **Signed in** and the card leaves Home. Nothing was lost: messages that arrived meanwhile waited and are answered once the clone can think again, after you resume if you paused it.
 
+## "I couldn't check whether Claude Code is signed in." {#sign-in-check-failed}
+
+The card names the runtime your clone uses and shows **Couldn't check** with the error that kept the check from answering, such as OpenCode not answering in time, or OpenCode offering the model's provider from its configuration without saying whether it has a key. It doesn't mean you are signed out. Misha checks again by itself every few minutes. Fix what the error names, for example by adding a key for that provider in OpenCode, then click **Check again**. It worked when the card leaves Home. If the same error comes back, [ask for help](#asking-for-help) with its wording.
+
+## "I can't think: Claude Code can't run ..." {#model-unavailable}
+
+The card names the runtime your clone uses and the model chosen on **Settings › What I think with**, with the reason the runtime doesn't offer that model now: OpenCode doesn't know the model's provider, its configuration turns the provider off, or it offers no way to sign in to it. The clone can't answer until it can. Click **Open Settings** and choose another model, or fix what the reason names and check again. It worked when the card leaves Home. Messages that arrived meanwhile waited and are answered once the clone can think again.
+
 ## "I'm out of Claude usage until..." {#claude-usage}
 
 Your Claude plan's usage limit ran out, or on OpenCode your provider's, and the card shows when it resets. Misha still hears Slack, keeps what arrives, and tells you in your self-DM. It never switches runtime or model by itself. You can wait for the reset, or choose another working runtime on **Settings**, or send `use claude code` or `use opencode` in your self-DM; either starts a fresh conversation, and your settings commands still work while usage is limited. Changing only the model keeps that runtime's pause.
 
 It worked when the reset time passes and the card leaves Home. The messages that waited are answered then, possibly hours after they were written, or after you resume if you paused Misha meanwhile.
+
+## "Attempt failed in ..." {#attempt-failed}
+
+Under **Working on now**, a row says an attempt to answer a message failed, with where, what kind of message it was and who wrote it, and Misha's own short words for what went wrong. The full error is in Misha's log, in `~/.misha/logs` ([where to find it](/operate/manage#activity)). "Attempt failed in ..." with a pill such as "Attempt 1 of 3 failed" means Misha tries that message again by itself; nothing to do yet. "Last attempt failed in ..." means no attempts remain: Misha won't try it again and queues a notice about it for your self-DM. If the message still needs an answer, answer it yourself or ask the clone again. If attempts keep failing, [ask for help](#asking-for-help) with the words the row shows.
 
 ## "Something's wrong on my side." {#something-wrong}
 
@@ -104,9 +119,9 @@ Get started shows this while Misha sets itself up, when the Slack tab was opened
 
 ## A program is missing, or Misha needs a restart {#program-missing}
 
-**Extensions › What I can't run without** marks what Misha can't run without (the runtime the clone runs on, Claude Code or OpenCode, git, the browser extension with its helper, and Slack) as **Missing** when it isn't found. A program you added from the Catalogue, such as the GitHub CLI, shows **Not installed** under **Added by you**. Each card offers its next step, such as **Get Claude Code**, **Get OpenCode**, **Get the GitHub CLI**, **Show the extension** or **Install the helper**. The menu bar's **Programs** list says where Misha found each program, or where it looked.
+**Extensions › What I can't run without** marks what Misha can't run without (the runtime the clone runs on, Claude Code or OpenCode, git, the browser extension with its helper, and Slack) as **Missing** when it isn't found. A program you added from the Catalogue, such as the GitHub CLI, shows **Not installed** under **Added by you**. Each card offers its next step, such as **Get Claude Code**, **Get OpenCode**, **Get the GitHub CLI**, **Show the extension** or **Install the helper**. The menu bar's **Programs** list says where Misha found each program it uses, or where it looked; a connector's program, such as `aws`, shows only while that connector is on.
 
-After you install a program while Misha runs, its card says "I found it, but I started before it was installed. Restart me to use it." Click **Restart Misha**. It worked when the card shows its ready word, such as **Signed in** or **Found**. [What Extensions checks](/reference/settings#detection) lists every item.
+After you install a program while Misha runs, its card says "I found it, but I started before it was installed. Restart me to use it." within a few seconds. Click **Restart Misha**. It worked when the card shows its ready word, such as **Signed in** or **Found**. [What Extensions checks](/reference/settings#detection) lists every item.
 
 ## "Misha was updated." {#updated}
 
@@ -197,4 +212,4 @@ In Home's **Recently**, a post marked **Not confirmed** went out without a reply
 
 ## Asking for help {#asking-for-help}
 
-There is no support desk or response-time promise. Contact goes through the invite on the [Dumdum Misha website](https://dumdummisha.ai), or **Book a call with Michal** on the same page. Describe the state in Misha's own words, the steps you took, and a made-up example that reproduces it. Don't paste Slack conversations, sign-in output, Misha's database or unedited screenshots, because they carry other people's messages and your accounts.
+There is no support desk or response-time promise. Contact goes through the invite on the [Dumdum Misha website](https://dumdummisha.ai), or **Book a call with Michal** on the same page. Describe the state in Misha's own words, the steps you took, and a made-up example that reproduces it. The full error is often in Misha's log in `~/.misha/logs`; quote only the lines that matter. Don't paste Slack conversations, sign-in output, Misha's database, whole log files or unedited screenshots, because they carry other people's messages and your accounts.

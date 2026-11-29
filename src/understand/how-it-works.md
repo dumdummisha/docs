@@ -24,7 +24,7 @@ The Mac has to be awake, with the browser open and Slack signed in. Messages fro
 
 ## Slack without a Slack app {#without-a-slack-app}
 
-Misha has no Slack app, bot user or token of its own, so there is nothing for a workspace admin to approve, and in Slack its posts are yours. Your Slack session token stays in your Slack tab: only the extension's code inside that page uses it, sends it only to Slack and never passes it to the app ([where Slack's credentials go](/reference/permissions#where-slack-credentials-go)). Because Misha works through your tab, Slack counts the clone's actions as you being active, whether or not you are at the Mac.
+Misha has no Slack app, bot user or token of its own, so there is nothing for a workspace admin to approve, and in Slack its posts are yours. Your Slack session token stays in your Slack tab: only the extension's code inside that page uses it, sends it only to Slack and never passes it to the app ([where Slack's credentials go](/reference/permissions#where-slack-credentials-go)). The extension writes nothing in your Slack page, so the clone's calls start and extend no Slack activity session ([Slack identity](/privacy#slack-identity)).
 
 Misha depends on how Slack's web client works today, so a change there can stop it hearing or posting until the extension is updated. There is no promised repair time.
 

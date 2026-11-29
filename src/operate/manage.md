@@ -118,16 +118,16 @@ Misha Browser comes with the app and is loaded unpacked from the folder Misha sh
 
 ## Remove Misha {#remove}
 
-Choose **Uninstall Misha…** in the menu bar's Misha menu, or at the end of **Settings** in Misha's window ("Removes me and what I added to this Mac. I ask first and show what I'll remove."). Both start the same uninstall with the same dialogs, and choosing it again while one runs only brings Misha forward. The menu bar item is there before you've activated an invite too. You don't need to quit your Claude Code or OpenCode sessions, close the browser or stop workers first: Misha stops its own programs and workers itself.
+Choose **Uninstall Misha…** in the menu bar's Misha menu, or at the end of **Settings** in Misha's window ("Removes me and what I added to this Mac. I ask first and show what I'll remove."). Both start the same uninstall with the same dialogs, and choosing it again while one runs only brings Misha forward. The menu bar item is there before you've activated an invite too. You don't need to quit your Claude Code or OpenCode sessions, close the browser or stop workers first: Misha stops its own programs and workers itself, and the refusal table and the paragraph on a stop partway, below, say what to do in the rare case it can't.
 
 Before you start, keep what you want. Workers change code in `~/.misha/workers/worktrees`, which may hold work you haven't pushed, and work without a repository leaves its files in `~/.misha/workers/scratch`. The uninstall keeps a work folder that may hold unsaved work, but copy out what you want first. The post record is in `~/.misha/misha.db`.
 
 1. **Confirm.** "Uninstall Misha?" says that Misha stops all its work, your workers included, removes what it added to Claude Code, OpenCode and your browsers (those it finds on this Mac), deletes its files and moves Misha.app to the Trash, and that what it added that you changed since, and work you haven't saved, stay. Tick **Keep Misha's database** to keep `misha.db`. Nothing changes until you click **Uninstall**.
 2. **Misha checks that it can go through.** It pauses and stops every worker that is still running, yours included, when it can verify the worker. If something stops it, "Misha isn't uninstalled" says what to do, one line per reason, and nothing Misha installed has been removed. Do what it says, then choose **Uninstall Misha…** again (the table below). The uninstall never resumes Misha by itself: when it has paused Misha, the dialog says "Misha is paused." and offers **Resume Misha** beside **OK**.
-3. **Misha removes itself.** It removes what it added to Claude Code, OpenCode and the shared skills folder where you haven't changed it, the Misha Browser helper's files when they are exactly as its installer wrote them, and turns **Open at login** off. It removes a downloaded update, asks macOS to forget the permissions you gave it and moves Misha.app to the Trash. Then it ends its own programs that are still running, such as the tool server an open Claude Code or OpenCode session started and Misha Browser's helper, and deletes the work folders nobody changed and its files in `~/.misha`, its logs included, and the database unless you kept it.
+3. **Misha removes itself.** It removes what it added to Claude Code, OpenCode and the shared skills folder where you haven't changed it, the Misha Browser helper's files when they are exactly as its installer wrote them, and turns **Open at login** off. It removes a downloaded update, asks macOS to forget the permissions you gave it and moves Misha.app to the Trash. Then it ends its own programs that are still running, such as the tool server an open Claude Code or OpenCode session started and Misha Browser's helper, and deletes the work folders nobody changed, the files in `~/.misha` it recognises by name, its logs included, and the database unless you kept it. Anything else left in `~/.misha` stays and is listed.
 4. **Read the last window.** "Misha is uninstalled" lists only what is left for you to do, such as "Restart the Claude Code or OpenCode sessions you have open.", "If Misha Browser is still in a browser, remove it on that browser's Extensions page.", the work folders it left and the items that stayed. With nothing left, it says "Nothing is left for you to do." **Show the full list** opens a text file with everything removed, stopped and kept, which stays after Misha quits. Then Misha quits.
 
-After Misha quits, it removes its folders in your Library folder (its support folder, caches and web storage) and its preferences. That step runs after the last window, so no window shows how it went; the full list names what it scheduled. If you reinstall Misha before it has run, the new install can lose its Library data.
+After an uninstall that finishes, once Misha has quit, it removes its folders in your Library folder (its support folder, caches and web storage) and its preferences. That step runs after the last window, so no window shows how it went; the full list names what it scheduled. If you reinstall Misha before it has run, the new install can lose its Library data.
 
 | "Misha isn't uninstalled" says | Do this |
 | --- | --- |
@@ -137,17 +137,17 @@ After Misha quits, it removes its folders in your Library folder (its support fo
 | "Misha couldn't stop its worker ..." | Restart your Mac, then uninstall again. |
 | "Misha couldn't pause." or "Misha couldn't check which of its programs are running." | Uninstall again. If it says this again, Misha's log in `~/.misha/logs` says why. |
 
-A browser still running Misha Browser, open sessions and running workers don't stop the uninstall. Misha Browser itself stays in each browser until you remove it on that browser's Extensions page; removing it there also deletes its queue of messages not yet handed to Misha.
+A browser still running Misha Browser, open sessions and running workers Misha can verify don't stop the uninstall. Misha Browser itself stays in each browser until you remove it on that browser's Extensions page; removing it there also deletes its queue of messages not yet handed to Misha.
 
 The full list groups what Misha kept, each group with what to do:
 
 | Group | Why it stays |
 | --- | --- |
-| Additions it kept | You changed a file or setting after Misha added it, or it is still needed, or Claude Code or OpenCode isn't found any more. |
-| Its notes of what it added | A folder Misha would have to work through is now a link or otherwise unsafe, or the shared skills couldn't be checked. |
+| Additions it kept | You changed a file or setting after Misha added it, it is still needed, or Claude Code or OpenCode isn't on this Mac. |
+| Its notes of what it added | A folder Misha would have to work through is a link or otherwise unsafe, the shared skills couldn't be checked, or some notes were left once the rest was removed. |
 | Native host files: delete them if you no longer use Misha Browser | The files aren't the ones the helper's installer writes for this installation. |
 | Work folders: save the work, then `git worktree remove <path>` | A worktree with changed or ignored files or commits, a scratch folder with files in it, or any work folder while git isn't found or Misha couldn't read its settings. |
-| Misha couldn't identify these | Something in `~/.misha` that Misha doesn't recognise. |
+| Misha couldn't identify these | Something in `~/.misha` that Misha doesn't recognise, or a folder Misha couldn't list. |
 | Misha's list of workers, kept since a record in it is not as Misha writes it | A record in it has an invalid run id or log path, or names a place outside Misha's worker folders, so Misha removes none of the files that record names. |
 | Misha's invite and its pause, kept since the invite could not be removed | A reopened Misha would start paused. |
 | Your database stays | You ticked **Keep Misha's database**. |

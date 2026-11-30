@@ -71,7 +71,7 @@ const FOOTER_MESSAGE = [
   '<a href="/terms">Terms</a>',
   `<a href="${BROWSER_REPOSITORY_URL}">Browser extension source</a>`,
   `<a href="${DOWNLOADS_REPOSITORY_URL}">Downloads and availability</a>`,
-  'Describes the desktop app 0.1.0 as of 2026-11-24',
+  'Describes the desktop app 0.1.0 as of 2026-11-30',
 ].join(' · ')
 
 const description = readmeFirstLine(await readFile(new URL('../README.md', import.meta.url), 'utf8'))

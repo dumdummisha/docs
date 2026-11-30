@@ -103,7 +103,7 @@ When something goes wrong, Misha's app keeps a log in `~/.misha/logs`, one file 
 
 ## Updates {#updates}
 
-Misha updates itself from its [GitHub releases](https://github.com/dumdummisha/desktop-downloads/releases). It checks for a newer release when it starts and each time the Mac wakes from sleep, with no other schedule. A newer release downloads in the background, and once it's ready the menu bar's Misha menu shows one line, **Restart to update Misha**, followed by the release in parentheses. The line shows whatever else the menu says, even before you've activated an invite.
+Misha updates itself from its [GitHub releases](https://github.com/dumdummisha/desktop-downloads/releases). When it starts and each time the Mac wakes from sleep, with no other schedule, it reads a small update file on dumdummisha.ai that names the current release. A newer release downloads in the background, and once it's ready the menu bar's Misha menu shows one line, **Restart to update Misha**, followed by the release in parentheses. The line shows whatever else the menu says, even before you've activated an invite.
 
 - Click **Restart to update Misha** to restart once, on the new version.
 - Or carry on. **Quit Misha** quits and doesn't open Misha again; the downloaded update is installed the next time you open it.

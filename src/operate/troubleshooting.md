@@ -170,7 +170,7 @@ When the clone or a worker reports it doesn't have a tool while **Extensions** s
 
 ## A review you asked for is waiting for GPT {#gpt-review-waiting}
 
-A fresh setup requires no GPT review. If your request or your Routines ask for one, it needs OpenCode signed in to that model's provider, with usage left. When it isn't, the review waits, there's no Home card for the wait, and you learn of it from what the clone reports.
+A new account's default Routines ask for a review in a separate session, on the other provider when both Claude Code and OpenCode are set up for workers. A review on a GPT model, whether those Routines or your request ask for it, needs OpenCode signed in to that model's provider, with usage left. When it isn't, the review waits, there's no Home card for the wait, and you learn of it from what the clone reports.
 
 Add **GPT** from the **Catalogue** on Extensions, and check its card under **Added tools**: it shows **Signed in** once OpenCode is signed in to OpenAI. Sign in with **Sign in to OpenAI** if it says so, or wait for the reset the worker reports. Whether the waiting review then starts by itself isn't established, so if nothing moves once the model works again, ask the clone in the same thread to continue.
 

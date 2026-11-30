@@ -109,7 +109,7 @@ If setting itself up fails, the step says why and offers a way back:
 
 When Let me hear Slack is done, it says "Say hi in your self-DM. My answer waits on Home under "Waiting for your OK"; approve it there and it arrives in Slack." and offers **Go to Home**. Your self-DM is the direct message to yourself in Slack.
 
-1. Write "hi" to yourself in Slack. A question works too: the clone answers it. To answer, it reads the latest 50 messages of your self-DM, so messages there from before you installed Misha, an earlier install's included, are part of what it reads.
+1. Write "hi" to yourself in Slack. A question works too: the clone answers it. For this first answer, Misha reads up to 50 recent top-level messages in your self-DM, which can include messages from before this install.
 2. Go back to Misha: nothing in Slack or on your desktop tells you the answer is waiting. Click **Go to Home**, or, with the window closed, click Misha in the menu bar and choose **Waiting for your OK: 1**, which opens Home. Under **Waiting for your OK**, a card headed "You wrote in your self-DM" shows your message, and the clone's answer under **My reply**.
 3. Click **Approve**.
 

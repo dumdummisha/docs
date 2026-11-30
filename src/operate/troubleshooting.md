@@ -83,7 +83,7 @@ While the Mac sleeps, the browser captures nothing and the clone answers nothing
 
 ## "I'm paused." {#paused}
 
-The clone answers only your self-DM commands, starts no workers and stops the ones it started. The window, the menu bar, `pause` in your self-DM and Misha's setup tool in Claude Code or OpenCode can all pause it. Click **Resume** on Home, or send `resume`. It worked when the paused card leaves Home: it shows "I'm listening in Slack." or the next problem in [the order above](#which-card). Requests queued before the pause continue now; messages that reached the clone while it was paused weren't kept, so ask again where one matters. If the card says a worker couldn't be stopped, see [Pause Misha](/operate/manage#pause).
+The clone answers only your self-DM commands, starts no workers and tries to stop the ones it started. The window, the menu bar, `pause` in your self-DM and Misha's setup tool in Claude Code or OpenCode can all pause it. Click **Resume** on Home, or send `resume`. It worked when the paused card leaves Home: it shows "I'm listening in Slack." or the next problem in [the order above](#which-card). Requests queued before the pause continue now; an ordinary message processed while it was paused wasn't kept, so ask again where one matters. If the card says a worker couldn't be stopped, see [Pause Misha](/operate/manage#pause).
 
 ## "I can't think: Claude Code is signed out." {#claude-signed-out}
 

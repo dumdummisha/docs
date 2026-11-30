@@ -76,7 +76,7 @@ Signing in to Google Workspace, or to Jira and Confluence, needs an OAuth client
 | Google Workspace | `~/.config/opencode/google-workspace-credentials.json` | A Desktop app OAuth client in a Google Cloud project of yours, with the Google Docs, Google Sheets and Google Drive APIs enabled. The sign-in asks for `openid`, `email`, `https://www.googleapis.com/auth/documents`, `https://www.googleapis.com/auth/spreadsheets` and `https://www.googleapis.com/auth/drive.file`. Google's guide: [Create a Desktop app client](https://developers.google.com/workspace/guides/create-credentials#desktop-app). |
 | Jira and Confluence | `~/.config/opencode/atlassian-credentials.json` | An OAuth 2.0 (3LO) app in Atlassian's developer console with the callback URL `http://localhost:8976/callback`, which Misha listens on during the sign-in, and the permissions listed below. Atlassian's guide: [OAuth 2.0 (3LO) apps](https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/). |
 
-Each file holds the client's ID and secret, and nothing else:
+Create the file at the path above with permissions `600` (only your macOS user can read and write it) before adding the secret. Keep it outside repositories and shared folders, and put the credentials directly in the file, not in a terminal command, chat or support email. It must contain:
 
 ```json
 { "clientId": "...", "clientSecret": "..." }
@@ -102,7 +102,7 @@ Turn it off once you trust how the clone works. Turning it off pre-approves new 
 
 ## Pause {#pause}
 
-**Pause Misha** is in the window's sidebar, on **Settings › What I think with** and in the menu bar's Misha menu, and `pause` works in your self-DM. Pausing stops the clone and the workers it started. Messages that reach it while paused aren't kept for later; requests it had already queued continue when you **Resume**. Your own Claude Code and OpenCode sessions keep working. [Pause Misha](/operate/manage#pause) has the details.
+**Pause Misha** is in the window's sidebar, on **Settings › What I think with** and in the menu bar's Misha menu, and `pause` works in your self-DM. Pausing stops the clone's replies, reactions and new work, except answers to your self-DM commands, and tries to stop the workers it started; Home reports any failure. Ordinary messages it processes while paused aren't kept for later; requests it had already queued continue when you **Resume**. Your own Claude Code and OpenCode sessions keep working. [Pause Misha](/operate/manage#pause) has the details.
 
 ## What it runs on {#thinking}
 

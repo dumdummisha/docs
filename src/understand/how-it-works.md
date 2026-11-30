@@ -64,7 +64,7 @@ The app enforces this, not the clone's instructions. It sends only what matches 
 
 ## What else you control {#control}
 
-- **Pause** stops the clone and the workers it started, from the window, the menu bar or your self-DM ([Pause Misha](/operate/manage#pause)). Workers you start from your own sessions keep running.
+- **Pause**, from the window, the menu bar or your self-DM, stops the clone's replies and new work and tries to stop the workers it started ([Pause Misha](/operate/manage#pause)). Workers you start from your own sessions keep running.
 - **Who may ask for work**, **Channels I watch**, **Who I ignore** and **Repositories** decide who the clone answers, who can start work and which code it reads ([Make it yours](/use/make-it-yours)).
 - **Routines** are your standing instructions for work. They grant nothing: access stays in your settings, and a colleague's message can't change them.
 - **Extensions** is where you add and remove the services Misha may use.

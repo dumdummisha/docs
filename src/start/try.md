@@ -23,7 +23,7 @@ There is no Slack app to install, so there's nothing for a workspace admin to ap
 
 Until you trust how it works, your clone shows you every reply, reaction and file before it goes out, and every piece of work before it starts, on Home in Misha's window. Nothing goes out and no work starts until you approve it. One switch holds both, on for a new clone, and you turn it off when you're ready ([Make it yours](/use/make-it-yours#approvals)).
 
-**Pause** stops the clone and the workers it started, from the window, the menu bar or your self-DM. Your own Claude Code and OpenCode sessions keep working.
+**Pause**, from the window, the menu bar or your self-DM, stops the clone's replies and new work and tries to stop the workers it started; Home tells you if one won't stop. Your own Claude Code and OpenCode sessions keep working.
 
 ## Marked by default, or stealth mode {#marker}
 

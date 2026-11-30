@@ -9,7 +9,7 @@ next:
 
 # Control and maintain Misha
 
-Pause is the brake: the clone stops, the workers it started are stopped, and Misha stops watching Slack for the clone until you resume. Approvals are the everyday control: what the clone would send or start waits on Home for your OK. For a problem Misha shows you, see [Troubleshooting](/operate/troubleshooting).
+Pause is the brake: until you resume, the clone stops replies, reactions and new work, except answers to your self-DM commands, and Misha tries to stop the workers it started. Misha still receives Slack events. Approvals are the everyday control: what the clone would send or start waits on Home for your OK. For a problem Misha shows you, see [Troubleshooting](/operate/troubleshooting).
 
 ## Pause Misha {#pause}
 
@@ -23,8 +23,8 @@ The window's sidebar, **Settings › What I think with**, the menu bar's Misha m
 While Misha is paused:
 
 - The answer being written is cancelled. The clone answers only your self-DM commands, such as `settings` and `resume`, and posts nothing else in Slack. Workers of the clone's work can't post.
-- No new worker starts on the clone's work, and Misha stops every worker on that work that still runs, including the workers those started. Home says how that went.
-- Messages that reach the clone while paused aren't queued for it to catch up on. A `hands off` you send in a thread while paused doesn't count, so send it again after you resume. Requests already queued before the pause continue once you resume.
+- No new worker starts on the clone's work, and Misha tries to stop every worker on that work that still runs, including the workers those started. Home says how that went.
+- Misha still receives and records Slack events, but an ordinary message it processes while paused isn't queued for the clone to catch up on; one captured during the pause and processed after you resume can be answered. A `hands off` you send in a thread while paused doesn't count, so send it again after you resume. Requests already queued before the pause continue once you resume.
 - A worker the pause stopped doesn't start again on resume: the clone tells whoever asked, and you ask again to continue. What it changed stays in its worktree in `~/.misha/workers/worktrees`.
 - Your own Claude Code and OpenCode sessions, and the workers they start, keep every Misha tool and keep posting.
 - Something you already approved on Home waits and goes out when you resume. A message already on its way to Slack may still land.
@@ -49,7 +49,7 @@ Pause can't reach what has left your Mac. A posted message, a merged pull reques
 
 | You | The clone | Workers | Slack messages |
 | --- | --- | --- | --- |
-| Pause | Answers only your self-DM commands | Misha stops the clone's (check Home); none start on its work. Your own sessions' workers keep running | Not queued for the clone; requests queued before the pause continue on resume |
+| Pause | Answers only your self-DM commands | Misha tries to stop the clone's (check Home); none start on its work. Your own sessions' workers keep running | Received, but one processed while paused isn't queued for the clone; requests queued before the pause continue on resume |
 | Close the window | Keeps answering: Misha stays in the menu bar | Keep running | Taken in as usual |
 | Quit Misha | Stops | Keep running: they are separate processes | Not taken in. While the browser runs, the extension queues up to 2,000 until Misha takes them in again |
 | Close Slack or the browser | Hears nothing and answers nothing | Keep running; their Slack posts fail | Not captured; see [Troubleshooting](/operate/troubleshooting#slack-unheard) |

@@ -89,7 +89,7 @@ The clone answers only your self-DM commands, starts no workers and tries to sto
 
 The card names the runtime your clone uses, Claude Code or OpenCode, and this section reads the same for both. The clone runs on your own sign-in to it, and that sign-in on this Mac ended, so the clone can't answer. Click **Sign in to Claude** or **Sign in to OpenCode**, which opens Terminal with `claude auth login` or `opencode auth login`, and finish signing in there. On OpenCode, reconnect the provider of the model chosen on **Settings › What I think with**.
 
-It worked when **Extensions › What I can't run without** shows your clone's runtime as **Signed in** and the card leaves Home. Nothing was lost: messages that arrived meanwhile waited and are answered once the clone can think again, after you resume if you paused it.
+It worked when **Extensions › What I can't run without** shows your clone's runtime as **Signed in** and the card leaves Home. Messages queued while the runtime was signed out are answered once the clone can think again, after you resume if you paused it. An ordinary message Misha processed while paused wasn't queued, so ask again where one matters.
 
 ## "I couldn't check whether Claude Code is signed in." {#sign-in-check-failed}
 

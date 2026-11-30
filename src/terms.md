@@ -36,6 +36,8 @@ Misha works through accounts you hold with other companies, and their terms appl
 - GitHub, Atlassian, Google, Figma, Fireflies and AWS, where you connect them.
 - Your employer or client, including its policies on AI tools, data, code and personal agents.
 
+Separately, update checks reach Vercel, which hosts dumdummisha.ai, and update downloads reach GitHub. The app uses no account with either for updates; their terms apply to those requests.
+
 The publisher doesn't run or control these services and has no agreement with them on your behalf. Their availability, usage limits, prices and changes are theirs. Misha itself costs nothing: you pay only for your own Claude and for any model provider you use through OpenCode. The publisher may charge for Misha later, by changing these terms.
 
 Dumdum Misha is not affiliated with or endorsed by Slack, Anthropic, Google or the makers of OpenCode. Their names, and the other product names on this site, are their owners' trademarks.

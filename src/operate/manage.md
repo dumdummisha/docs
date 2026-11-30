@@ -83,7 +83,7 @@ A connector you add or remove counts for the clone, its workers and your own Cla
 Home shows, top to bottom:
 
 - **The status card**: "I'm listening in Slack.", "I'm connecting to Slack." while Misha connects, or the problem that stops the clone ([Troubleshooting](/operate/troubleshooting)).
-- **Needs you**, only when something does: a connector that needs you to sign in again (with its sign-in button or **Open Extensions**), a setup Misha couldn't finish in Claude Code or OpenCode, work folders Misha left in place, and paths its last cleanup left.
+- **Needs you**, only when something does: a connector that needs you to sign in, or to sign in again (with its sign-in button or **Open Extensions**), a setup Misha couldn't finish in Claude Code or OpenCode, work folders Misha left in place, and paths its last cleanup left.
 - **Waiting for your OK**, while anything waits ([above](#approvals)).
 - **Working on now**: each answer being written and each worker, with who asked, where and for how long, and each attempt to answer a message that failed ([what a failed attempt says](/operate/troubleshooting#attempt-failed)).
 - **Recently**: newest first, what Misha posted, edited, shared and reacted to in Slack, and what it decided without posting, such as "Let a message in #shop-backend be." **Open in Slack** opens a row's message in your browser, **Show message** reads it from Slack, and **Load more** shows older rows.

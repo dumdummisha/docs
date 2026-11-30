@@ -39,10 +39,10 @@ Select the diagram to open it full size. Teal ends with a result, orange waits, 
 1. A Slack message reaches your clone.
 2. The clone reads the thread and judges the request. While **Require my approval** is on, its reply, and any work it would start, waits on Home for your OK; declined, nothing goes out or starts.
 3. Staging, production and a release are refused. A change to someone else's code or document needs their approval first.
-4. **A question** one read settles gets a marked answer naming its source. If it needs more and the asker may not ask for work, the rest goes to you.
+4. **A question** one read settles gets a marked answer naming its source. If a request needs more and the asker may not ask for work, the clone answers every part a read settles and only the rest goes to you. What is yours alone waits for you: your own time and plans, a decision no source settles, and a step you keep, such as a merge or a release. The clone is told to say in the same reply what it found and what waits on whom, never to answer only that it passed the request on, and never to say when you will answer.
 5. **Your own change** to a Doc, Sheet, ticket or page is made by the clone, which says what changed. If anyone else asks, nothing changes and it goes to you.
 6. **Research** goes to a worker, which reports with sources and doubts. A confirmed problem goes on as work.
-7. **Work** goes to workers, one per independent part. It ends with an open pull request, a merge where workers may merge, or a result in the thread. It can also wait on something missing, stop (you paused, or it failed twice), be blocked by a missing sign-in, or ask you one short question.
+7. **Work** goes to workers, one per independent part. It ends with an open pull request, a merge where workers may merge, or a result in the thread. It can also wait on something missing, stop (you paused, or it failed twice), have one part blocked by a missing sign-in while the independent parts go ahead, or ask you one short question.
 
 ## Follow the work and take it over {#follow-and-take-over}
 

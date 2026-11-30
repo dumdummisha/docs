@@ -11,7 +11,7 @@ Misha registers one MCP server, `misha`, in your own Claude Code (user scope) an
 
 In Claude Code the tools are named `mcp__misha__<tool>`, in OpenCode just `<tool>`. The setup command, `/misha-core:misha-setup` in Claude Code and `/misha-core/misha-setup` in OpenCode, walks through setup with these same tools. No clone turn lists them and no worker profile grants them: they are for your own sessions.
 
-The `misha` server also serves your Slack tools, worker tools and the connectors you added. This page covers only the tools that check and configure Misha.
+The `misha` server also serves your Slack tools, worker tools, `sessions_catch_up` for [session catch-up](/privacy#session-catch-up) and the connectors you added. This page covers only the tools that check and configure Misha.
 
 ## The tools {#tools}
 
@@ -61,6 +61,8 @@ A change takes effect as the same change in the window does ([When a change take
 | `set-connector` | `connector`, `isOn` | Adds or removes a connector, as **Add** and **Remove** in the Catalogue do. |
 | `set-program` | `program`: `opencode` (GPT) or `github`, `isOn` | Adds or removes a program for Extensions to check. It grants nothing. |
 | `set-unchecked-requests` | `isShown` | Whether Home shows Misha's checks with Slack, **Show my checks with Slack** in the window. |
+| `set-stealth` | `isOn` | Whether the clone's and its workers' posts outside your self-DM go without the marker, **Post without my marker** in the window. |
+| `set-session-catch-up` | `isOn` | Whether Misha may read your own Claude Code and OpenCode sessions and keep summaries of them, **Read your coding sessions** in the window ([Your coding sessions](/reference/settings#coding-sessions)). Turning it off deletes Misha's summary cache, not what OpenCode keeps of its summary runs. |
 | `describe` | None | Changes nothing. |
 
 People and channels are named by their Slack ids, which your Slack tools in the same session can find. The colleagues' commands, `hands off`, `hands on`, `pause` and `resume` aren't settings changes here: pause with `misha_pause` and `misha_resume`, and send the others in Slack.

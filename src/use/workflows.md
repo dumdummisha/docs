@@ -22,7 +22,7 @@ Made-up requests from an owner, Leo Novak, in his self-DM (the direct message to
 
 Workers use the model of the runtime the clone runs on (Claude on Claude Code, GPT on OpenCode) unless you or your [Routines](/use/make-it-yours#routines) name another model. GPT runs through your OpenCode signed in to OpenAI; add **GPT** from the **Catalogue** on Extensions and it checks that sign-in. A service the request needs, such as Jira or Google, has to be added on Extensions too ([Tools and services](/use/make-it-yours#connect-for-a-task)).
 
-Misha ships no ticket, review or deploy procedure of its own. Which tracker the work uses, whether anything is reviewed and how far it goes come from your request and your Routines, just as in your own sessions.
+How work is done comes from your request and your Routines, just as in your own sessions: which tracker it uses, whether anything is reviewed and how far it goes. A new account's Routines start with [a default](/use/make-it-yours#routines) you can change or clear; Misha has no procedure beyond them.
 
 ## Who may ask for what {#who-may-ask}
 

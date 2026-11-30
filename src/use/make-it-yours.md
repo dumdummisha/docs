@@ -55,9 +55,20 @@ For a folder with a remote, **May merge** starts off, so pull requests stay open
 
 **Settings › How I take work › Routines** is how you automate your own way of working: up to 2000 characters of standing instructions, one per line, when something happens, what to do, then whether to tell you or ask you. Name your skills and `/commands` here and workers follow them.
 
+A new account starts with default Routines, shown here as ordinary text you can edit:
+
+- A code change someone allowed asks for in a linked folder goes to a worker that has its plan reviewed before writing code, then opens a pull request that is reviewed until approved. Where **May merge** is off it stops there, and the merge is yours. Where it is on, it merges after the checks pass, and checks the change on your development environment when the merge deploys there and the worker has access.
+- A bug report is first investigated by a read-only researcher from runtime evidence; a misunderstanding gets an answer.
+- Dependency updates go one pull request at a time, and a risky one waits for you.
+- Every review runs in a separate session, on the other provider when both Claude Code and OpenCode are set up for workers. After a usage limit, work resumes only when someone asks after the reset.
+- A merge that would deploy to staging or production stops unmerged. Staging, production and releases stay yours.
+- A change someone else's repository needs becomes a short ticket for them, and their code change needs their approval.
+
+Accounts created before this default existed keep their Routines as they were.
+
 <figure class="shot"><img class="shot__image" src="/captures/settings-routines.png" alt="The routines card with Leo's standing instruction for a fix: a worker updates its ticket, fixes it in its own worktree with a regression test, and opens a pull request for review." width="1544" height="912" loading="lazy" decoding="async"><figcaption class="shot__caption">Leo Novak's routine for a fix: a worker updates its ticket, fixes it in its own worktree and opens a pull request for review. Made-up example.</figcaption></figure>
 
-Your own request in the moment comes first, then your Routines. Routines grant no access, a colleague's message can't change them, and they shouldn't hold passwords or tokens. Leave the field empty and the clone works its usual way. In your self-DM, `set routines <text>` replaces them whole.
+Your own request in the moment comes first, then your Routines. Routines grant no access, a colleague's message can't change them, and they shouldn't hold passwords or tokens. Clear the field and the clone works its usual way: a cleared field stays empty, and Misha never puts the default back. In your self-DM, `set routines <text>` replaces them whole.
 
 Routines cover work anyone allowed asks for, not only yours. They react to messages: Misha runs nothing on a timer, so "every Friday" means you ask on Friday.
 
@@ -120,7 +131,7 @@ By default, your clone's posts start with its emoji and are set in italics, so p
 
 <figure class="shot"><img class="shot__image" src="/captures/settings-icon.png" alt="The icon card: the emoji every post starts with, and a preview of a post by Leo Novak." width="1544" height="960" loading="lazy" decoding="async"><figcaption class="shot__caption">The icon card, with a preview of how a post by Leo Novak's clone starts. Made-up example.</figcaption></figure>
 
-**Personality**, in the same category, is how the clone should sound, in your own words, up to 2000 characters. It shapes tone, language and formatting, not what the clone may do. For example:
+**Personality**, in the same category, is how the clone should sound, in your own words, up to 2000 characters. It shapes tone, language and formatting, not what the clone may do. A new account starts with a default: light sass for pure bait (one short dry joke about the situation or the clone, never about the person) and patient help for anyone who needs it. Change it or clear it; a cleared field stays empty. For example:
 
 > Reply in English, in two or three sentences. Link the ticket or file you read. Keep the humour to a minimum.
 

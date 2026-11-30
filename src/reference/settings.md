@@ -82,8 +82,8 @@ These work only in a one-to-one DM with you, never in a group DM or channel. Som
 | `account` | The Slack account the clone answers as, and your self-DM there. Each Slack account Misha has answered as keeps settings of its own. | Chosen when an account's settings are first saved; no control changes it. |  |
 | `icon` | The emoji every post of the clone starts with. Writing it in a message calls the clone. | :misha: | Format checked when saved |
 | `isStealth` | Whether the clone's and its workers' posts outside your self-DM go without the marker: the icon in front and the clone's italics. In your self-DM they stay marked, and the icon still calls the clone. | Off, for a new account and for settings saved before it existed. |  |
-| `personality` | Your words on how the clone sounds: tone and wording only, never what it may do. | Empty, so the clone's own plain style. | Up to 2,000 characters |
-| `routines` | Your standing instructions for work: when something happens, what the clone does and what it tells you. They grant no access. | Empty, so none. | Up to 2,000 characters |
+| `personality` | Your words on how the clone sounds: tone and wording only, never what it may do. | A new account starts with Misha's default personality. Cleared, it stays empty, so the clone's own plain style. | Up to 2,000 characters |
+| `routines` | Your standing instructions for work: when something happens, what the clone does and what it tells you. They grant no access. | A new account starts with Misha's [default Routines](/use/make-it-yours#routines). Cleared, they stay empty, so none. | Up to 2,000 characters |
 | `notes` | What the clone remembers, in your exact words, numbered from 1. | None. | Up to 200 notes; 1,000 characters each |
 | `rules` | Who the clone ignores or soft-ignores. | Nobody. | Names up to 80 characters; levels `ignore`, `soft-ignore` |
 | `allowed` | Who besides you may ask the clone for work. | Nobody but you. | Names up to 80 characters |

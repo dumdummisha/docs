@@ -71,7 +71,7 @@ Slack and GitHub are built in. To let the clone and its workers use Jira, Google
 
 ### Google Workspace and Jira need an OAuth client of your own {#oauth-client}
 
-Signing in to Google Workspace, or to Jira and Confluence, needs an OAuth client that you create in your own Google or Atlassian account: Misha comes with none. Until you add one, the sign-in on the connector's card says "I can't open Google's sign-in: this Mac has no Google OAuth client for me to sign in with. Ask whoever maintains me to add one, then sign in again." (for Atlassian, "no Atlassian OAuth app"). On your own Mac, you are the one who adds it.
+Signing in to Google Workspace, or to Jira and Confluence, needs an OAuth client that you create in your own Google or Atlassian account: Misha comes with none. The connector's card in the **Catalogue** says so before you add it, and so do its card under **Extensions › Added tools** and Home's card while it needs a sign-in: "To sign in, I need an OAuth client you make in your own Google Cloud project." (for Atlassian, "To sign in, I need an OAuth app you make in Atlassian's developer console."), with a **How to set it up** link to this section. Until the file is there, the sign-in says "I can't open Google's sign-in: it needs an OAuth client of your own, saved in ~/.config/opencode/google-workspace-credentials.json, and that file isn't there. Add it, then try again." (for Atlassian, "an OAuth app of your own, saved in ~/.config/opencode/atlassian-credentials.json").
 
 | Connector | The file Misha reads | The client it must be |
 | --- | --- | --- |
@@ -84,7 +84,7 @@ Create the file at the path above with permissions `600` (only your macOS user c
 { "clientId": "...", "clientSecret": "..." }
 ```
 
-Then click the sign-in button on the connector's card again. A file Misha can't read as this shape stops the sign-in with an error on the card.
+Then click the sign-in button on the connector's card again. A file Misha can't read as this shape stops the sign-in, and the card says which file to check: "I can't open Google's sign-in: I can't read the OAuth client in ~/.config/opencode/google-workspace-credentials.json. Check that it's JSON with a clientId and a clientSecret, and that you can open it, then try again." (for Atlassian, "the OAuth app in ~/.config/opencode/atlassian-credentials.json").
 
 ::: details The permissions the Jira and Confluence sign-in asks for
 Jira: `read:jira-work`, `write:jira-work`, `read:jira-user`, `manage:jira-project`, `manage:jira-configuration`, `read:board-scope:jira-software`, `write:board-scope:jira-software`, `read:board-scope.admin:jira-software`, `write:board-scope.admin:jira-software`, `read:sprint:jira-software`, `write:sprint:jira-software`, `read:epic:jira-software`, `write:epic:jira-software`, `read:issue:jira-software`, `write:issue:jira-software`, `read:issue:jira`, `write:issue:jira`, `delete:issue:jira`, `read:issue-link:jira`, `write:issue-link:jira`, `delete:issue-link:jira`, `read:comment:jira`, `write:comment:jira`, `read:project:jira`, `read:user:jira`.

@@ -25,6 +25,7 @@ Each heading is a problem as Misha words it, mostly on Home's status card, with 
 - [Out of Claude or OpenCode usage](#claude-usage)
 - [An attempt to answer failed](#attempt-failed)
 - [Something's wrong on my side](#something-wrong)
+- [My settings were saved, but I couldn't start](#couldnt-start)
 - [Slack's tab needs a reload](#slack-reload)
 - [A program is missing, or Misha needs a restart](#program-missing)
 - [Misha was updated](#updated)
@@ -112,6 +113,10 @@ Under **Working on now**, a row says an attempt to answer a message failed, with
 ## "Something's wrong on my side." {#something-wrong}
 
 The card shows **Not running** and a plain error: Misha couldn't read its settings or its runtime failed. Click **Restart Misha**. It worked when the card shows any other state. If the same error comes back, Misha can't serve until its cause is fixed; [ask for help](#asking-for-help) with the error's wording.
+
+## "My settings were saved, but I couldn't start." {#couldnt-start}
+
+Get started says this on **Let me hear Slack**, with the reason, when Misha saved its settings for your Slack account but couldn't start answering as it. The lead line above the steps says "I couldn't start. Restart me to try again.", the step offers **Restart Misha** instead of **Go to Home**, and Home shows the same problem as ["Something's wrong on my side."](#something-wrong) Click **Restart Misha**. It worked when Let me hear Slack offers **Go to Home**. If the same reason comes back, [ask for help](#asking-for-help) with its wording.
 
 ## "Slack's tab needs a reload before I can use it." {#slack-reload}
 

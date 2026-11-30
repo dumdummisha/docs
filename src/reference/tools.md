@@ -61,6 +61,7 @@ A change takes effect as the same change in the window does ([When a change take
 | `set-connector` | `connector`, `isOn` | Adds or removes a connector, as **Add** and **Remove** in the Catalogue do. |
 | `set-program` | `program`: `opencode` (GPT) or `github`, `isOn` | Adds or removes a program for Extensions to check. It grants nothing. |
 | `set-unchecked-requests` | `isShown` | Whether Home shows Misha's checks with Slack, **Show my checks with Slack** in the window. |
+| `set-stealth` | `isOn` | Whether the clone's and its workers' posts outside your self-DM go without the marker, **Post without my marker** in the window. |
 | `set-session-catch-up` | `isOn` | Whether Misha may read your own Claude Code and OpenCode sessions and keep summaries of them, **Read your coding sessions** in the window ([Your coding sessions](/reference/settings#coding-sessions)). Turning it off deletes the summaries. |
 | `describe` | None | Changes nothing. |
 

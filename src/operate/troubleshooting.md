@@ -116,7 +116,7 @@ The card shows **Not running** and a plain error: Misha couldn't read its settin
 
 ## "My settings were saved, but I couldn't start." {#couldnt-start}
 
-Get started says this on **Let me hear Slack**, with the reason, when Misha saved its settings for your Slack account but couldn't start answering as it. The lead line above the steps says "I couldn't start. Restart me to try again.", the step offers **Restart Misha** instead of **Go to Home**, and Home shows the same problem as ["Something's wrong on my side."](#something-wrong) Click **Restart Misha**. It worked when Let me hear Slack offers **Go to Home**. If the same reason comes back, [ask for help](#asking-for-help) with its wording.
+Get started says this on **Let me hear Slack**, with the reason, when Misha saved its settings for your Slack account but couldn't start answering as it. The lead line above the steps says "I couldn't start. Restart me to try again.", the step offers **Restart Misha** instead of **Go to Home**, and Home shows the same problem as ["Something's wrong on my side."](#something-wrong) Click **Restart Misha**. After restarting, open Misha from the menu bar. It worked when Home no longer shows "Something's wrong on my side." If Home shows another status card, follow its section on this page. If the same reason comes back, [ask for help](#asking-for-help) with its wording.
 
 ## "Slack's tab needs a reload before I can use it." {#slack-reload}
 

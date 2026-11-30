@@ -8,11 +8,11 @@ outline: [2, 3]
 
 # Terms of use
 
-**Effective 27 November 2026.** These terms cover the Misha app for macOS, the Misha Browser extension and its native host, this documentation site and the landing page at [dumdummisha.ai](https://dumdummisha.ai). By installing or using Misha, you agree to them. What happens to your data is in [Privacy and security](/privacy).
+**Effective 30 November 2026.** These terms cover the Misha app for macOS, the Misha Browser extension and its native host, this documentation site and the landing page at [dumdummisha.ai](https://dumdummisha.ai). By installing or using Misha, you agree to them. What happens to your data is in [Privacy and security](/privacy).
 
 ## Who offers Misha {#publisher}
 
-Misha is offered by the publisher of Dumdum Misha, named under [Who makes it](/start/try#publisher) and called "the publisher" here. Misha has no server of its own: it runs on your Mac and works through your own accounts.
+Misha is offered by the publisher of Dumdum Misha, named under [Who makes it](/start/try#publisher) and called "the publisher" here. You reach the publisher at [michal@dumdummisha.ai](mailto:michal@dumdummisha.ai). Misha has no server of its own: it runs on your Mac and works through your own accounts.
 
 ## Who may use it {#eligibility}
 
@@ -36,7 +36,9 @@ Misha works through accounts you hold with other companies, and their terms appl
 - GitHub, Atlassian, Google, Figma, Fireflies and AWS, where you connect them.
 - Your employer or client, including its policies on AI tools, data, code and personal agents.
 
-The publisher doesn't run or control these services and has no agreement with them on your behalf. Their availability, usage limits, prices and changes are theirs. Misha itself costs nothing: you pay only for your own Claude and for any model provider you use through OpenCode.
+The publisher doesn't run or control these services and has no agreement with them on your behalf. Their availability, usage limits, prices and changes are theirs. Misha itself costs nothing: you pay only for your own Claude and for any model provider you use through OpenCode. The publisher may charge for Misha later, by changing these terms.
+
+Dumdum Misha is not affiliated with or endorsed by Slack, Anthropic, Google or the makers of OpenCode. Their names, and the other product names on this site, are their owners' trademarks.
 
 ## Acceptable use {#acceptable-use}
 
@@ -49,7 +51,7 @@ Don't use Misha to:
 
 ## Licences {#licences}
 
-While these terms apply, you may use the Misha app for yourself. The Misha Browser extension and this site's code and prose are open source under the Apache License 2.0, which governs them. The Dumdum Misha name, mascot and app icon are brand artwork and are not licensed for reuse.
+While these terms apply, you may install and use the Misha app for yourself: personally, and for your own work, including work you do for an employer. You may not redistribute, sell or resell the Misha app, or reverse engineer, decompile or disassemble it, except where the law gives you that right regardless of these terms. The Misha Browser extension and this site's code and prose are open source under the Apache License 2.0, which governs them. The Dumdum Misha name, mascot and app icon are brand artwork and are not licensed for reuse.
 
 ## The AI can be wrong {#ai-mistakes}
 
@@ -65,7 +67,7 @@ To the extent the law allows, the publisher is not liable for indirect, incident
 
 ## Ending use {#termination}
 
-You can stop at any time: pause Misha, or remove it with **Uninstall Misha…** ([Remove Misha](/operate/manage#remove)). The publisher may end your right to use Misha at any time, for example if you break these terms, and may stop offering, updating or inviting people to Misha. When your right ends, stop using Misha and uninstall it. The sections on your responsibility, no warranty and limitation of liability still apply afterwards.
+You can stop at any time: pause Misha, or remove it with **Uninstall Misha…**, in the menu bar or at the end of **Settings** ([Remove Misha](/operate/manage#remove)). The publisher may end your right to use Misha at any time, for example if you break these terms, and may stop offering, updating or inviting people to Misha. When your right ends, stop using Misha and uninstall it. The sections on your responsibility, no warranty and limitation of liability still apply afterwards.
 
 ## Changes to these terms {#changes}
 
@@ -73,4 +75,4 @@ A change updates the effective date at the top. Every earlier version is in the 
 
 ## Contact {#contact}
 
-Ask through the invite link on [dumdummisha.ai](https://dumdummisha.ai), or book a call there. No support response time is promised.
+Email [michal@dumdummisha.ai](mailto:michal@dumdummisha.ai), or book a call on [dumdummisha.ai](https://dumdummisha.ai). No support response time is promised.

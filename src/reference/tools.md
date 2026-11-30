@@ -98,4 +98,4 @@ Switch the clone to OpenCode:
 { "mutation": { "type": "set-runtime", "runtime": "opencode" }, "expectedRevision": 41 }
 ```
 
-Pause Misha: call `misha_pause` with no input. It answers "Misha is paused: the clone and its Slack watching are stopped until it resumes, but for the owner's self-DM commands; your own sessions' Misha tools and workers keep working."
+Pause Misha: call `misha_pause` with no input. It answers "Misha is paused: until it resumes, the clone only answers the owner's self-DM commands, and Misha tries to stop its workers; your own sessions' Misha tools and workers keep working."

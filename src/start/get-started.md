@@ -104,6 +104,7 @@ If setting itself up fails, the step says why and offers a way back:
 | "Slack isn't signed in to Shop anymore, where I was setting myself up as you." | Sign in to that workspace again and Misha finishes, or click another workspace's button. |
 | "I couldn't read your self-DM through Slack.", "I couldn't save my settings." or "I couldn't tell whether my settings were saved.", each with a reason | Fix what the reason names, then click **Check again**. If Slack is still loading, wait for it first. |
 | "My extension is running, and Slack is signed in to Shop. I set myself up as you once I can think." | Finish [Give me consciousness](#consciousness) first. |
+| "My settings were saved, but I couldn't start.", with a reason | Click **Restart Misha** ([what it means](/operate/troubleshooting#couldnt-start)). |
 
 ## Step 3: Say hi {#first-reply}
 

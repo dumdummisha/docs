@@ -18,7 +18,7 @@ Misha is an app on your Mac. It reads and posts in Slack through your signed-in 
 - **The Misha Browser extension**, in Chrome or Brave, hears new messages in your Slack tab and posts what Misha sends. A small helper on your Mac connects it to the app.
 - **The Misha app** keeps your settings and its records, decides which messages are for the clone, and holds what waits for your OK on Home.
 - **The clone** is one session of your Claude Code or OpenCode that answers in Slack.
-- **Workers** are separate Claude Code or OpenCode sessions, each doing one task in a folder of its own. They run only for work you, or people you allow, ask for.
+- **Workers** are separate Claude Code or OpenCode sessions, each doing one task in a folder of its own. They run only for work you, or people you allow, ask for. Each one starts with Misha's default working rules (no fallbacks, no compatibility shims, no targeted fixes, numbers with their source, verification in proportion, when to ask and when to decide, and no em dash), and your explicit instruction in a session or its brief can change a rule.
 
 The Mac has to be awake, with the browser open and Slack signed in. Messages from while it slept are not answered later ([Keep it running](/start/get-started#keep-it-running)).
 
@@ -34,7 +34,7 @@ A message from someone else reaches the clone when it is a DM or group DM to you
 
 ## How it shows in Slack {#in-slack}
 
-By default a clone reply starts with the emoji you chose and is set in italics. Stealth mode drops that marker. Either way the marker is a label, not proof: anyone can type the same emoji. Workers' posts go out as they wrote them, without the marker. [Talking with a clone](/understand/slack) is the page for your colleagues.
+By default a clone reply starts with the emoji you chose and is set in italics, and the clone's instructions tell it not to write the em dash. Stealth mode drops that marker. Either way the marker is a label, not proof: anyone can type the same emoji. Workers' posts go out as they wrote them, without the marker. [Talking with a clone](/understand/slack) is the page for your colleagues.
 
 ## What goes to your model provider {#model-provider}
 

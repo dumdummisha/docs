@@ -36,6 +36,8 @@ Misha works through accounts you hold with other companies, and their terms appl
 - GitHub, Atlassian, Google, Figma, Fireflies and AWS, where you connect them.
 - Your employer or client, including its policies on AI tools, data, code and personal agents.
 
+Separately, update checks reach Vercel, which hosts dumdummisha.ai, and update downloads reach GitHub. The app uses no account with either for updates; their terms apply to those requests.
+
 The publisher doesn't run or control these services and has no agreement with them on your behalf. Their availability, usage limits, prices and changes are theirs. Misha itself costs nothing: you pay only for your own Claude and for any model provider you use through OpenCode. The publisher may charge for Misha later, by changing these terms.
 
 Dumdum Misha is not affiliated with or endorsed by Slack, Anthropic, Google or the makers of OpenCode. Their names, and the other product names on this site, are their owners' trademarks.
@@ -51,7 +53,7 @@ Don't use Misha to:
 
 ## Licences {#licences}
 
-While these terms apply, you may install and use the Misha app for yourself: personally, and for your own work, including work you do for an employer. You may not redistribute, sell or resell the Misha app, or reverse engineer, decompile or disassemble it, except where the law gives you that right regardless of these terms. The Misha Browser extension and this site's code and prose are open source under the Apache License 2.0, which governs them. The Dumdum Misha name, mascot and app icon are brand artwork and are not licensed for reuse.
+While these terms apply, you may install and use the Misha app for yourself: personally, and for your own work, including work you do for an employer. You may not redistribute, sell or resell the Misha app, or reverse engineer, decompile or disassemble it, except where the law gives you that right regardless of these terms. The Misha Browser extension and this site's code and prose are open source under the Apache License 2.0, which governs them. The Dumdum Misha name, mascot and app icon are brand artwork and are not licensed for reuse. The licences of the software Misha bundles are in the app: once Misha is activated and running, **Third-party notices** in the menu bar's Misha menu opens the folder that holds the licence and notice files of its bundled packages, Electron and Chromium.
 
 ## The AI can be wrong {#ai-mistakes}
 

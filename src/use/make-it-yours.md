@@ -67,6 +67,31 @@ Routines cover work anyone allowed asks for, not only yours. They react to messa
 
 Slack and GitHub are built in. To let the clone and its workers use Jira, Google, AWS, Figma or Fireflies, open **Extensions**, click **Open the catalogue** and **Add** the service. It then shows under **Added tools** on Extensions, with its sign-in button until it works. Add **GPT** there too if you want workers to use OpenAI's models through your OpenCode. A Claude Code or OpenCode session already open sees a change only after you restart it.
 
+### Google Workspace and Jira need an OAuth client of your own {#oauth-client}
+
+Signing in to Google Workspace, or to Jira and Confluence, needs an OAuth client that you create in your own Google or Atlassian account: Misha comes with none. Until you add one, the sign-in on the connector's card says "I can't open Google's sign-in: this Mac has no Google OAuth client for me to sign in with. Ask whoever maintains me to add one, then sign in again." (for Atlassian, "no Atlassian OAuth app"). On your own Mac, you are the one who adds it.
+
+| Connector | The file Misha reads | The client it must be |
+| --- | --- | --- |
+| Google Workspace | `~/.config/opencode/google-workspace-credentials.json` | A Desktop app OAuth client in a Google Cloud project of yours, with the Google Docs, Google Sheets and Google Drive APIs enabled. The sign-in asks for `openid`, `email`, `https://www.googleapis.com/auth/documents`, `https://www.googleapis.com/auth/spreadsheets` and `https://www.googleapis.com/auth/drive.file`. Google's guide: [Create a Desktop app client](https://developers.google.com/workspace/guides/create-credentials#desktop-app). |
+| Jira and Confluence | `~/.config/opencode/atlassian-credentials.json` | An OAuth 2.0 (3LO) app in Atlassian's developer console with the callback URL `http://localhost:8976/callback`, which Misha listens on during the sign-in, and the permissions listed below. Atlassian's guide: [OAuth 2.0 (3LO) apps](https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/). |
+
+Each file holds the client's ID and secret, and nothing else:
+
+```json
+{ "clientId": "...", "clientSecret": "..." }
+```
+
+Then click the sign-in button on the connector's card again. A file Misha can't read as this shape stops the sign-in with an error on the card.
+
+::: details The permissions the Jira and Confluence sign-in asks for
+Jira: `read:jira-work`, `write:jira-work`, `read:jira-user`, `manage:jira-project`, `manage:jira-configuration`, `read:board-scope:jira-software`, `write:board-scope:jira-software`, `read:board-scope.admin:jira-software`, `write:board-scope.admin:jira-software`, `read:sprint:jira-software`, `write:sprint:jira-software`, `read:epic:jira-software`, `write:epic:jira-software`, `read:issue:jira-software`, `write:issue:jira-software`, `read:issue:jira`, `write:issue:jira`, `delete:issue:jira`, `read:issue-link:jira`, `write:issue-link:jira`, `delete:issue-link:jira`, `read:comment:jira`, `write:comment:jira`, `read:project:jira`, `read:user:jira`.
+
+Confluence: `read:space:confluence`, `read:page:confluence`, `write:page:confluence`, `delete:page:confluence`, `read:comment:confluence`, `write:comment:confluence`, `delete:comment:confluence`, `read:user:confluence`.
+
+And `offline_access`, so the sign-in lasts.
+:::
+
 ## When it asks for your OK {#approvals}
 
 **Settings › Require my approval** is one switch, and a new clone has it on. While it is on, replies, reactions, files, edits, new DMs, the clone's notes to you and its workers' posts wait for your OK, and so does any work a message would start: Home shows you the work first. Workers it starts after that don't ask again.

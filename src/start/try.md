@@ -7,6 +7,8 @@ next:
   link: /start/get-started
 ---
 
+**[Download Misha for Mac](https://github.com/dumdummisha/desktop-downloads/releases/latest)** (Apple silicon, macOS 13 or later). Using it takes an invite key, which you ask for on [dumdummisha.ai](https://dumdummisha.ai).
+
 ## Battle-tested, not a gimmick {#tested}
 
 Misha is a real project, not a demo. It has worked alongside real people in a professional environment.

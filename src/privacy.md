@@ -69,7 +69,7 @@ Adding or removing a connector on Extensions applies wherever Misha supplies the
 | The update service, update.electronjs.org | Each update check: the app's version, platform and architecture in the address it asks, and what any web request carries, such as your IP address and headers. No Slack data, settings or invite | The service's own terms; the app uses no account there |
 | GitHub, for updates | The download of a newer release, with what any web request carries | GitHub's terms; the app uses no account there |
 | Atlassian, Google, Figma, Fireflies, AWS | Queries, and the tickets, pages, Docs and Sheets workers or your own turns create or change; Figma and Fireflies are read only | Your sign-in to each, where you connected it |
-| The publisher of Dumdum Misha | Nothing from the app or the extension. Only an email you send to ask for an invite, and what you enter when you book a call | See [the websites](#websites) |
+| The publisher of Dumdum Misha | Nothing from the app or the extension. Only an email you send to ask for an invite or for help, and what you enter when you book a call | See [the websites](#websites) |
 | Calendly | What you enter when you book a call from the landing page | Calendly's terms; see [the websites](#websites) |
 
 For the browser extension, its disclosures state:
@@ -224,11 +224,11 @@ The ledger records every post, edit, upload and reaction the clone and its worke
 
 This site and [dumdummisha.ai](https://dumdummisha.ai) are static pages with no sign-in, forms or cookies of their own and no analytics scripts. This site runs only its own JavaScript, for navigation and a search index that ships with the site, so a search never leaves your browser. The landing page has no JavaScript of its own and serves its fonts itself. Both are hosted by Vercel, which receives each request (your IP address, the address you asked for and your browser's headers) as any web host does. What Vercel logs for these sites and for how long has not been checked.
 
-The landing page's **Ask for an invite** opens an email to the publisher. Your address and message reach the publisher's mailbox and are used to answer you. Its button to book a call opens the publisher's booking page on Calendly in a new tab: what you enter there goes to Calendly under its own terms and reaches the publisher, to hold the call. This policy sets no deletion period for either.
+The landing page's **Ask for an invite** opens an email to the publisher. Your address and message reach the publisher's mailbox and are used to answer you, as does an email you send to [michal@dumdummisha.ai](mailto:michal@dumdummisha.ai) for help or with a question. Its button to book a call opens the publisher's booking page on Calendly in a new tab: what you enter there goes to Calendly under its own terms and reaches the publisher, to hold the call. This policy sets no deletion period for either.
 
 ### Commitments {#commitments}
 
-The publisher does not sell your data, does not use it for advertising, and does not use or transfer it for anything but providing Misha and answering you, in line with the Limited Use requirements the extension certifies [below](#store). Since the app and the extension send the publisher nothing, in practice this covers invite emails and call bookings. Model providers and connected services process your content under your own account and their terms, not the publisher's.
+The publisher does not sell your data, does not use it for advertising, and does not use or transfer it for anything but providing Misha and answering you, in line with the Limited Use requirements the extension certifies [below](#store). Since the app and the extension send the publisher nothing, in practice this covers emails to the publisher and call bookings. Model providers and connected services process your content under your own account and their terms, not the publisher's.
 
 ### Chrome Web Store requirements {#store}
 
@@ -266,4 +266,4 @@ A change updates the effective date at the top. Every earlier version is in the 
 
 ### Contact {#contact}
 
-Ask through the invite link on [dumdummisha.ai](https://dumdummisha.ai), or book a call there. No support response time is promised.
+Email [michal@dumdummisha.ai](mailto:michal@dumdummisha.ai) with a question about privacy or anything else, or book a call on [dumdummisha.ai](https://dumdummisha.ai). No support response time is promised.

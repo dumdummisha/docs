@@ -57,7 +57,7 @@ Misha is a Mac app for Apple silicon and macOS 13 or later, signed with an Apple
 
 ## Who makes it {#publisher}
 
-Misha is built and published by Michal Jarnot, a software engineer with a decade of experience building products for Silicon Valley companies. You reach him by asking for an invite on [dumdummisha.ai](https://dumdummisha.ai), or with **Book a call with Michal** on the same page.
+Misha is built and published by Michal Jarnot, a software engineer with a decade of experience building products for Silicon Valley companies. You reach him at [michal@dumdummisha.ai](mailto:michal@dumdummisha.ai), by asking for an invite on [dumdummisha.ai](https://dumdummisha.ai), or with **Book a call with Michal** on the same page.
 
 ## For your security team {#security}
 

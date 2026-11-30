@@ -52,7 +52,7 @@ The clone keeps one memory across all of Leo's conversations and is told to keep
 
 ## Questions and work requests {#questions-and-work}
 
-The clone answers from what it reads (the thread, a linked ticket, Leo's code) and names its sources. Only Leo and people Leo allows can start work such as research, a ticket or a code change. For anyone else the app gives the clone read-only tools, so it can't change a ticket, document or code for you; it passes what it can't finish to Leo privately.
+The clone answers from what it reads (the thread, a linked ticket, Leo's code) and names its sources. Only Leo and people Leo allows can start work such as research, a ticket or a code change. For anyone else the app gives the clone read-only tools, so it can't change a ticket, document or code for you; what only Leo can decide or do waits for Leo. The clone is told to say what it found and what waits on whom, to brief Leo privately, and never to say when Leo will answer.
 
 The request and Leo's own standing instructions decide how allowed work is done and whether it is reviewed. Workers are told to deploy only to the development environment (dev), and a change to your own repository, document or pull request waits for your approval. Those are instructions the clone and workers are told to follow; the app doesn't enforce them. [Put Misha to work](/use/workflows) covers how a request ends.
 

@@ -18,7 +18,7 @@ Misha is an app on your Mac. It reads and posts in Slack through your signed-in 
 - **The Misha Browser extension**, in Chrome or Brave, hears new messages in your Slack tab and posts what Misha sends. A small helper on your Mac connects it to the app.
 - **The Misha app** keeps your settings and its records, decides which messages are for the clone, and holds what waits for your OK on Home.
 - **The clone** is one session of your Claude Code or OpenCode that answers in Slack.
-- **Workers** are separate Claude Code or OpenCode sessions, each doing one task in a folder of its own. They run only for work you, or people you allow, ask for. Each one starts with Misha's default working rules (no fallbacks, no compatibility shims, no targeted fixes, numbers with their source, verification in proportion, when to ask and when to decide, and no em dash), and an explicit instruction in its brief changes a rule.
+- **Workers** are separate Claude Code or OpenCode sessions, each doing one task in a folder of its own. They run only for work you, or people you allow, ask for. Each one starts with Misha's default working rules (no fallbacks, no compatibility shims, no targeted fixes, numbers with their source, verification in proportion, when to ask and when to decide, and no em dash), and your explicit instruction in a session or its brief can change a rule.
 
 The Mac has to be awake, with the browser open and Slack signed in. Messages from while it slept are not answered later ([Keep it running](/start/get-started#keep-it-running)).
 

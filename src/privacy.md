@@ -8,9 +8,9 @@ outline: [2, 3]
 
 # Privacy and security
 
-**Effective 29 November 2026.** Misha has no server of its own. It runs on your Mac and works through your own accounts: the clone sends what it reads and writes to the provider of the model you choose, Anthropic through your Claude Code or a provider such as OpenAI through your OpenCode, workers send their work to the provider of the model they run on, and Slack and the services you connect receive what Misha sends them. To update itself, the app asks an update service whether a newer release exists and downloads it from GitHub. Misha keeps its own records on your Mac, some of them with no age limit.
+**Effective 30 November 2026.** Misha has no server of its own. It runs on your Mac and works through your own accounts: the clone sends what it reads and writes to the provider of the model you choose, Anthropic through your Claude Code or a provider such as OpenAI through your OpenCode, workers send their work to the provider of the model they run on, and Slack and the services you connect receive what Misha sends them. To update itself, the app asks an update service whether a newer release exists and downloads it from GitHub. Misha keeps its own records on your Mac, some of them with no age limit.
 
-This page covers the Misha app for macOS, the Misha Browser extension and its native host, the Claude Code and OpenCode sessions Misha starts, this documentation site and the landing page at [dumdummisha.ai](https://dumdummisha.ai). It is the privacy policy for all of them.
+This page covers the Misha app for macOS, the Misha Browser extension and its native host, the Claude Code and OpenCode sessions Misha starts, this documentation site and the landing page at [dumdummisha.ai](https://dumdummisha.ai). It is the privacy policy for all of them, and the [terms of use](/terms) govern using them.
 
 ## Security assessment {#assessment}
 
@@ -27,7 +27,7 @@ Each row links to the section that holds its evidence.
 | [Updates](#updates-and-audit) | A build signed with an Apple Developer ID and notarized by Apple, from GitHub Releases. It updates itself, the whole app at a time, from update.electronjs.org and GitHub Releases, checking at start and on wake. No pinning, channels or rollback. |
 | [Audit](#updates-and-audit) | A ledger of every Slack post, edit, upload and reaction, never deleted. No record of every shell or cloud command. |
 | [Approvals](/reference/settings#approvals) | On for a new account: replies and everything else Misha would do in Slack, and work a message would start, wait on Home for your OK. Enforced by the app, which sends only what you approved. |
-| [Stopping](/operate/manage#pause) | Pause stops Misha watching Slack for the clone, starts no new work from it and tries to stop the workers on it. Ordinary messages that arrive while paused aren't queued for later. Workers you start from your own agent sessions keep running; one it could not confirm stopped is named on Home. It undoes nothing already done. |
+| [Stopping](/operate/manage#pause) | Pause stops the clone's replies and reactions, except answers to your self-DM commands, starts no new work from it and tries to stop its workers; Home reports one it could not stop. Misha still receives and records Slack events. An ordinary message it processes while paused is never answered; one captured during the pause and processed after resume can be. Workers you start from your own agent sessions keep running. It undoes nothing already done. |
 | [Removal](#deletion) | **Uninstall Misha…**, in the menu bar or at the end of Settings, stops Misha's work, your workers included, after one confirmation. It removes its additions and native host files that nobody changed, untouched work folders, the data and log files it recognises (even if edited), its invite and `misha.db` unless you keep it, and moves the app to the Trash; once a finished uninstall has quit, it removes its Library folders and preferences. Before the app goes, it asks macOS to forget the permissions you gave it. It lists what it keeps, such as additions you changed, work folders that may hold unsaved work and the backups of your own files. Misha Browser, transcripts, sign-in tokens, Slack posts and services' records stay. |
 | [Residual risks](#residual-risks) | Confident wrong replies posted as you, instructions hidden in content, one clone session across conversations, broad browser observation, workers acting as your Mac user, work records with no age limit. |
 
@@ -69,7 +69,7 @@ Adding or removing a connector on Extensions applies wherever Misha supplies the
 | The update service, update.electronjs.org | Each update check: the app's version, platform and architecture in the address it asks, and what any web request carries, such as your IP address and headers. No Slack data, settings or invite | The service's own terms; the app uses no account there |
 | GitHub, for updates | The download of a newer release, with what any web request carries | GitHub's terms; the app uses no account there |
 | Atlassian, Google, Figma, Fireflies, AWS | Queries, and the tickets, pages, Docs and Sheets workers or your own turns create or change; Figma and Fireflies are read only | Your sign-in to each, where you connected it |
-| The publisher of Dumdum Misha | Nothing from the app or the extension. Only an email you send to ask for an invite, and what you enter when you book a call | See [the websites](#websites) |
+| The publisher of Dumdum Misha | Nothing from the app or the extension. Only an email you send to ask for an invite or for help, and what you enter when you book a call | See [the websites](#websites) |
 | Calendly | What you enter when you book a call from the landing page | Calendly's terms; see [the websites](#websites) |
 
 For the browser extension, its disclosures state:
@@ -153,7 +153,7 @@ Misha's cleanup deletes these from misha.db once they are older than shown; each
 | Ledger | No age limit | The record of every post, edit, upload and reaction the clone and its workers made in Slack: never deleted. |
 | Overwritten files | Newest 10 batches | What the extension installers moved aside before writing over a file in your Claude Code or OpenCode configuration, one batch per install run: the newest batches are kept and older ones deleted. |
 
-Starting fresh, or switching the clone to the other runtime, is not erasure: the clone's next message starts a new session in the selected runtime, and the earlier session's record stays in Claude Code or OpenCode, as do your settings and notes. A message queued for the clone before a pause is still there after it and can be answered after you resume; an ordinary message that arrives while Misha is paused is never queued.
+Starting fresh, or switching the clone to the other runtime, is not erasure: the clone's next message starts a new session in the selected runtime, and the earlier session's record stays in Claude Code or OpenCode, as do your settings and notes. A message queued for the clone before a pause is still there after it and can be answered after you resume; an ordinary message Misha processes while paused is never queued, but one captured during the pause and processed after resume can be answered.
 
 #### In the browser {#browser-storage}
 
@@ -199,7 +199,7 @@ Deleting on your Mac erases nothing elsewhere. Claude Code and OpenCode transcri
 | Merging | Workers merge a pull request only in a repository whose **May merge** is on. Whether a review is required comes from your request and Routines. | Instructions: the clone is told which repositories allow it. Your GitHub permissions are the hard limit. |
 | Deploying | Only to dev, never to staging, production or a release | Instructions only; the app's code does not check where a deploy goes |
 | Approvals | Holds what the clone and its workers would send in Slack, and work a message would start, until you approve it on Home, while **Require my approval** is on | Code: the app holds each item and sends only what matches what you approved. The switch counts from the next thing Misha starts or sends. |
-| Pause | Stops watching Slack for the clone, starts no new work from it, tries to stop the workers on it, answers only your commands in your self-DM, and queues no ordinary message that arrives meanwhile ([how to pause](/operate/manage#pause)) | Code. Workers you start from your own agent sessions are not stopped and keep every Misha tool. A worker it could not confirm stopped may keep running, and pause undoes nothing. |
+| Pause | Stops the clone's replies and reactions except answers to your self-DM commands, starts no new work from it and tries to stop its workers. Intake still records events. Ordinary messages processed while paused aren't queued; ones captured then but processed after resume can be answered ([how to pause](/operate/manage#pause)) | Code. Workers you start from your own agent sessions are not stopped and keep every Misha tool. A worker it could not confirm stopped may keep running, and pause undoes nothing. |
 
 Files the clone reads can go to its model provider. Workers use separate worktrees outside your folders; preparing one adds fetched objects and git worktree metadata to the linked repository, not changes to its working files.
 
@@ -224,11 +224,11 @@ The ledger records every post, edit, upload and reaction the clone and its worke
 
 This site and [dumdummisha.ai](https://dumdummisha.ai) are static pages with no sign-in, forms or cookies of their own and no analytics scripts. This site runs only its own JavaScript, for navigation and a search index that ships with the site, so a search never leaves your browser. The landing page has no JavaScript of its own and serves its fonts itself. Both are hosted by Vercel, which receives each request (your IP address, the address you asked for and your browser's headers) as any web host does. What Vercel logs for these sites and for how long has not been checked.
 
-The landing page's **Ask for an invite** opens an email to the publisher. Your address and message reach the publisher's mailbox and are used to answer you. Its button to book a call opens the publisher's booking page on Calendly in a new tab: what you enter there goes to Calendly under its own terms and reaches the publisher, to hold the call. This policy sets no deletion period for either.
+The landing page's **Ask for an invite** opens an email to the publisher. Invite requests, support emails and questions sent to [michal@dumdummisha.ai](mailto:michal@dumdummisha.ai) reach the publisher's mailbox with your address and are used to answer you. Its button to book a call opens the publisher's booking page on Calendly in a new tab: what you enter there goes to Calendly under its own terms and reaches the publisher, to hold the call. This policy sets no deletion period for either.
 
 ### Commitments {#commitments}
 
-The publisher does not sell your data, does not use it for advertising, and does not use or transfer it for anything but providing Misha and answering you, in line with the Limited Use requirements the extension certifies [below](#store). Since the app and the extension send the publisher nothing, in practice this covers invite emails and call bookings. Model providers and connected services process your content under your own account and their terms, not the publisher's.
+The publisher does not sell your data, does not use it for advertising, and does not use or transfer it for anything but providing Misha and answering you, in line with the Limited Use requirements the extension certifies [below](#store). Since the app and the extension send the publisher nothing, in practice this covers emails to the publisher and call bookings. Model providers and connected services process your content under your own account and their terms, not the publisher's.
 
 ### Chrome Web Store requirements {#store}
 
@@ -266,4 +266,4 @@ A change updates the effective date at the top. Every earlier version is in the 
 
 ### Contact {#contact}
 
-Ask through the invite link on [dumdummisha.ai](https://dumdummisha.ai), or book a call there. No support response time is promised.
+Email [michal@dumdummisha.ai](mailto:michal@dumdummisha.ai) with a question about privacy or anything else, or book a call on [dumdummisha.ai](https://dumdummisha.ai). No support response time is promised.

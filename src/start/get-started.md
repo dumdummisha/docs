@@ -92,7 +92,7 @@ When OpenCode runs the model with no sign-in of its own (it names none for the m
 
 If Slack was already open before you loaded the extension, Misha asks you to reload it once (the first row of the table below).
 
-Once the extension hears Slack, Misha sets itself up as you. You don't fill in a form, but you do pick the account: the step asks "Which Slack account do I answer as?" with a button per workspace, even when only one is listed. Click the one the clone should answer in, and the step names it: "Setting myself up as you in Shop." for a workspace called Shop. The clone answers only there: messages from your other workspaces reach Misha on this Mac and are dropped unanswered. Until setup finishes you can pick another; once it has, the account can't change.
+Once the extension hears Slack, Misha sets itself up as you. You don't fill in a form, but you do pick the account: the step asks "Which Slack account do I answer as?" with a button per workspace, even when only one is listed. Click the one the clone should answer in, and the step names it: "Setting myself up as you in Shop." for a workspace called Shop. The clone answers only there: messages from your other workspaces reach Misha on this Mac and are dropped unanswered. Until setup finishes you can pick another; after that, **Settings › Where I answer as you** moves the clone to another account, each with its own settings ([Where it answers](/use/make-it-yours#where-it-answers)).
 
 Misha starts with `:misha:` as the clone's emoji, no personality and no Routines, on the runtime it found or you picked, at that runtime's default model, and with **Require my approval** on, so everything the clone would send or start waits for your OK. On OpenCode signed in to OpenAI, it also adds **GPT** for Extensions to check. [Make it yours](/use/make-it-yours) changes all of this.
 
@@ -109,7 +109,7 @@ If setting itself up fails, the step says why and offers a way back:
 
 When Let me hear Slack is done, it says "Say hi in your self-DM. My answer waits on Home under "Waiting for your OK"; approve it there and it arrives in Slack." and offers **Go to Home**. Your self-DM is the direct message to yourself in Slack.
 
-1. Write "hi" to yourself in Slack. A question works too: the clone answers it.
+1. Write "hi" to yourself in Slack. A question works too: the clone answers it. For this first answer, Misha reads up to 50 recent top-level messages in your self-DM, which can include messages from before this install.
 2. Go back to Misha: nothing in Slack or on your desktop tells you the answer is waiting. Click **Go to Home**, or, with the window closed, click Misha in the menu bar and choose **Waiting for your OK: 1**, which opens Home. Under **Waiting for your OK**, a card headed "You wrote in your self-DM" shows your message, and the clone's answer under **My reply**.
 3. Click **Approve**.
 

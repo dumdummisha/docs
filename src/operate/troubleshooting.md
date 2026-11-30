@@ -71,7 +71,7 @@ Home's card says **Not hearing Slack** and gives one of four reasons. While it s
 | "No Slack tab is open and signed in to Shop..." | Click **Open Slack** (or **Open Slack in Chrome** or **in Brave**) and sign in. |
 | "Slack is open, but I lost my hold on its tab..." | Open a fresh Slack tab, or reload the one you have. The same words show when the extension's own storage is failing, so if the card stays, [ask for help](#asking-for-help). |
 | "Your browser isn't running, or my extension in it isn't..." | Open Slack in the browser that has the Misha Browser extension. |
-| "Slack in your browser is signed in as someone else, so I stopped rather than answer as them." | Sign in to Slack as yourself again. Misha serves one Slack account, chosen at setup, and won't answer as anyone else. |
+| "Slack in your browser is signed in as someone else, so I stopped rather than answer as them." | Sign in to Slack as yourself again. Misha answers as one Slack account at a time, the one **Settings › Where I answer as you** names, and won't answer as anyone else. |
 
 It worked when the Slack card leaves Home and a notification says "Misha hears Slack again", with how long the outage lasted.
 
@@ -83,13 +83,13 @@ While the Mac sleeps, the browser captures nothing and the clone answers nothing
 
 ## "I'm paused." {#paused}
 
-The clone answers only your self-DM commands, starts no workers and stops the ones it started. The window, the menu bar, `pause` in your self-DM and Misha's setup tool in Claude Code or OpenCode can all pause it. Click **Resume** on Home, or send `resume`. It worked when the paused card leaves Home: it shows "I'm listening in Slack." or the next problem in [the order above](#which-card). Requests queued before the pause continue now; messages that reached the clone while it was paused weren't kept, so ask again where one matters. If the card says a worker couldn't be stopped, see [Pause Misha](/operate/manage#pause).
+The clone answers only your self-DM commands, starts no workers and tries to stop the ones it started. The window, the menu bar, `pause` in your self-DM and Misha's setup tool in Claude Code or OpenCode can all pause it. Click **Resume** on Home, or send `resume`. It worked when the paused card leaves Home: it shows "I'm listening in Slack." or the next problem in [the order above](#which-card). Requests queued before the pause continue now; an ordinary message processed while it was paused wasn't kept, so ask again where one matters. If the card says a worker couldn't be stopped, see [Pause Misha](/operate/manage#pause).
 
 ## "I can't think: Claude Code is signed out." {#claude-signed-out}
 
 The card names the runtime your clone uses, Claude Code or OpenCode, and this section reads the same for both. The clone runs on your own sign-in to it, and that sign-in on this Mac ended, so the clone can't answer. Click **Sign in to Claude** or **Sign in to OpenCode**, which opens Terminal with `claude auth login` or `opencode auth login`, and finish signing in there. On OpenCode, reconnect the provider of the model chosen on **Settings › What I think with**.
 
-It worked when **Extensions › What I can't run without** shows your clone's runtime as **Signed in** and the card leaves Home. Nothing was lost: messages that arrived meanwhile waited and are answered once the clone can think again, after you resume if you paused it.
+It worked when **Extensions › What I can't run without** shows your clone's runtime as **Signed in** and the card leaves Home. Messages queued while the runtime was signed out are answered once the clone can think again, after you resume if you paused it. An ordinary message Misha processed while paused wasn't queued, so ask again where one matters.
 
 ## "I couldn't check whether Claude Code is signed in." {#sign-in-check-failed}
 
@@ -157,7 +157,7 @@ Misha refuses to link a folder, or can't read one you linked, when a check fails
 
 Home's **Needs you** lists, for example, "Jira needs you to sign in again" with "I can't use Jira until you do.", and its card under **Extensions › Added tools** shows **Needs sign-in**. A connector you haven't added has no card: add it from the **Catalogue** first. Fill in any field on the card, such as Jira's site, then click its sign-in button, such as **Sign in to Jira**, or **Open Extensions** on Home's card. The sign-in happens in that service's own program or browser page, never in Misha.
 
-Once the browser has opened, the page says so, for example "Opened Google's sign-in in your browser: approve it there." If it couldn't start, the card says why, such as "I couldn't open Jira's sign-in: it failed with ..."; try again, and if it keeps failing, [ask for help](#asking-for-help). Extensions checks again every 3 seconds for two minutes after a sign-in starts, and when you click **Check again**. It worked when the card shows **Works** and the item leaves Home. Requests that needed the service meanwhile may have been answered without it; ask again.
+Once the browser has opened, the page says so, for example "Opened Google's sign-in in your browser: approve it there." If it couldn't start, the card says why, such as "I couldn't open Jira's sign-in: it failed with ..."; try again, and if it keeps failing, [ask for help](#asking-for-help). When it says this Mac has no Google OAuth client or Atlassian OAuth app, create one in your own account as [Make it yours](/use/make-it-yours#oauth-client) describes. Extensions checks again every 3 seconds for two minutes after a sign-in starts, and when you click **Check again**. It worked when the card shows **Works** and the item leaves Home. Requests that needed the service meanwhile may have been answered without it; ask again.
 
 ## A tool isn't available {#tool-not-available}
 
@@ -212,4 +212,4 @@ In Home's **Recently**, a post marked **Not confirmed** went out without a reply
 
 ## Asking for help {#asking-for-help}
 
-There is no support desk or response-time promise. Contact goes through the invite on the [Dumdum Misha website](https://dumdummisha.ai), or **Book a call with Michal** on the same page. Describe the state in Misha's own words, the steps you took, and a made-up example that reproduces it. The full error is often in Misha's log in `~/.misha/logs`; quote only the lines that matter. Don't paste Slack conversations, sign-in output, Misha's database, whole log files or unedited screenshots, because they carry other people's messages and your accounts.
+There is no support desk or response-time promise. Email [michal@dumdummisha.ai](mailto:michal@dumdummisha.ai), or use **Book a call with Michal** on the [Dumdum Misha website](https://dumdummisha.ai). Describe the state in Misha's own words, the steps you took, and a made-up example that reproduces it. The full error is often in Misha's log in `~/.misha/logs`; quote only the lines that matter. Don't paste Slack conversations, sign-in output, Misha's database, whole log files or unedited screenshots, because they carry other people's messages and your accounts.

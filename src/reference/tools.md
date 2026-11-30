@@ -23,8 +23,8 @@ The `misha` server also serves your Slack tools, worker tools and the connectors
 | `misha_read_self_conversation` | The id of your self-DM for one signed-in Slack account, which creating the settings needs. | `accountId`, as `misha_status` names it: `slack:<team>:<user>` |
 | `misha_setup_probe` | What this Mac has, per capability: `ready`, `action-needed` or `undetermined`, each with a detail. It reads status only, never a credential. | `capabilities`: one or more of `claude-code`, `opencode`, `git`, `github`, `browser-extension`, `native-host`, `slack`, `clone-settings`, `always-on`, `connectors`, each once |
 | `misha_activity` | What the clone is answering now, the workers still running (without their prompts), its latest 30 posts and outcomes, and whether Claude is out of usage or signed out. | None |
-| `misha_pause` | Pauses Misha: the clone stops answering and watching Slack, ordinary messages that reach it meanwhile aren't queued for later, and it tries to stop the clone's workers. Your self-DM commands still work, and your own sessions and their workers keep going. | None |
-| `misha_resume` | Resumes Misha: it watches Slack again and continues what was queued before the pause. | None |
+| `misha_pause` | Pauses Misha: the clone stops replies, reactions and new work except answers to your self-DM commands, ordinary messages it processes meanwhile aren't queued for later, and Misha tries to stop the clone's workers. Your own sessions and their workers keep going. | None |
+| `misha_resume` | Resumes Misha: it answers ordinary messages again and continues what was queued before the pause. | None |
 | `misha_set_open_at_login` | Turns opening the Misha app at login on or off. | `isOn` |
 | `misha_ask` | Asks the clone a question, such as what it did today. The clone answers from its own memory with tools that only look, and starts no work: ask for work in your self-DM. It can take minutes. | `question`, up to 4,000 characters |
 

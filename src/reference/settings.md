@@ -7,7 +7,7 @@ next: false
 
 # Settings and commands
 
-Most settings are in the Misha window, on **Settings**, with connectors and programs in the **Catalogue** on **Extensions**. Some also have an exact Slack command that you type in your self-DM (your direct message to yourself in Slack), and colleagues have two commands of their own. Every change the tables below list for the window can also be made from the terminal: in your own Claude Code or OpenCode session on the Mac where Misha runs, ask in plain words and Misha makes the change with the same checks as the window (the **Setup tool** column). Apart from those exact commands, nothing you write to the clone in Slack changes a setting. To choose settings the first time, follow [Make it yours](/use/make-it-yours). The tables describe the desktop app at the version named in the footer.
+Most settings are in the Misha window, on **Settings**, with connectors and programs in the **Catalogue** on **Extensions**. Some also have an exact Slack command that you type in your self-DM (your direct message to yourself in Slack), and colleagues have two commands of their own. Every change the tables below list for the window, except where Misha answers, can also be made from the terminal: in your own Claude Code or OpenCode session on the Mac where Misha runs, ask in plain words and Misha makes the change with the same checks as the window (the **Setup tool** column). Apart from those exact commands, nothing you write to the clone in Slack changes a setting. To choose settings the first time, follow [Make it yours](/use/make-it-yours). The tables describe the desktop app at the version named in the footer.
 
 ## Common changes {#recipes}
 
@@ -58,8 +58,8 @@ A command counts only when the right person typed it in the right place. Posts b
 | `start fresh` | Self-DM | The clone's next message starts a new session. The old session's transcript stays, and so do your settings and notes. | `start fresh` |
 | `use claude code` | Self-DM | The clone runs on Claude Code from its next message, in a new session there, with the model your settings choose for it; your settings and notes stay. Refused, saying why, when the clone cannot run there as your settings stand. | `use claude code` |
 | `use opencode` | Self-DM | The clone runs on OpenCode from its next message, in a new session there, with the model your settings choose for it; your settings and notes stay. Refused, saying why, when the clone cannot run there as your settings stand. | `use opencode` |
-| `pause` | Self-DM | Misha pauses: it stops watching Slack for the clone, tries to stop the clone's workers, starts nothing new and answers only your commands in your self-DM until you resume. Ordinary messages that reach it while paused aren't queued for later; requests queued before the pause continue after you resume. A worker it could not stop may still run: Home names it, and you stop it by hand. Your own Claude Code and OpenCode sessions, and the workers they start, keep working. | `pause` |
-| `resume` | Self-DM | Misha watches Slack again and continues the requests queued before the pause. | `resume` |
+| `pause` | Self-DM | Misha pauses: until you resume, the clone answers only your commands in your self-DM, starts nothing new, and Misha tries to stop the clone's workers. Misha still receives Slack events. Ordinary messages it processes while paused aren't queued for later; one captured during the pause and processed after you resume can be answered, and requests queued before the pause continue after you resume. A worker it could not stop may still run: Home names it, and you stop it by hand. Your own Claude Code and OpenCode sessions, and the workers they start, keep working. | `pause` |
+| `resume` | Self-DM | Misha resumes answering ordinary messages and continues the requests queued before the pause. | `resume` |
 | `settings` | Self-DM | The clone answers with your settings: its icon, personality, routines, who it ignores, who may ask for work, the channels it watches, where workers merge, the runtime and model it runs on, and your notes. | `settings` |
 
 While Misha is paused it still takes your self-DM commands. A `hands off` sent elsewhere while paused doesn't count: send it again after you resume.
@@ -79,7 +79,7 @@ These work only in a one-to-one DM with you, never in a group DM or channel. Som
 
 | Setting | What it holds | Default | Limits |
 | --- | --- | --- | --- |
-| `account` | The Slack account the clone answers as, and your self-DM there. | Chosen when the settings are first saved; it never changes after. |  |
+| `account` | The Slack account the clone answers as, and your self-DM there. Each Slack account Misha has answered as keeps settings of its own. | Chosen when an account's settings are first saved; no control changes it. |  |
 | `icon` | The emoji every post of the clone starts with. Writing it in a message calls the clone. | :misha: | Format checked when saved |
 | `personality` | Your words on how the clone sounds: tone and wording only, never what it may do. | Empty, so the clone's own plain style. | Up to 2,000 characters |
 | `routines` | Your standing instructions for work: when something happens, what the clone does and what it tells you. They grant no access. | Empty, so none. | Up to 2,000 characters |
@@ -96,7 +96,7 @@ These work only in a one-to-one DM with you, never in a group DM or channel. Som
 | `runtime` | The runtime the clone runs on. Switching to the other one starts a new session there; the settings, notes and routines stay. | Claude Code. | One of Claude Code, OpenCode |
 | `models` | For each runtime, the model and effort the clone thinks with there, from the models that runtime offers. A change takes effect on the next message, in the same session. | Empty for each, so claude-opus-5-5 at high on Claude Code and openai/gpt-6-astra at medium on OpenCode. |  |
 
-An empty **Limits** cell means no limit is documented for that field. `compactAtTokens` takes a positive whole number of tokens, or nothing for the runtime's default, which the table gives for each runtime; the window refuses anything else. On OpenCode a number must be below the selected model's input limit. No control changes `account` after the first save.
+An empty **Limits** cell means no limit is documented for that field. `compactAtTokens` takes a positive whole number of tokens, or nothing for the runtime's default, which the table gives for each runtime; the window refuses anything else. On OpenCode a number must be below the selected model's input limit. No control changes `account` after the first save: [Where I answer as you](#where-i-answer) switches which account's settings Misha uses.
 
 ### Where each change is made {#surfaces}
 
@@ -104,6 +104,7 @@ Every change, in the columns [Common changes](#recipes) explains. The window and
 
 | Change | In the window | In Slack | Setup tool |
 | --- | --- | --- | --- |
+| Answer in another Slack account instead, with that account's own settings. | Settings › Where I answer as you › **Answer here instead** (Then Close and reopen in the dialog it opens. An account with no settings gets a new clone's.) | None | None |
 | The first save of the whole settings, for an account that has none. | Get started › Let me hear Slack (Once Misha can think and hear Slack, click the Slack account it should answer as, even when only one is listed. Misha creates the settings from that click.) | None | `misha_apply_setting` |
 | Ignore or soft-ignore a person. | Settings › Who I ignore › **Ignore** (On someone Find someone in Slack found.)<br>Settings › Who I ignore › **Soft-ignore** (On someone Find someone in Slack found.) | `ignore @Max Becker`<br>You, in your self-DM<br>`soft-ignore @Max Becker`<br>You, in your self-DM | `misha_apply_setting` |
 | Stop ignoring or soft-ignoring a person. | Settings › Who I ignore › **Stop ignoring** | `stop ignoring @Max Becker`<br>You, in your self-DM | `misha_apply_setting` |
@@ -134,6 +135,12 @@ Every change, in the columns [Common changes](#recipes) explains. The window and
 | Let the clone answer others again where hands off kept it out. | None | `:misha: hands on`<br>You, with the icon, in the conversation or thread it is for, not your self-DM | None |
 | Pause Misha. | Sidebar › **Pause Misha**<br>Settings › What I think with › **Pause Misha** | `pause`<br>You, in your self-DM | `misha_pause` |
 | Resume Misha. | Sidebar › **Resume Misha**<br>Settings › What I think with › **Resume Misha**<br>Home › I'm paused. › **Resume** | `resume`<br>You, in your self-DM | `misha_resume` |
+
+### Where I answer as you {#where-i-answer}
+
+**Where I answer as you**, the first card on **Settings**, names the Slack workspace the clone answers in, such as "In Slack, in Shop. I answer in one place at a time." Misha answers as one Slack account at a time. Each account it has answered as keeps its own settings, notes, approvals and conversation, and none of one account's is used in another.
+
+Under it, the card lists every other Slack account the extension reports, each with "I kept my settings for it." or "It starts with fresh settings.", and **Answer here instead**. Sign in to another workspace in the browser with the extension and it shows there. **Answer here instead** asks first, in "Answer in {name} instead?", and **Close and reopen in {name}** closes Misha and opens it again answering there. A fresh account starts as a new clone does: no personality, Routines, notes or folders, and **Require my approval** on. In the account it leaves, Misha cancels the reply it is writing and tries to stop its workers. A message already handed over, or something you approved, may still go out before it closes; a worker it couldn't stop may keep running and acting as the old account after the switch. While Misha answers elsewhere, what reaches that account isn't answered, then or after you switch back. When Misha reopens, Home reports whether the switch worked and whether its workers stopped, naming individual runs when it can. There is no Slack command or setup tool for this.
 
 ### What I think with {#what-i-think-with}
 
@@ -169,7 +176,7 @@ The window and the setup tool make each change against the settings they last lo
 
 Notes are settings: your exact words, numbered, given to the clone as standing context. **Remember** or `remember` adds one; only **Forget** in the window, or the setup tool, removes one.
 
-History is the clone's one session in the runtime you chose. Every conversation shares it, rather than each conversation or thread having its own, so the session remembers them all. Claude Code or OpenCode keeps its record on your Mac. At `compactAtTokens` the session is compacted and the clone is given your settings again. For each conversation and thread, Misha records the session it answers in and how far the clone has read there. When cleanup removes that record, the clone next reads the conversation as one it has no record of, one page from Slack ([what it reads](/privacy#data-flows)), and the session and its transcript stay:
+History is the clone's one session in the runtime you chose. Every conversation shares it, rather than each conversation or thread having its own, so the session remembers them all. Claude Code or OpenCode keeps its record on your Mac. At `compactAtTokens` the session is compacted and the clone is given your settings again. For each conversation and thread, Misha records the session it answers in and how far the clone has read there. With no reading record for a conversation, Misha requests one Slack page: up to 50 recent top-level messages, or up to 200 thread messages starting with the first. The clone sees up to 60 of the newest context messages after filtering, plus the messages it is answering ([what it reads](/privacy#data-flows)). That page can include messages from before this install. When cleanup removes the record, the clone next reads the conversation that way again, and the session and its transcript stay:
 
 | Record | Deleted after |
 | --- | --- |

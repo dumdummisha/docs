@@ -7,7 +7,7 @@ next: false
 
 # Settings and commands
 
-Most settings are in the Misha window, on **Settings**, with connectors and programs in the **Catalogue** on **Extensions**. Some also have an exact Slack command that you type in your self-DM (your direct message to yourself in Slack), and colleagues have two commands of their own. Every change the tables below list for the window can also be made from the terminal: in your own Claude Code or OpenCode session on the Mac where Misha runs, ask in plain words and Misha makes the change with the same checks as the window (the **Setup tool** column). Apart from those exact commands, nothing you write to the clone in Slack changes a setting. To choose settings the first time, follow [Make it yours](/use/make-it-yours). The tables describe the desktop app at the version named in the footer.
+Most settings are in the Misha window, on **Settings**, with connectors and programs in the **Catalogue** on **Extensions**. Some also have an exact Slack command that you type in your self-DM (your direct message to yourself in Slack), and colleagues have two commands of their own. Every change the tables below list for the window, except where Misha answers, can also be made from the terminal: in your own Claude Code or OpenCode session on the Mac where Misha runs, ask in plain words and Misha makes the change with the same checks as the window (the **Setup tool** column). Apart from those exact commands, nothing you write to the clone in Slack changes a setting. To choose settings the first time, follow [Make it yours](/use/make-it-yours). The tables describe the desktop app at the version named in the footer.
 
 ## Common changes {#recipes}
 
@@ -79,7 +79,7 @@ These work only in a one-to-one DM with you, never in a group DM or channel. Som
 
 | Setting | What it holds | Default | Limits |
 | --- | --- | --- | --- |
-| `account` | The Slack account the clone answers as, and your self-DM there. | Chosen when the settings are first saved; it never changes after. |  |
+| `account` | The Slack account the clone answers as, and your self-DM there. Each Slack account Misha has answered as keeps settings of its own. | Chosen when an account's settings are first saved; no control changes it. |  |
 | `icon` | The emoji every post of the clone starts with. Writing it in a message calls the clone. | :misha: | Format checked when saved |
 | `personality` | Your words on how the clone sounds: tone and wording only, never what it may do. | Empty, so the clone's own plain style. | Up to 2,000 characters |
 | `routines` | Your standing instructions for work: when something happens, what the clone does and what it tells you. They grant no access. | Empty, so none. | Up to 2,000 characters |
@@ -96,7 +96,7 @@ These work only in a one-to-one DM with you, never in a group DM or channel. Som
 | `runtime` | The runtime the clone runs on. Switching to the other one starts a new session there; the settings, notes and routines stay. | Claude Code. | One of Claude Code, OpenCode |
 | `models` | For each runtime, the model and effort the clone thinks with there, from the models that runtime offers. A change takes effect on the next message, in the same session. | Empty for each, so claude-opus-5-5 at high on Claude Code and openai/gpt-6-astra at medium on OpenCode. |  |
 
-An empty **Limits** cell means no limit is documented for that field. `compactAtTokens` takes a positive whole number of tokens, or nothing for the runtime's default, which the table gives for each runtime; the window refuses anything else. On OpenCode a number must be below the selected model's input limit. No control changes `account` after the first save.
+An empty **Limits** cell means no limit is documented for that field. `compactAtTokens` takes a positive whole number of tokens, or nothing for the runtime's default, which the table gives for each runtime; the window refuses anything else. On OpenCode a number must be below the selected model's input limit. No control changes `account` after the first save: [Where I answer as you](#where-i-answer) switches which account's settings Misha uses.
 
 ### Where each change is made {#surfaces}
 
@@ -104,6 +104,7 @@ Every change, in the columns [Common changes](#recipes) explains. The window and
 
 | Change | In the window | In Slack | Setup tool |
 | --- | --- | --- | --- |
+| Answer in another Slack account instead, with that account's own settings. | Settings › Where I answer as you › **Answer here instead** (Then Close and reopen in the dialog it opens. An account with no settings gets a new clone's.) | None | None |
 | The first save of the whole settings, for an account that has none. | Get started › Let me hear Slack (Once Misha can think and hear Slack, click the Slack account it should answer as, even when only one is listed. Misha creates the settings from that click.) | None | `misha_apply_setting` |
 | Ignore or soft-ignore a person. | Settings › Who I ignore › **Ignore** (On someone Find someone in Slack found.)<br>Settings › Who I ignore › **Soft-ignore** (On someone Find someone in Slack found.) | `ignore @Max Becker`<br>You, in your self-DM<br>`soft-ignore @Max Becker`<br>You, in your self-DM | `misha_apply_setting` |
 | Stop ignoring or soft-ignoring a person. | Settings › Who I ignore › **Stop ignoring** | `stop ignoring @Max Becker`<br>You, in your self-DM | `misha_apply_setting` |
@@ -134,6 +135,12 @@ Every change, in the columns [Common changes](#recipes) explains. The window and
 | Let the clone answer others again where hands off kept it out. | None | `:misha: hands on`<br>You, with the icon, in the conversation or thread it is for, not your self-DM | None |
 | Pause Misha. | Sidebar › **Pause Misha**<br>Settings › What I think with › **Pause Misha** | `pause`<br>You, in your self-DM | `misha_pause` |
 | Resume Misha. | Sidebar › **Resume Misha**<br>Settings › What I think with › **Resume Misha**<br>Home › I'm paused. › **Resume** | `resume`<br>You, in your self-DM | `misha_resume` |
+
+### Where I answer as you {#where-i-answer}
+
+**Where I answer as you**, the first card on **Settings**, names the Slack workspace the clone answers in, such as "In Slack, in Shop. I answer in one place at a time." Misha answers as one Slack account at a time. Each account it has answered as keeps its own settings, notes, approvals and conversation, and none of one account's is used in another.
+
+Under it, the card lists every other Slack account the extension reports, each with "I kept my settings for it." or "It starts with fresh settings.", and **Answer here instead**. Sign in to another workspace in the browser with the extension and it shows there. **Answer here instead** asks first, in "Answer in {name} instead?", and **Close and reopen in {name}** closes Misha and opens it again answering there. A fresh account starts as a new clone does: no personality, Routines, notes or folders, and **Require my approval** on. In the account it leaves, a reply Misha is still writing stops and its workers stop, though a message it already handed over, or something you approved, may still go out before it closes. While Misha answers elsewhere, what reaches that account isn't answered, then or after you switch back. When Misha reopens, Home says how the switch went and names any worker it couldn't stop. There is no Slack command or setup tool for this.
 
 ### What I think with {#what-i-think-with}
 

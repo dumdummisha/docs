@@ -17,7 +17,7 @@ Your clone runs on your own Claude Code or OpenCode, and its workers are ordinar
 
 Everything below is in Misha's window, on **Settings** and **Extensions**. Each category on Settings opens with **Open**, and **All settings** takes you back.
 
-Every setting below can also be changed from the terminal, and that's the place to ask for one: in your own Claude Code or OpenCode session on the Mac where Misha runs, ask in plain words, such as "link the folder /Volumes/Code/shop-backend for Misha", and Misha makes the change with the same checks as the window. Hands off and hands on are the exception: they work only in the conversation or thread they are for. The setup command, `/misha-core:misha-setup` in Claude Code or `/misha-core/misha-setup` in OpenCode, runs there too. The clone in Slack doesn't change its settings. Ask it in your self-DM and it gives you the self-DM command when there is one, then tells you to ask in your Claude Code or OpenCode session, with the window as the other way ([Settings and commands](/reference/settings) lists every way to make each change).
+Every setting below can also be changed from the terminal, and that's the place to ask for one: in your own Claude Code or OpenCode session on the Mac where Misha runs, ask in plain words, such as "link the folder /Volumes/Code/shop-backend for Misha", and Misha makes the change with the same checks as the window. There are two exceptions: hands off and hands on work only in the conversation or thread they are for, and [where the clone answers](#where-it-answers) changes only in the window. The setup command, `/misha-core:misha-setup` in Claude Code or `/misha-core/misha-setup` in OpenCode, runs there too. The clone in Slack doesn't change its settings. Ask it in your self-DM and it gives you the self-DM command when there is one, then tells you to ask in your Claude Code or OpenCode session, with the window as the other way ([Settings and commands](/reference/settings) lists every way to make each change).
 
 ## What it listens to {#listens}
 
@@ -82,6 +82,10 @@ Turn it off once you trust how the clone works. Turning it off pre-approves new 
 ## What it runs on {#thinking}
 
 **Settings › What I think with** chooses whether the clone runs on Claude Code or OpenCode, and its model and effort. A new clone runs on the runtime Misha found, or the one you picked on Get started when it found both, at that runtime's default model. Workers the clone starts use the runtime it runs on unless a request or a Routine names another model. Switching runtime starts a new conversation with the same settings and notes; changing only the model counts from the next message.
+
+## Where it answers {#where-it-answers}
+
+Your clone answers in one Slack account at a time, the one you picked on Get started. **Settings › Where I answer as you** names it and lists the other Slack accounts your browser extension reports; sign in to another workspace in that browser and it shows there. **Answer here instead** asks first, then closes Misha and opens it again answering in that account. Each account keeps its own settings, notes, approvals and conversation: one you answered in before gets back what it had, and a new one starts as a fresh clone, with **Require my approval** on. While the clone answers elsewhere, nothing that reaches the other account is answered, then or after you switch back. [Where I answer as you](/reference/settings#where-i-answer) has the details.
 
 ## Personality and look {#voice-and-marker}
 

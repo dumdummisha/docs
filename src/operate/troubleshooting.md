@@ -71,7 +71,7 @@ Home's card says **Not hearing Slack** and gives one of four reasons. While it s
 | "No Slack tab is open and signed in to Shop..." | Click **Open Slack** (or **Open Slack in Chrome** or **in Brave**) and sign in. |
 | "Slack is open, but I lost my hold on its tab..." | Open a fresh Slack tab, or reload the one you have. The same words show when the extension's own storage is failing, so if the card stays, [ask for help](#asking-for-help). |
 | "Your browser isn't running, or my extension in it isn't..." | Open Slack in the browser that has the Misha Browser extension. |
-| "Slack in your browser is signed in as someone else, so I stopped rather than answer as them." | Sign in to Slack as yourself again. Misha serves one Slack account, chosen at setup, and won't answer as anyone else. |
+| "Slack in your browser is signed in as someone else, so I stopped rather than answer as them." | Sign in to Slack as yourself again. Misha answers as one Slack account at a time, the one **Settings › Where I answer as you** names, and won't answer as anyone else. |
 
 It worked when the Slack card leaves Home and a notification says "Misha hears Slack again", with how long the outage lasted.
 

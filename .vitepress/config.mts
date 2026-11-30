@@ -43,6 +43,7 @@ const SIDEBAR: DefaultTheme.SidebarItem[] = [
     text: 'Reference',
     items: [
       { text: 'Privacy and security', link: '/privacy' },
+      { text: 'Terms of use', link: '/terms' },
       { text: 'Settings and commands', link: '/reference/settings' },
       { text: 'MCP tools', link: '/reference/tools' },
       { text: 'Browser permissions', link: '/reference/permissions' },
@@ -62,14 +63,15 @@ const readmeFirstLine = (readme: string): string => {
   return first
 }
 
-// The landing page, the canonical privacy policy, the browser extension's source and where availability is published,
-// with the desktop app version and day the pages describe.
+// The landing page, the canonical privacy policy and terms of use, the browser extension's source and where
+// availability is published, with the desktop app version and day the pages describe.
 const FOOTER_MESSAGE = [
   `<a href="${LANDING_URL}">Dumdum Misha</a>`,
   '<a href="/privacy">Privacy</a>',
+  '<a href="/terms">Terms</a>',
   `<a href="${BROWSER_REPOSITORY_URL}">Browser extension source</a>`,
   `<a href="${DOWNLOADS_REPOSITORY_URL}">Downloads and availability</a>`,
-  'Describes the desktop app 0.1.0 as of 2026-11-24',
+  'Describes the desktop app 0.1.0 as of 2026-11-30',
 ].join(' · ')
 
 const description = readmeFirstLine(await readFile(new URL('../README.md', import.meta.url), 'utf8'))

@@ -18,13 +18,13 @@ Misha is an app on your Mac. It reads and posts in Slack through your signed-in 
 - **The Misha Browser extension**, in Chrome or Brave, hears new messages in your Slack tab and posts what Misha sends. A small helper on your Mac connects it to the app.
 - **The Misha app** keeps your settings and its records, decides which messages are for the clone, and holds what waits for your OK on Home.
 - **The clone** is one session of your Claude Code or OpenCode that answers in Slack.
-- **Workers** are separate Claude Code or OpenCode sessions, each doing one task in a folder of its own. They run only for work you, or people you allow, ask for.
+- **Workers** are separate Claude Code or OpenCode sessions, each doing one task in a folder of its own. They run only for work you, or people you allow, ask for. Each one starts with Misha's default working rules (no fallbacks, no compatibility shims, no targeted fixes, numbers with their source, verification in proportion, when to ask and when to decide, and no em dash), and your explicit instruction in a session or its brief can change a rule.
 
 The Mac has to be awake, with the browser open and Slack signed in. Messages from while it slept are not answered later ([Keep it running](/start/get-started#keep-it-running)).
 
 ## Slack without a Slack app {#without-a-slack-app}
 
-Misha has no Slack app, bot user or token of its own, so there is nothing for a workspace admin to approve, and in Slack its posts are yours. Your Slack session token stays in your Slack tab: only the extension's code inside that page uses it, sends it only to Slack and never passes it to the app ([where Slack's credentials go](/reference/permissions#where-slack-credentials-go)). Because Misha works through your tab, Slack counts the clone's actions as you being active, whether or not you are at the Mac.
+Misha has no Slack app, bot user or token of its own, so there is nothing for a workspace admin to approve, and in Slack its posts are yours. Your Slack session token stays in your Slack tab: only the extension's code inside that page uses it, sends it only to Slack and never passes it to the app ([where Slack's credentials go](/reference/permissions#where-slack-credentials-go)). The clone's calls carry the Slack activity session your own use of the tab has open, if any, and start or extend none of their own: the extension writes nothing to your Slack page's storage ([Slack identity](/privacy#slack-identity)).
 
 Misha depends on how Slack's web client works today, so a change there can stop it hearing or posting until the extension is updated. There is no promised repair time.
 
@@ -34,7 +34,7 @@ A message from someone else reaches the clone when it is a DM or group DM to you
 
 ## How it shows in Slack {#in-slack}
 
-By default a clone reply starts with the emoji you chose and is set in italics. Stealth mode drops that marker. Either way the marker is a label, not proof: anyone can type the same emoji. Workers' posts go out as they wrote them, without the marker. [Talking with a clone](/understand/slack) is the page for your colleagues.
+By default a clone reply starts with the emoji you chose and is set in italics, and the clone's instructions tell it not to write the em dash. Stealth mode drops that marker. Either way the marker is a label, not proof: anyone can type the same emoji. Workers' posts go out as they wrote them, without the marker. [Talking with a clone](/understand/slack) is the page for your colleagues.
 
 ## What goes to your model provider {#model-provider}
 
@@ -58,16 +58,17 @@ Misha's records stay on your Mac, in `~/.misha`: your settings and notes, messag
 
 ## Approvals {#approvals}
 
-**Require my approval** in Settings has two switches, both on for a new account. With **Before anything goes out** on, replies, reactions, files, edits, new DMs and the clone's notes to you wait on Home under **Waiting for your OK**. With **Before I start work** on, a message that would start work shows you the worker's brief first; workers it starts after your OK don't ask again.
+**Require my approval** in Settings is one switch, on for a new account. While it is on, replies, reactions, files, edits, new DMs, the clone's notes to you and its workers' posts wait on Home under **Waiting for your OK**, and a message that would start work shows you the worker's brief first; workers it starts after your OK don't ask again.
 
-The app enforces this, not the clone's instructions. It sends only what matches what you approved: when the text or a file changed after you approved it, nothing goes out and the card says so. Turning a switch off counts from the next thing Misha starts or sends; items already waiting still need your decision. [Settings and commands](/reference/settings#approvals) has the switches.
+The app enforces this, not the clone's instructions. It sends only what matches what you approved: when the text or a file changed after you approved it, nothing goes out and the card says so. Turning the switch off counts from the next thing Misha starts or sends; items already waiting still need your decision. [Settings and commands](/reference/settings#approvals) explains the switch.
 
 ## What else you control {#control}
 
-- **Pause** stops the clone and the workers it started, from the window, the menu bar or your self-DM ([Pause Misha](/operate/manage#pause)). Workers you start from your own sessions keep running.
+- **Pause**, from the window, the menu bar or your self-DM, stops the clone's replies and new work and tries to stop the workers it started ([Pause Misha](/operate/manage#pause)). Workers you start from your own sessions keep running.
 - **Who may ask for work**, **Channels I watch**, **Who I ignore** and **Repositories** decide who the clone answers, who can start work and which code it reads ([Make it yours](/use/make-it-yours)).
 - **Routines** are your standing instructions for work. They grant nothing: access stays in your settings, and a colleague's message can't change them.
 - **Extensions** is where you add and remove the services Misha may use.
+- **Your own Claude Code or OpenCode session** on the Mac reaches Misha too, and it's the place to ask for a change: in plain words, or with the setup command, and Misha makes it with the same checks as the window. The clone in Slack changes none of its settings and, asked in your self-DM, gives you the self-DM command when there is one and tells you to ask there ([Settings and commands](/reference/settings)).
 
 Misha also installs its tools, skills and commands into your own Claude Code and OpenCode, and moves aside any file of yours where it writes ([What Misha changes on your Mac](/start/get-started#before-you-install)).
 

@@ -1,6 +1,6 @@
 ---
 title: Try it
-description: "Misha is a personal AI agent for routine Slack work. It is battle-tested, runs on your own subscription, needs no Slack app, asks before it acts, has a stealth mode and lean connectors, and does real multi-provider, multi-effort agentic development."
+description: "Misha is a personal AI agent. It is battle-tested, runs on your own subscription, needs no Slack app, asks before it acts, has a stealth mode and lean connectors, and does real multi-provider, multi-effort agentic development."
 prev: false
 next:
   text: Get started
@@ -13,7 +13,7 @@ Misha is a real project, not a demo. It has worked alongside real people in a pr
 
 ## Your subscription, your tools {#runs-locally}
 
-Unlike hosted agents, Misha runs on the subscription you already pay for and fits the environment you already have: your Claude Code or OpenCode, your repositories and the services you're signed in to. Claude Code needs to be on your Mac either way, since Misha starts on it. [What Misha changes on your Mac](/start/get-started#before-you-install) lists what it installs there.
+Unlike hosted agents, Misha runs on the subscription you already pay for and fits the environment you already have: your Claude Code or OpenCode, your repositories and the services you're signed in to. Either one is enough: Misha runs on whichever you have. [What Misha changes on your Mac](/start/get-started#before-you-install) lists what it installs there.
 
 ## No Slack app to approve {#no-slack-app}
 
@@ -21,9 +21,9 @@ There is no Slack app to install, so there's nothing for a workspace admin to ap
 
 ## It asks before it acts {#approvals}
 
-Until you trust how it works, your clone shows you every reply, reaction and file before it goes out, and every piece of work before it starts, on Home in Misha's window. Nothing goes out and no work starts until you approve it. Both checks are on for a new clone, and you turn each off when you're ready ([Make it yours](/use/make-it-yours#approvals)).
+Until you trust how it works, your clone shows you every reply, reaction and file before it goes out, and every piece of work before it starts, on Home in Misha's window. Nothing goes out and no work starts until you approve it. One switch holds both, on for a new clone, and you turn it off when you're ready ([Make it yours](/use/make-it-yours#approvals)).
 
-**Pause** stops the clone and the workers it started, from the window, the menu bar or your self-DM. Your own Claude Code and OpenCode sessions keep working.
+**Pause**, from the window, the menu bar or your self-DM, stops the clone's replies and new work and tries to stop the workers it started; Home tells you if one won't stop. Your own Claude Code and OpenCode sessions keep working.
 
 ## Marked by default, or stealth mode {#marker}
 
@@ -49,15 +49,15 @@ Misha's built-in tools also let you check status, pause, resume and change setti
 
 ## Many models, many efforts, one piece of work {#harnesses}
 
-This is real multi-provider, multi-effort agentic development. One piece of work can pass through several workers (separate AI sessions that each do one task), each on the model and effort that suits its step: workers use Claude by default, and your requests or Routines can have Claude write a change and GPT review it, so another provider's model checks Claude's work. Parts of a request that don't depend on each other each get a worker, and they run at the same time. Claude Code on its own keeps to one provider's models.
+This is real multi-provider, multi-effort agentic development. One piece of work can pass through several workers (separate AI sessions that each do one task), each on the model and effort that suits its step: workers use the clone's runtime by default (Claude on Claude Code, GPT on OpenCode), and your requests or Routines can have Claude write a change and GPT review it, so another provider's model checks Claude's work. Parts of a request that don't depend on each other each get a worker, and they run at the same time. Claude Code on its own keeps to one provider's models.
 
 ## Availability {#availability}
 
-Download Misha for macOS from [the latest release](https://github.com/dumdummisha/desktop-downloads/releases/latest), then follow [Get started](/start/get-started) to your clone's first answer. Misha itself costs nothing. You pay only for your own Claude and for any model provider you use through OpenCode.
+Misha is a Mac app for Apple silicon and macOS 13 or later, signed with an Apple Developer ID and notarized by Apple. Download it from [the latest release](https://github.com/dumdummisha/desktop-downloads/releases/latest). Using it takes an invite key, which you ask for on [dumdummisha.ai](https://dumdummisha.ai); then follow [Get started](/start/get-started) to your clone's first answer. Misha itself costs nothing. You pay only for your own Claude and for any model provider you use through OpenCode.
 
 ## Who makes it {#publisher}
 
-Misha is built and published by Michal Jarnot, a software engineer with a decade of experience building products for Silicon Valley companies. You reach him by asking for an invite on [dumdummisha.ai](https://dumdummisha.ai), or with **Book a call with Michal** on the same page.
+Misha is built and published by Michal Jarnot, a software engineer with a decade of experience building products for Silicon Valley companies. You reach him at [michal@dumdummisha.ai](mailto:michal@dumdummisha.ai), by asking for an invite on [dumdummisha.ai](https://dumdummisha.ai), or with **Book a call with Michal** on the same page.
 
 ## For your security team {#security}
 

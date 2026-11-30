@@ -13,15 +13,24 @@ To stop replies or work right now, [pause Misha](/operate/manage#pause) first an
 
 Each heading is a problem as Misha words it, mostly on Home's status card, with what it means, the one thing to do, how you know it worked and what may have been missed.
 
+- [Misha asks for an invite key](#invite)
+- [A session says Misha needs an invite](#invite-session)
 - [Which card Home shows](#which-card)
 - [I can't hear Slack](#slack-unheard)
 - [Missed messages while the Mac slept](#mac-slept)
 - [I'm paused](#paused)
 - [Claude Code or OpenCode is signed out](#claude-signed-out)
+- [Misha couldn't check the sign-in](#sign-in-check-failed)
+- [The runtime can't run the model](#model-unavailable)
 - [Out of Claude or OpenCode usage](#claude-usage)
+- [An attempt to answer failed](#attempt-failed)
 - [Something's wrong on my side](#something-wrong)
+- [My settings were saved, but I couldn't start](#couldnt-start)
 - [Slack's tab needs a reload](#slack-reload)
 - [A program is missing, or Misha needs a restart](#program-missing)
+- [Misha was updated](#updated)
+- [Your data was saved by a newer Misha](#newer-data)
+- [The browser bridge cannot be used](#bridge-versions)
 - [A linked folder is unavailable](#linked-folder)
 - [A connector needs you to sign in again](#integration-sign-in)
 - [A tool isn't available](#tool-not-available)
@@ -34,20 +43,36 @@ Each heading is a problem as Misha words it, mostly on Home's status card, with 
 - [Pills and cards that need nothing from you](#nothing-to-do)
 - [Asking for help](#asking-for-help)
 
+## "Enter your invite key to use Misha." {#invite}
+
+Misha runs nothing until an invite key is verified on this Mac, and it checks the saved key again each time it starts. The window shows **Get started** with **Paste your invite key** and one of three lines:
+
+| The window says | Do this |
+| --- | --- |
+| "Enter your invite key to use Misha." | No key is saved yet. Paste the key from your invitation and click **Activate**. |
+| "This invite key isn't valid. Paste the key from your invitation, or ask the person who invited you for a new one." | The key doesn't verify. Copy the whole key again and paste it; if it still isn't valid, ask whoever invited you for a new one. An invalid key saves nothing. |
+| "Misha couldn't read your invite at ...", with the file's path and a reason | A saved key exists, but its file can't be read. Fix what the reason names, such as the file's permissions, or delete the file it names and paste your key again. |
+
+It worked when the window shows "Invited as" with your invite's email and Misha starts. [Activate your invite](/start/get-started#invite) walks through the first activation.
+
+## "Misha needs an invite. Open Misha and paste your invite key." {#invite-session}
+
+A Claude Code or OpenCode session says this when it calls Misha's tools while Misha has no verified invite, so none of them work. Open Misha from the menu bar and activate your key as [above](#invite). It worked when the session's next call to a Misha tool answers.
+
 ## Which card Home shows {#which-card}
 
-Home shows one status card at a time, the first that applies in this order: "Something's wrong on my side.", "I can't hear Slack.", "I'm paused.", "I can't think: Claude Code is signed out." and "I'm out of Claude usage until...", the last two naming OpenCode when that is the runtime your clone uses. Fixing one problem can uncover the next. A pause you set stays until you resume it: signing in again, getting Slack back or waiting out a usage limit doesn't resume Misha. "I'm listening in Slack." comes back only once none of these is left.
+Home shows one status card at a time, the first that applies in this order: "Something's wrong on my side.", "I can't hear Slack.", "I'm paused.", "I'm connecting to Slack.", "I can't think: Claude Code is signed out.", "I couldn't check whether Claude Code is signed in.", "I can't think: Claude Code can't run ...", with the model, and "I'm out of Claude usage until...", the last four naming OpenCode when that is the runtime your clone uses. Fixing one problem can uncover the next. A pause you set stays until you resume it: signing in again, getting Slack back or waiting out a usage limit doesn't resume Misha. "I'm listening in Slack." comes back only once none of these is left.
 
 ## "I can't hear Slack." {#slack-unheard}
 
-Home's card says **Not hearing Slack** and gives one of four reasons. While it shows, the clone answers nothing. Misha also shows a desktop notification, "Misha can't hear Slack", and, when it can still post, a notice in your self-DM. The card waits out a short grace period, so starting Misha or reloading Slack doesn't raise it.
+Home's card says **Not hearing Slack** and gives one of four reasons. While it shows, the clone answers nothing. Misha also shows a desktop notification, "Misha can't hear Slack", and, when it can still post, a notice in your self-DM. The card waits out a short grace period, so starting Misha or reloading Slack doesn't raise it. Until then Home says "I'm connecting to Slack." and "Nothing anyone writes in Slack reaches me until I'm connected.", and the window's sidebar and the menu bar's Misha menu say "connecting to Slack"; there is nothing to do yet.
 
 | The card says | Do this |
 | --- | --- |
 | "No Slack tab is open and signed in to Shop..." | Click **Open Slack** (or **Open Slack in Chrome** or **in Brave**) and sign in. |
 | "Slack is open, but I lost my hold on its tab..." | Open a fresh Slack tab, or reload the one you have. The same words show when the extension's own storage is failing, so if the card stays, [ask for help](#asking-for-help). |
 | "Your browser isn't running, or my extension in it isn't..." | Open Slack in the browser that has the Misha Browser extension. |
-| "Slack in your browser is signed in as someone else, so I stopped rather than answer as them." | Sign in to Slack as yourself again. Misha serves one Slack account, chosen at setup, and won't answer as anyone else. |
+| "Slack in your browser is signed in as someone else, so I stopped rather than answer as them." | Sign in to Slack as yourself again. Misha answers as one Slack account at a time, the one **Settings › Where I answer as you** names, and won't answer as anyone else. |
 
 It worked when the Slack card leaves Home and a notification says "Misha hears Slack again", with how long the outage lasted.
 
@@ -59,13 +84,21 @@ While the Mac sleeps, the browser captures nothing and the clone answers nothing
 
 ## "I'm paused." {#paused}
 
-The clone answers only your self-DM commands, starts no workers and stops the ones it started. The window, the menu bar, `pause` in your self-DM and Misha's setup tool in Claude Code or OpenCode can all pause it. Click **Resume** on Home, or send `resume`. It worked when the paused card leaves Home: it shows "I'm listening in Slack." or the next problem in [the order above](#which-card). Requests queued before the pause continue now; messages that reached the clone while it was paused weren't kept, so ask again where one matters. If the card says a worker couldn't be stopped, see [Pause Misha](/operate/manage#pause).
+The clone answers only your self-DM commands, starts no workers and tries to stop the ones it started. The window, the menu bar, `pause` in your self-DM and Misha's setup tool in Claude Code or OpenCode can all pause it. Click **Resume** on Home, or send `resume`. It worked when the paused card leaves Home: it shows "I'm listening in Slack." or the next problem in [the order above](#which-card). Requests queued before the pause continue now; an ordinary message processed while it was paused wasn't kept, so ask again where one matters. If the card says a worker couldn't be stopped, see [Pause Misha](/operate/manage#pause).
 
 ## "I can't think: Claude Code is signed out." {#claude-signed-out}
 
 The card names the runtime your clone uses, Claude Code or OpenCode, and this section reads the same for both. The clone runs on your own sign-in to it, and that sign-in on this Mac ended, so the clone can't answer. Click **Sign in to Claude** or **Sign in to OpenCode**, which opens Terminal with `claude auth login` or `opencode auth login`, and finish signing in there. On OpenCode, reconnect the provider of the model chosen on **Settings › What I think with**.
 
-It worked when **Extensions › What I can't run without** shows your clone's runtime as **Signed in** and the card leaves Home. Nothing was lost: messages that arrived meanwhile waited and are answered once the clone can think again, after you resume if you paused it.
+It worked when **Extensions › What I can't run without** shows your clone's runtime as **Signed in** and the card leaves Home. Messages queued while the runtime was signed out are answered once the clone can think again, after you resume if you paused it. An ordinary message Misha processed while paused wasn't queued, so ask again where one matters.
+
+## "I couldn't check whether Claude Code is signed in." {#sign-in-check-failed}
+
+The card shows **Couldn't check Claude Code** or **Couldn't check OpenCode**, with the error that kept the check from answering, such as OpenCode not answering in time, or OpenCode offering the model's provider from its configuration without saying whether it has a key. It doesn't mean you are signed out. Misha checks again by itself every few minutes. Fix what the error names, then click **Check again**. When OpenCode offers the provider but can't say whether it has a key, restore that provider's sign-in with `opencode auth login`, or pick another offered model on **Settings › What I think with**, and then check again. Don't put a key into the provider's configuration for this: the clone runs on a configuration of its own, which never takes your keys. It worked when the card leaves Home. If the same error comes back, [ask for help](#asking-for-help) with its wording.
+
+## "I can't think: Claude Code can't run ..." {#model-unavailable}
+
+The card names the runtime your clone uses and the model chosen on **Settings › What I think with**, with the reason the runtime doesn't offer that model now: OpenCode doesn't know the model's provider, its configuration turns the provider off, or it offers no way to sign in to it. The clone can't answer until it can. Click **Open Settings** and choose another model, or fix what the reason names and check again. It worked when the card leaves Home. Messages that arrived meanwhile waited and are answered once the clone can think again.
 
 ## "I'm out of Claude usage until..." {#claude-usage}
 
@@ -73,9 +106,17 @@ Your Claude plan's usage limit ran out, or on OpenCode your provider's, and the 
 
 It worked when the reset time passes and the card leaves Home. The messages that waited are answered then, possibly hours after they were written, or after you resume if you paused Misha meanwhile.
 
+## "Attempt failed in ..." {#attempt-failed}
+
+Under **Working on now**, a row says an attempt to answer a message failed, with where, what kind of message it was and who wrote it, and Misha's own short words for what went wrong. The full error is in Misha's log, in `~/.misha/logs` ([where to find it](/operate/manage#activity)). "Attempt failed in ..." with a pill such as "Attempt 1 of 3 failed" means another attempt remains: Misha tries again by itself once it is running, not paused and able to use its runtime. "Last attempt failed in ..." means no attempts remain and Misha won't try it again. Misha then queues a notice about it for your self-DM, unless what failed was itself a notice for you. If the message still needs an answer, answer it yourself or ask the clone again. If attempts keep failing, [ask for help](#asking-for-help) with the words the row shows.
+
 ## "Something's wrong on my side." {#something-wrong}
 
 The card shows **Not running** and a plain error: Misha couldn't read its settings or its runtime failed. Click **Restart Misha**. It worked when the card shows any other state. If the same error comes back, Misha can't serve until its cause is fixed; [ask for help](#asking-for-help) with the error's wording.
+
+## "My settings were saved, but I couldn't start." {#couldnt-start}
+
+Get started says this on **Let me hear Slack**, with the reason, when Misha saved its settings for your Slack account but couldn't start answering as it. The lead line above the steps says "I couldn't start. Restart me to try again.", the step offers **Restart Misha** instead of **Go to Home**, and Home shows the same problem as ["Something's wrong on my side."](#something-wrong) Click **Restart Misha**. After restarting, open Misha from the menu bar. It worked when Home no longer shows "Something's wrong on my side." If Home shows another status card, follow its section on this page. If the same reason comes back, [ask for help](#asking-for-help) with its wording.
 
 ## "Slack's tab needs a reload before I can use it." {#slack-reload}
 
@@ -83,9 +124,35 @@ Get started shows this while Misha sets itself up, when the Slack tab was opened
 
 ## A program is missing, or Misha needs a restart {#program-missing}
 
-**Extensions › What I can't run without** marks what Misha can't run without (Claude Code, git, the browser extension with its helper, and Slack) as **Missing** when it isn't found. A program you added from the Catalogue, such as the GitHub CLI, shows **Not installed** under **Added by you**. Each card offers its next step, such as **Get Claude Code**, **Get the GitHub CLI**, **Show the extension** or **Install the helper**. The menu bar's **Programs** list says where Misha found each program, or where it looked.
+**Extensions › What I can't run without** marks what Misha can't run without (the runtime the clone runs on, Claude Code or OpenCode, git, the browser extension with its helper, and Slack) as **Missing** when it isn't found. A program you added from the Catalogue, such as the GitHub CLI, shows **Not installed** under **Added tools**. Each card offers its next step, such as **Get Claude Code**, **Get OpenCode**, **Get the GitHub CLI**, **Show the extension** or **Install the helper**. The menu bar's **Programs** list says where Misha found each program it uses, or where it looked; a connector's program, such as `aws`, shows only while that connector is on.
 
-After you install a program while Misha runs, its card says "I found it, but I started before it was installed. Restart me to use it." Click **Restart Misha**. It worked when the card shows its ready word, such as **Signed in** or **Found**. [What Extensions checks](/reference/settings#detection) lists every item.
+Misha runs the programs it found when it started. When the runtime the clone runs on was missing, Misha looks for it every few seconds while Get started or Extensions is on screen, and once it finds it the card says "I found it, but I started before it was installed. Restart me to use it." For any other program you install while Misha runs, click **Check again** on Extensions. Click **Restart Misha** when the card offers it. It worked when the card shows its ready word, such as **Signed in** or **Found**. [What Extensions checks](/reference/settings#detection) lists every item.
+
+## "Misha was updated." {#updated}
+
+| The message says | Where | Do this |
+| --- | --- | --- |
+| "Misha was updated. Restart this Claude Code or OpenCode session." | A Claude Code or OpenCode session that was open before the update | Restart that session. It loads the new version as it starts. |
+| "Misha was updated. Quit Misha and open it again." | Misha itself, when the app on disk is no longer the copy that is running | Click **Quit Misha** in the menu bar's Misha menu, then open Misha again. |
+
+It worked when the message doesn't come back. [Updates](/operate/manage#updates) says how Misha updates.
+
+## "Your Misha data was saved by a newer Misha. Install the latest Misha, then open it again." {#newer-data}
+
+The menu bar shows this after "Misha could not start:" when you open an older build than the one that last used your data: a newer build upgraded `~/.misha/misha.db`, and its changes go forward only. Download [the latest release](https://github.com/dumdummisha/desktop-downloads/releases/latest), replace the app with it as in [Download and install](/start/get-started#download), and open it. It worked when Misha starts.
+
+## "The browser bridge between ... cannot be used" {#bridge-versions}
+
+Misha Browser, its native host and Misha check each other's versions when they connect. When they disagree, Misha says "The browser bridge between", the two parts, "cannot be used:", the reason, then what to do:
+
+| The message ends | Do this |
+| --- | --- |
+| "Update Misha Browser in Chrome, then reload the extension. If Chrome has not received it yet, wait for the store update." | Misha Browser comes with Misha and is loaded unpacked, with no store listing. Update Misha, then reload Misha Browser on your browser's Extensions page (`chrome://extensions` or `brave://extensions`). |
+| "Update Misha, then restart the browser to restart its native host." | Install the latest Misha, then quit and reopen the browser. |
+| "Restart the browser and Misha. If they still disagree, install the latest Misha." | Quit and reopen both. If the message comes back, install the latest Misha. |
+| "The browser bridge versions could not be checked. Update Misha and Misha Browser, then restart the browser." | Update Misha, reload Misha Browser on the Extensions page, then quit and reopen the browser. |
+
+It worked when **Extensions › What I can't run without** shows the browser extension as **Running**. If the message stays, [ask for help](#asking-for-help) with its wording.
 
 ## A linked folder is unavailable {#linked-folder}
 
@@ -93,9 +160,9 @@ Misha refuses to link a folder, or can't read one you linked, when a check fails
 
 ## A connector needs you to sign in again {#integration-sign-in}
 
-Home's **Needs you** lists, for example, "Jira needs you to sign in again" with "I can't use Jira until you do.", and its card under **Extensions › Added by you** shows **Needs sign-in**. A connector you haven't added has no card: add it from the **Catalogue** first. Fill in any field on the card, such as Jira's site, then click its sign-in button, such as **Sign in to Jira**, or **Open Extensions** on Home's card. The sign-in happens in that service's own program or browser page, never in Misha.
+Home's **Needs you** lists, for example, "Jira needs you to sign in again" with "I can't use Jira until you do.", and its card under **Extensions › Added tools** shows **Needs sign-in**. A connector you haven't added has no card: add it from the **Catalogue** first. Fill in any field on the card, such as Jira's site, then click its sign-in button, such as **Sign in to Jira**, or **Open Extensions** on Home's card. The sign-in happens in that service's own program or browser page, never in Misha.
 
-Once the browser has opened, the page says so, for example "Opened Google's sign-in in your browser: approve it there." If it couldn't start, the card says why, such as "I couldn't open Jira's sign-in: it failed with ..."; try again, and if it keeps failing, [ask for help](#asking-for-help). Extensions checks again every 3 seconds for two minutes after a sign-in starts, and when you click **Check again**. It worked when the card shows **Works** and the item leaves Home. Requests that needed the service meanwhile may have been answered without it; ask again.
+Once the browser has opened, the page says so, for example "Opened Google's sign-in in your browser: approve it there." If it couldn't start, the card says why, such as "I couldn't open Jira's sign-in: it failed with ..."; try again, and if it keeps failing, [ask for help](#asking-for-help). When it says this Mac has no Google OAuth client or Atlassian OAuth app, create one in your own account as [Make it yours](/use/make-it-yours#oauth-client) describes. Extensions checks again every 3 seconds for two minutes after a sign-in starts, and when you click **Check again**. It worked when the card shows **Works** and the item leaves Home. Requests that needed the service meanwhile may have been answered without it; ask again.
 
 ## A tool isn't available {#tool-not-available}
 
@@ -105,7 +172,7 @@ When the clone or a worker reports it doesn't have a tool while **Extensions** s
 
 A fresh setup requires no GPT review. If your request or your Routines ask for one, it needs OpenCode signed in to that model's provider, with usage left. When it isn't, the review waits, there's no Home card for the wait, and you learn of it from what the clone reports.
 
-Add **GPT** from the **Catalogue** on Extensions, and check its card under **Added by you**: it shows **Signed in** once OpenCode is signed in to OpenAI. Sign in with **Sign in to OpenAI** if it says so, or wait for the reset the worker reports. Whether the waiting review then starts by itself isn't established, so if nothing moves once the model works again, ask the clone in the same thread to continue.
+Add **GPT** from the **Catalogue** on Extensions, and check its card under **Added tools**: it shows **Signed in** once OpenCode is signed in to OpenAI. Sign in with **Sign in to OpenAI** if it says so, or wait for the reset the worker reports. Whether the waiting review then starts by itself isn't established, so if nothing moves once the model works again, ask the clone in the same thread to continue.
 
 ## What I think with can't list models or refuses a choice {#model-choice}
 
@@ -144,10 +211,10 @@ In Home's **Recently**, a post marked **Not confirmed** went out without a reply
 
 ## Pills and cards that need nothing from you {#nothing-to-do}
 
-- **"... unlike your Slack"** on Home's status card names a kind of request Misha sends to Slack that isn't quite like the one your Slack page sends. It's nothing to worry about and you don't need to change anything; let whoever maintains Misha know. The pill stays until the extension restarts. **"... not checked yet"** pills show only while **Settings › For whoever maintains me › Show requests not checked yet** is on.
+- **"... unlike your Slack"** and **"... not checked yet"** pills on Home's status card, with **What my checks with Slack mean** under them, show only while **Settings › For whoever maintains me › Show my checks with Slack** is on. They are for whoever maintains Misha; nothing in them is yours to do. "... unlike your Slack" names a kind of request Misha sends to Slack that isn't quite like the one your Slack page sends, and the pill goes once your Slack page sends one like Misha's. "... not checked yet" names a kind your Slack page hasn't sent since the extension started.
 - **"My last cleanup left something in place"** in **Needs you** lists, under **What, and why**, paths Misha's cleanup didn't delete and why. It looks at them again at its next cleanup, and they don't stop the clone from answering.
 - **Sleep setting** with the minutes, under **Pause Misha** on **Settings**, means the Mac is set to sleep and the clone is offline while it sleeps. If `caffeinate` or another app keeps the Mac awake, ignore it; otherwise change the sleep setting as [Keep it running](/start/get-started#keep-it-running) says.
 
 ## Asking for help {#asking-for-help}
 
-There is no support desk or response-time promise. Contact goes through the invite on the [Dumdum Misha website](https://dumdummisha.ai), or **Book a call with Michal** on the same page. Describe the state in Misha's own words, the steps you took, and a made-up example that reproduces it. Don't paste Slack conversations, sign-in output, Misha's database or unedited screenshots, because they carry other people's messages and your accounts.
+There is no support desk or response-time promise. Email [michal@dumdummisha.ai](mailto:michal@dumdummisha.ai), or use **Book a call with Michal** on the [Dumdum Misha website](https://dumdummisha.ai). Describe the state in Misha's own words, the steps you took, and a made-up example that reproduces it. The full error is often in Misha's log in `~/.misha/logs`; quote only the lines that matter. Don't paste Slack conversations, sign-in output, Misha's database, whole log files or unedited screenshots, because they carry other people's messages and your accounts.

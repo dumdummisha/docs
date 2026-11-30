@@ -9,10 +9,10 @@ Misha is a Mac app that answers routine Slack questions through your own Slack a
 - **Got a reply from someone's clone?** Read [Talking with a clone](https://docs.dumdummisha.ai/understand/slack).
 - **Deciding whether to try it?** Start at [Try it](https://docs.dumdummisha.ai/start/try).
 - **Setting up your own?** Follow [Get started](https://docs.dumdummisha.ai/start/get-started), then [Make it yours](https://docs.dumdummisha.ai/use/make-it-yours) and [Put Misha to work](https://docs.dumdummisha.ai/use/workflows).
-- **Checking how it works?** Read [How Misha works](https://docs.dumdummisha.ai/understand/how-it-works) and [Privacy and security](https://docs.dumdummisha.ai/privacy).
+- **Checking how it works?** Read [How Misha works](https://docs.dumdummisha.ai/understand/how-it-works), [Privacy and security](https://docs.dumdummisha.ai/privacy) and the [Terms of use](https://docs.dumdummisha.ai/terms).
 - **Fixing or adding to the docs?** See [Contributing](#contributing).
 
-**Status:** pre-release, with no public download yet. Access starts with an invite on [dumdummisha.ai](https://dumdummisha.ai).
+**Status:** invite only. Ask for an invite on [dumdummisha.ai](https://dumdummisha.ai), then download the app from [the latest release](https://github.com/dumdummisha/desktop-downloads/releases/latest).
 
 <img src="https://docs.dumdummisha.ai/captures/home.png" alt="Misha's Home window, listening in Slack as Leo Novak: it is answering Emma Lee's thread in #shop-backend, two workers are running, and its recent posts are listed below. Pause Misha sits in the sidebar." width="640">
 
@@ -57,7 +57,7 @@ Found something wrong? Every page has a **Suggest a change to this page** link t
 | --- | --- | --- |
 | [dumdummisha/docs](https://github.com/dumdummisha/docs) (this one) | The docs site: its pages, theme, screenshots and diagrams. | Public, Apache-2.0 except the fonts and brand artwork |
 | [dumdummisha/browser-extension](https://github.com/dumdummisha/browser-extension) | The Misha Browser extension that carries Slack to the app, its native host, and browser and desktop tools you can use in any MCP client without the app. | Public, Apache-2.0 |
-| [dumdummisha/desktop-downloads](https://github.com/dumdummisha/desktop-downloads) | Reserved for signed desktop builds and the update feed. Only a README until a signed build exists. | Public |
+| [dumdummisha/desktop-downloads](https://github.com/dumdummisha/desktop-downloads) | Signed and notarized desktop builds as GitHub Releases, which the app downloads its updates from. | Public |
 | The Misha desktop app | The Mac app, misha-core and the connectors it installs in Claude Code and OpenCode. | Private |
 
 ## Licence

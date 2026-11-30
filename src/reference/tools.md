@@ -23,8 +23,8 @@ The `misha` server also serves your Slack tools, worker tools and the connectors
 | `misha_read_self_conversation` | The id of your self-DM for one signed-in Slack account, which creating the settings needs. | `accountId`, as `misha_status` names it: `slack:<team>:<user>` |
 | `misha_setup_probe` | What this Mac has, per capability: `ready`, `action-needed` or `undetermined`, each with a detail. It reads status only, never a credential. | `capabilities`: one or more of `claude-code`, `opencode`, `git`, `github`, `browser-extension`, `native-host`, `slack`, `clone-settings`, `always-on`, `connectors`, each once |
 | `misha_activity` | What the clone is answering now, the workers still running (without their prompts), its latest 30 posts and outcomes, and whether Claude is out of usage or signed out. | None |
-| `misha_pause` | Pauses Misha: the clone stops answering and watching Slack, ordinary messages that reach it meanwhile aren't queued for later, and it tries to stop the clone's workers. Your self-DM commands still work, and your own sessions and their workers keep going. | None |
-| `misha_resume` | Resumes Misha: it watches Slack again and continues what was queued before the pause. | None |
+| `misha_pause` | Pauses Misha: the clone stops replies, reactions and new work except answers to your self-DM commands, ordinary messages it processes meanwhile aren't queued for later, and Misha tries to stop the clone's workers. Your own sessions and their workers keep going. | None |
+| `misha_resume` | Resumes Misha: it answers ordinary messages again and continues what was queued before the pause. | None |
 | `misha_set_open_at_login` | Turns opening the Misha app at login on or off. | `isOn` |
 | `misha_ask` | Asks the clone a question, such as what it did today. The clone answers from its own memory with tools that only look, and starts no work: ask for work in your self-DM. It can take minutes. | `question`, up to 4,000 characters |
 
@@ -57,10 +57,10 @@ A change takes effect as the same change in the window does ([When a change take
 | `set-runtime` | `runtime`: `claude-code` or `opencode` | Switches the runtime the clone runs on, which starts a new session there. |
 | `set-model` | `runtime`, `choice`: `model` and `effort` (or `null`), or `null` for the default | The model and effort the clone thinks with on that runtime. |
 | `set-compact-at-tokens` | `compactAtTokens`, or `null` for the default | When the clone's session is compacted. |
-| `set-approval` | `gate`: `start-work` or `outgoing`, `isRequired` | Turns one **Require my approval** switch on or off. It counts from the next thing Misha starts or sends. |
+| `set-approval` | `isRequired` | Turns **Require my approval** on or off. It counts from the next thing Misha starts or sends. |
 | `set-connector` | `connector`, `isOn` | Adds or removes a connector, as **Add** and **Remove** in the Catalogue do. |
 | `set-program` | `program`: `opencode` (GPT) or `github`, `isOn` | Adds or removes a program for Extensions to check. It grants nothing. |
-| `set-unchecked-requests` | `isShown` | Whether Home also shows the Slack requests not checked yet. |
+| `set-unchecked-requests` | `isShown` | Whether Home shows Misha's checks with Slack, **Show my checks with Slack** in the window. |
 | `describe` | None | Changes nothing. |
 
 People and channels are named by their Slack ids, which your Slack tools in the same session can find. The colleagues' commands, `hands off`, `hands on`, `pause` and `resume` aren't settings changes here: pause with `misha_pause` and `misha_resume`, and send the others in Slack.
@@ -98,4 +98,4 @@ Switch the clone to OpenCode:
 { "mutation": { "type": "set-runtime", "runtime": "opencode" }, "expectedRevision": 41 }
 ```
 
-Pause Misha: call `misha_pause` with no input. It answers "Misha is paused: the clone and its Slack watching are stopped until it resumes, but for the owner's self-DM commands; your own sessions' Misha tools and workers keep working."
+Pause Misha: call `misha_pause` with no input. It answers "Misha is paused: until it resumes, the clone only answers the owner's self-DM commands, and Misha tries to stop its workers; your own sessions' Misha tools and workers keep working."

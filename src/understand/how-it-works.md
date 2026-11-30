@@ -54,7 +54,7 @@ The app enforces that list for the clone. The clone reads a linked folder as it 
 
 ## What Misha keeps {#stored}
 
-Misha's records stay on your Mac, in `~/.misha`: your settings and notes, messages waiting for the clone, a record of every post, edit, upload and reaction it made in Slack, workers' prompts, logs and working copies. Several of these have no age limit. Claude Code and OpenCode keep the clone's and workers' transcripts in their own data. [What is stored, and for how long](/privacy#storage) lists every file.
+Misha's records stay on your Mac, in `~/.misha`: your settings and notes, messages waiting for the clone, a record of every post, edit, upload and reaction it made in Slack, workers' prompts, logs and working copies. Several of these have no age limit. Claude Code and OpenCode keep the clone's and workers' transcripts in their own data. Once you turn on [session catch-up](/privacy#session-catch-up), Misha also keeps short summaries of your own coding sessions, outside `~/.misha`. [What is stored, and for how long](/privacy#storage) lists every file.
 
 ## Approvals {#approvals}
 

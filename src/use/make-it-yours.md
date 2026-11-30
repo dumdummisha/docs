@@ -67,6 +67,8 @@ Routines cover work anyone allowed asks for, not only yours. They react to messa
 
 Slack and GitHub are built in. To let the clone and its workers use Jira, Google, AWS, Figma or Fireflies, open **Extensions**, click **Open the catalogue** and **Add** the service. It then shows under **Added tools** on Extensions, with its sign-in button until it works. Add **GPT** there too if you want workers to use OpenAI's models through your OpenCode. A Claude Code or OpenCode session already open sees a change only after you restart it.
 
+**Settings › How I take work › Your coding sessions** lets the clone and your own sessions catch up on what you've been working on. It is off until you turn on **Read your coding sessions**. With it on, Misha reads your Claude Code and OpenCode sessions on this Mac and has the model of the session that asks summarise them, Claude Haiku on Claude Code or GPT on OpenCode, keeping the summaries on this Mac. Turning it off deletes them. [Your coding sessions](/reference/settings#coding-sessions) has the details.
+
 ### Google Workspace and Jira need an OAuth client of your own {#oauth-client}
 
 Signing in to Google Workspace, or to Jira and Confluence, needs an OAuth client that you create in your own Google or Atlassian account: Misha comes with none. Until you add one, the sign-in on the connector's card says "I can't open Google's sign-in: this Mac has no Google OAuth client for me to sign in with. Ask whoever maintains me to add one, then sign in again." (for Atlassian, "no Atlassian OAuth app"). On your own Mac, you are the one who adds it.

@@ -74,7 +74,7 @@ Adding or removing a connector on Extensions applies wherever Misha supplies the
 
 For the browser extension, its disclosures state:
 
-The extension sends data only to the native messaging host on the user's own Mac, which passes it to the Misha app or misha-browser's MCP server there. Its Slack Web API calls go only to the workspace's https address on Slack's domain and its file downloads only to `files.slack.com`, both with redirects refused. A file upload's bytes go to the upload URL Slack's `files.getUploadURLExternal` answer names: the extension does not check that URL's host, and refuses its redirects. The Misha app and the MCP server give the data to the AI agent working on the user's request; the privacy policy describes where the agent's data goes from there.
+The extension sends data only to the native messaging host on the user's own Mac, which passes it to the Misha app or misha-browser's MCP server there. Its Slack Web API calls go only to the workspace's https address on Slack's domain, with redirects refused, and its file downloads call fetch only for an address on `files.slack.com`. The browser follows the redirects its rules permit, and each destination receives only the cookies eligible for it, which can include non-Slack cookies of its own; only a readable final response from `https://files.slack.com` is consumed. A file upload's bytes go to the upload URL Slack's `files.getUploadURLExternal` answer names: the extension does not check that URL's host, and refuses its redirects. The Misha app and the MCP server give the data to the AI agent working on the user's request; the privacy policy describes where the agent's data goes from there.
 
 Each recipient's own retention, training and administrator-access rules apply to what it receives. These docs have not checked them.
 
@@ -234,7 +234,7 @@ The publisher does not sell your data, does not use it for advertising, and does
 
 The extension's declared single purpose:
 
-> Misha Browser connects AI agents that run on the user's own Mac to the user's signed-in browser, so they can read pages and carry out the browser actions the user asks for. Misha's Slack transport is one such use: it reads new messages in the user's signed-in Slack tab and makes allowlisted Slack calls there for the Misha app. Both uses reach the browser through one native messaging host on the same Mac.
+> Misha Browser has one purpose: to let AI software on the user's own Mac use the user's signed-in browser, through one native messaging host on that Mac. Two kinds of software use it: AI agents such as Claude Code or OpenCode read pages and act in tabs when the user asks them, and the Misha app, which answers the user's Slack as an AI clone, reads new messages in the user's signed-in Slack tab and makes allowlisted Slack calls there, on its own while the app is connected.
 
 What it handles, by the store's data types:
 

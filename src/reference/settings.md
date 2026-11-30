@@ -50,7 +50,7 @@ A command counts only when the right person typed it in the right place. Posts b
 | `soft-ignore <@person>` | Self-DM | The clone answers the person only when they call it with its icon. | `soft-ignore @Max Becker` |
 | `stop ignoring <@person>` | Self-DM | The clone treats the person like everyone else again, whether it ignored or soft-ignored them. | `stop ignoring @Max Becker` |
 | `allow <@person> [<@person> ...]` | Self-DM | The people named may ask the clone for work besides you: tickets, implementation and reviews. | `allow @Emma Lee @Max Becker` |
-| `watch <#channel> [<#channel> ...]` | Self-DM | The clone reads every message in the channels named, and answers what asks something of you or your work. | `watch #shop-backend` |
+| `watch <#channel> [<#channel> ...]` | Self-DM | The clone reads every message in the channels named. It is told to answer what concerns you or your work; without a call, it stays silent or reacts when all it could say is that it can't help or that something is yours to decide. | `watch #shop-backend` |
 | `allow merging <folder>` | Self-DM | Workers may merge pull requests in the linked folder's remote, the folder named by its full path. Refused for a folder your settings don't link, and for one with no remote. | `allow merging /Volumes/Code/shop-backend` |
 | `stop merging <folder>` | Self-DM | Workers stop at an open pull request in the linked folder's remote, the folder named by its full path. Refused for a folder your settings don't link. | `stop merging /Volumes/Code/shop-backend` |
 | `remember <text>` | Self-DM | The clone keeps your words as your next numbered note. | `remember Releases go out on Tuesdays.` |

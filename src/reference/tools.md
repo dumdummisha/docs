@@ -62,7 +62,7 @@ A change takes effect as the same change in the window does ([When a change take
 | `set-program` | `program`: `opencode` (GPT) or `github`, `isOn` | Adds or removes a program for Extensions to check. It grants nothing. |
 | `set-unchecked-requests` | `isShown` | Whether Home shows Misha's checks with Slack, **Show my checks with Slack** in the window. |
 | `set-stealth` | `isOn` | Whether the clone's and its workers' posts outside your self-DM go without the marker, **Post without my marker** in the window. |
-| `set-session-catch-up` | `isOn` | Whether Misha may read your own Claude Code and OpenCode sessions and keep summaries of them, **Read your coding sessions** in the window ([Your coding sessions](/reference/settings#coding-sessions)). Turning it off deletes the summaries. |
+| `set-session-catch-up` | `isOn` | Whether Misha may read your own Claude Code and OpenCode sessions and keep summaries of them, **Read your coding sessions** in the window ([Your coding sessions](/reference/settings#coding-sessions)). Turning it off deletes Misha's summary cache, not what OpenCode keeps of its summary runs. |
 | `describe` | None | Changes nothing. |
 
 People and channels are named by their Slack ids, which your Slack tools in the same session can find. The colleagues' commands, `hands off`, `hands on`, `pause` and `resume` aren't settings changes here: pause with `misha_pause` and `misha_resume`, and send the others in Slack.

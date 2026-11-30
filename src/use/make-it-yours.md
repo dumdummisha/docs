@@ -67,7 +67,7 @@ Routines cover work anyone allowed asks for, not only yours. They react to messa
 
 Slack and GitHub are built in. To let the clone and its workers use Jira, Google, AWS, Figma or Fireflies, open **Extensions**, click **Open the catalogue** and **Add** the service. It then shows under **Added tools** on Extensions, with its sign-in button until it works. Add **GPT** there too if you want workers to use OpenAI's models through your OpenCode. A Claude Code or OpenCode session already open sees a change only after you restart it.
 
-**Settings › How I take work › Your coding sessions** lets the clone and your own sessions catch up on what you've been working on. It is off until you turn on **Read your coding sessions**. With it on, Misha reads your Claude Code and OpenCode sessions on this Mac and has a summary model selected for the calling harness summarise them, Claude Haiku on Claude Code or GPT on OpenCode, keeping the summaries on this Mac. Turning it off deletes them. [Your coding sessions](/reference/settings#coding-sessions) has the details.
+**Settings › How I take work › Your coding sessions** lets the clone and your own sessions catch up on what you've been working on. It is off until you turn on **Read your coding sessions**. With it on, Misha reads your Claude Code and OpenCode sessions on this Mac and has a summary model selected for the calling harness summarise them, Claude Haiku on Claude Code or GPT on OpenCode, keeping the summaries on this Mac. Turning it off deletes Misha's summaries, while OpenCode keeps those of its own summary runs in its session history. [Your coding sessions](/reference/settings#coding-sessions) has the details.
 
 ### Google Workspace and Jira need an OAuth client of your own {#oauth-client}
 

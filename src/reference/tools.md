@@ -11,7 +11,7 @@ Misha registers one MCP server, `misha`, in your own Claude Code (user scope) an
 
 In Claude Code the tools are named `mcp__misha__<tool>`, in OpenCode just `<tool>`. The setup command, `/misha-core:misha-setup` in Claude Code and `/misha-core/misha-setup` in OpenCode, walks through setup with these same tools. No clone turn lists them and no worker profile grants them: they are for your own sessions.
 
-The `misha` server also serves your Slack tools, worker tools, `sessions_catch_up` for [session catch-up](/privacy#session-catch-up) and the connectors you added. This page covers only the tools that check and configure Misha.
+The `misha` server also serves your Slack tools, worker tools, `sessions_catch_up` for [session catch-up](/privacy#session-catch-up) and the connectors you added. This page covers the tools that check and configure Misha, and the Slack tools that [read a message's attachments](#slack-attachments).
 
 ## The tools {#tools}
 
@@ -101,3 +101,38 @@ Switch the clone to OpenCode:
 ```
 
 Pause Misha: call `misha_pause` with no input. It answers "Misha is paused: until it resumes, the clone only answers the owner's self-DM commands, and Misha tries to stop its workers; your own sessions' Misha tools and workers keep working."
+
+## Reading a Slack message's attachments {#slack-attachments}
+
+Three Slack tools read what is attached to a message, through your Slack tab and with your Slack account's reach: a read names the conversation and the message, and nothing checks that whoever asked belongs to that conversation. A listing of a message names, for each attachment, the tool that reads it.
+
+| Tool | What it does |
+| --- | --- |
+| `slack_read_message_image` | Reads an image: a separate model call answers a question about it ([what that call sends where](/privacy#data-flows)). |
+| `slack_read_message_video` | Reads a video, such as a screen recording: it samples up to 100 frames across it and has a vision model describe them in one call. It reads no audio, refuses a video longer than 100 seconds, and needs `ffmpeg` and `ffprobe` on the Mac. It refuses any file that isn't a video before downloading it. |
+| `slack_read_message_file` | Fetches any other file, such as a PDF, text, code or an archive, into a folder, and answers with its path, name, type and size, never its text: the agent opens the path with its own file tools. Before downloading, it refuses every video and an image of a type the image read takes. The file is named by its Slack id, never by the name Slack shows. |
+
+Every attachment read downloads through Misha Browser, which stops a download at 262,144,000 bytes (250 MiB). A file Slack states as larger is refused before its download starts, with both sizes in the refusal. One that turns out larger while it downloads is stopped at the limit, also with both numbers, and no partial file is returned.
+
+When a fetched file is UTF-8 text with a line longer than 2,000 characters, `slack_read_message_file` also writes a reading copy beside it: the same text with its long lines broken, because file readers cut long lines. The answer names both paths. A line break in the copy may not be in the file.
+
+Where a fetched file goes, and who removes it:
+
+- **On a clone turn that answers Slack**, into a folder of that answering attempt under `~/.misha/clone/scratch/slack-files`, which only that attempt's turns may read and attach from. It is removed when the attempt ends, however it ended, and a retry gets a new folder.
+- **On a `misha_ask` turn** the file read refuses: "slack_read_message_file reads no file on this turn: it has no folder for one. Images (slack_read_message_image) and videos (slack_read_message_video) still read here."
+- **For a worker or your own session**, into the folder its `outDir` names: a worker's in its own work area, yours wherever your session may write. Misha never removes those files: they are the worker's or yours to clean up.
+
+Each read makes a folder of its own inside that folder, so reading the same file again gives a new copy, and a read never replaces or removes a file it didn't write. A read that fails or is stopped removes its folder. One that is killed before it finishes can leave files named `.<name>.partial`, which marks them incomplete.
+
+Removing the files removes their bytes, not what was read from them: what a clone turn read stays in the clone's session with its runtime, as everything a turn reads does ([what is stored](/privacy#other-records)). Claude Code may also keep a large tool output of a turn in its own project folder, which Misha doesn't remove.
+
+Who can use them:
+
+| Agent | Slack tools |
+| --- | --- |
+| The clone | Slack's reads, these three included, on every turn, except that the file read refuses on a `misha_ask` turn. |
+| Workers with the researcher, implementer or reviewer profile | `slack_get_message_context`, `slack_get_thread` and the three attachment reads, so a worker can read its source message and that message's attachments itself. They have no send, and can't open a DM from a person's member id. |
+| Workers with the orchestrator profile | Every Slack tool, including the send a worker posts with. |
+| Your own Claude Code and OpenCode sessions | Every Slack tool the `misha` server serves. |
+
+When a read refuses an attachment, the clone is told to tell whoever asked that it couldn't read it, with a reason they can use that gives nothing away, such as that it is too large or of a kind it can't read, and never a tool, an account or a path. When the reason is access, such as a sign-in or a permission, it says only that it can't get the needed access right now, and gives you the detail.

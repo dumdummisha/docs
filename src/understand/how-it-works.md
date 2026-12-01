@@ -48,7 +48,7 @@ What a turn may do depends on who sent the message, as the app identified them, 
 
 - **Anyone** the clone answers gets reads: Slack, your linked folders and the services you added. No shell, file editing or web browsing. For someone you haven't allowed to ask for work, that is all.
 - **You**, in your self-DM or with the clone's emoji, also get changes in those services and the GitHub and AWS command lines.
-- **You and the people you allow** can start workers, and can have the clone send one text message of its own to another conversation or as a DM.
+- **You and the people you allow** can start workers, and can have the clone send text to other conversations or DMs ([the rule](/reference/tools#slack-send-text)).
 
 The app enforces that list for the clone. The clone reads a linked folder as it is, uncommitted work and `.env` files included, and never writes in it; workers change code in their own git worktrees. Workers run with your sign-ins and a shell, so their limits are their instructions and what your accounts permit. The same goes for the rule to deploy only to dev and for where workers may merge. There is no operating-system sandbox. [What Misha may do](/privacy#authority) sets this out per actor.
 

@@ -11,7 +11,7 @@ Misha registers one MCP server, `misha`, in your own Claude Code (user scope) an
 
 In Claude Code the tools are named `mcp__misha__<tool>`, in OpenCode just `<tool>`. The setup command, `/misha-core:misha-setup` in Claude Code and `/misha-core/misha-setup` in OpenCode, walks through setup with these same tools. No clone turn lists them and no worker profile grants them: they are for your own sessions.
 
-The `misha` server also serves your Slack tools, worker tools, `sessions_catch_up` for [session catch-up](/privacy#session-catch-up) and the connectors you added. This page covers the tools that check and configure Misha, and the Slack tools that [read a message's attachments](#slack-attachments).
+The `misha` server also serves your Slack tools, worker tools, `sessions_catch_up` for [session catch-up](/privacy#session-catch-up) and the connectors you added. This page covers the tools that check and configure Misha, and the Slack tools that [read a message's attachments](#slack-attachments) and [send the clone's own message](#slack-send-text).
 
 ## The tools {#tools}
 
@@ -120,7 +120,7 @@ Where a fetched file goes, and who removes it:
 
 - **On a clone turn that answers Slack**, into a folder of that answering attempt under `~/.misha/clone/scratch/slack-files`, which only that attempt's turns may read and attach from. Misha tries to remove the folder when the attempt ends, whether it succeeded or failed, and a retry gets a new folder. A killed run or a failed removal can leave the folder behind; the next clone run tries to clear the scratch folder before it answers again, and again when it ends.
 - **On a `misha_ask` turn** the file read refuses: "slack_read_message_file reads no file on this turn: it has no folder for one. Images (slack_read_message_image) and videos (slack_read_message_video) still read here."
-- **For a worker or your own session**, into the folder its `outDir` names: a worker's in its own work area, yours wherever your session may write. Misha never removes those files: they are the worker's or yours to clean up.
+- **For a worker or your own session**, into the folder its `outDir` names, relative to its working folder or absolute. Workers are instructed to use their own work area, but the tool doesn't enforce that. Misha doesn't schedule these files for deletion: they are the worker's or yours to clean up.
 
 Each read makes a folder of its own inside that folder, so reading the same file again gives a new copy, and a read never replaces or removes a file it didn't write. A failure, or a stop the read sees before it publishes its files, makes the read try to remove its folder; a stop that comes after that check doesn't undo the read. A killed read or a failed removal can leave the folder empty, with incomplete files named `.<name>.partial`, with completed files, or with both, so a completed file name alone doesn't prove the tool returned an answer.
 
@@ -130,9 +130,15 @@ Who can use them:
 
 | Agent | Slack tools |
 | --- | --- |
-| The clone | Slack's reads, these three included, on every turn, except that the file read refuses on a `misha_ask` turn. On a turn from you or someone you allow to ask for work, `slack_send_text` sends one text message of its own to another conversation or as a DM, marked like its replies. |
+| The clone | Slack's reads, these three included, on every turn, except that the file read refuses on a `misha_ask` turn. On a turn from you or someone you allow to ask for work, also `slack_send_text` ([below](#slack-send-text)). |
 | Workers with the researcher, implementer or reviewer profile | `slack_get_message_context`, `slack_get_thread` and the three attachment reads, so a worker can read its source message and that message's attachments itself. They have no send, and can't open a DM from a person's member id. |
 | Workers with the orchestrator profile | Every Slack tool, including the send a worker posts with. |
 | Your own Claude Code and OpenCode sessions | Every Slack tool the `misha` server serves. |
 
 When a read refuses an attachment, the clone is told to tell whoever asked that it couldn't read it, with a reason they can use that gives nothing away, such as that it is too large or of a kind it can't read, and never a tool, an account or a path. When the reason is access, such as a sign-in or a permission, it says only that it can't get the needed access right now, and gives you the detail.
+
+## The clone's own Slack message {#slack-send-text}
+
+On a work turn for you or someone you allow to ask for work, `slack_send_text` lets the clone send one text message per destination and thread, including a DM it opens for the send, but never to the conversation and thread that turn's reply answers. The message is marked and rendered like the clone's replies, and waits for your OK while **Require my approval** is on. It carries no file or image; those go through a worker.
+
+A second send to the same place, including the same send of a turn that runs again, answers with the earlier outcome and sends nothing new. If that leaves another request for a message there unsent, the clone is instructed to say so and that it needs asking again once the current messages are answered. It is also instructed to say whose words it passes on, and to report exactly what the tool answered: sent, waiting for your OK, refused and why, or that it may or may not have gone out.

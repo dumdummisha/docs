@@ -46,7 +46,7 @@ The clone runs on a configuration of Misha's, with none of your own Claude Code 
 
 What a turn may do depends on who sent the message, as the app identified them, never on what the message says:
 
-- **Anyone** the clone answers gets reads only: Slack, your linked folders and the services you added. No shell, file editing or web browsing.
+- **Anyone** the clone answers gets reads: Slack, your linked folders and the services you added. No shell, file editing or web browsing. For someone you haven't allowed to ask for work, that is all.
 - **You**, in your self-DM or with the clone's emoji, also get changes in those services and the GitHub and AWS command lines.
 - **You and the people you allow** can start workers, and can have the clone send one text message of its own to another conversation or as a DM.
 

@@ -34,7 +34,7 @@ A message from someone else reaches the clone when it is a DM or group DM to you
 
 ## How it shows in Slack {#in-slack}
 
-By default a clone reply starts with the emoji you chose and is set in italics, and the clone's instructions tell it not to write the em dash. Stealth mode drops that marker. Either way the marker is a label, not proof: anyone can type the same emoji. Workers' posts go out as they wrote them, without the marker. [Talking with a clone](/understand/slack) is the page for your colleagues.
+By default a clone reply starts with the emoji you chose and is set in italics, and the clone's instructions tell it not to write the em dash. Stealth mode drops that marker. Either way the marker is a label, not proof: anyone can type the same emoji. Posts from the workers the clone starts go out in the same shape, marked unless stealth mode drops it. Workers you start from your own Claude Code or OpenCode sessions post their text as they wrote it, without the marker. [Talking with a clone](/understand/slack) is the page for your colleagues.
 
 ## What goes to your model provider {#model-provider}
 

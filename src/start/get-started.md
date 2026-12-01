@@ -11,10 +11,8 @@ next:
 
 # Get started
 
-::: info Set up in the window, or from your own agent
-This page walks through setup in Misha's window, which gets you familiar with the app before you start automating. Misha also has an automated setup: once Misha is open, it installs [MCP tools](/reference/tools) in your own Claude Code and OpenCode that check and configure it, and `/misha-core:misha-setup` in Claude Code (`/misha-core/misha-setup` in OpenCode) goes through setup with you using them. A session already open before Misha first ran sees them after a restart. The clone is instructed to add the command, in its own words, to its first answer to you in your self-DM.
-
-After setup, your own Claude Code or OpenCode session is where you reach Misha for a change: ask in plain words, such as "link the folder /Volumes/Code/shop-backend", and Misha makes it with the same checks as the window. The clone in Slack changes none of its settings: asked in your self-DM, it gives you the self-DM command when there is one and tells you to ask there.
+::: info Prefer your own agent?
+This page sets Misha up in its window. Once Misha is open you can instead run `/misha-core:misha-setup` in Claude Code (`/misha-core/misha-setup` in OpenCode); a session that was open before Misha first ran needs a restart to see it. After setup, change settings by asking in that session in plain words, such as "link the folder /Volumes/Code/shop-backend". The clone in Slack doesn't change its own settings.
 :::
 
 Getting to your clone's first answer takes a download, your invite key, two steps in Misha's window, then a hi in Slack that you approve on Home.

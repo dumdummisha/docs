@@ -69,7 +69,7 @@ People and channels are named by their Slack ids, which your Slack tools in the 
 
 ## Examples {#examples}
 
-Each example is a made-up call an agent in Leo Novak's own Claude Code makes after reading the settings at revision 41. In practice you ask in plain words, such as "link my shop-backend folder for Misha", and the agent makes the call.
+Each example is a made-up call an agent in your own Claude Code makes after reading the settings at revision 41. In practice you ask in plain words, such as "link my shop-backend folder for Misha", and the agent makes the call.
 
 Link a folder, with the remote its pull requests go to:
 

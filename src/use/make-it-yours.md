@@ -11,13 +11,9 @@ next:
 
 # Make it yours
 
-Misha exists to give you back the time routine work takes: the questions only you can answer, the small fixes, the lookups. You decide what it takes on and how. It's your automation, built from the tools you already use, and you can switch any of it off.
+Everything below is on **Settings** and **Extensions** in Misha's window. You can also ask for any change in plain words in your own Claude Code or OpenCode session, such as "link the folder /Volumes/Code/shop-backend for Misha". Two exceptions: [where the clone answers](#where-it-answers) changes only in the window, and hands off and hands on are sent in the thread they are for. [Settings and commands](/reference/settings) lists every way to make each change.
 
-Your clone runs on your own Claude Code or OpenCode, and its workers are ordinary sessions of them on your Mac. So the skills, commands and tools you've set up there are the ones your workers can use. Tell Misha about them the way you'd tell a colleague: name a skill or a `/command` in a request or in your [Routines](#routines), and the worker is told to load it, and to say so if it can't find it. Your user-level skills and commands are always there. A repository's own skills and commands reach a worker only when they are committed on the default branch of its remote, because workers work in a fresh worktree of it.
-
-Everything below is in Misha's window, on **Settings** and **Extensions**. Each category on Settings opens with **Open**, and **All settings** takes you back.
-
-Every setting below can also be changed from the terminal, and that's the place to ask for one: in your own Claude Code or OpenCode session on the Mac where Misha runs, ask in plain words, such as "link the folder /Volumes/Code/shop-backend for Misha", and Misha makes the change with the same checks as the window. There are two exceptions: hands off and hands on work only in the conversation or thread they are for, and [where the clone answers](#where-it-answers) changes only in the window. The setup command, `/misha-core:misha-setup` in Claude Code or `/misha-core/misha-setup` in OpenCode, runs there too. The clone in Slack doesn't change its settings. Ask it in your self-DM and it gives you the self-DM command when there is one, then tells you to ask in your Claude Code or OpenCode session, with the window as the other way ([Settings and commands](/reference/settings) lists every way to make each change).
+Workers use the skills, commands and tools of your own Claude Code or OpenCode. Name a skill or a `/command` in a request or in your [Routines](#routines) and the worker loads it, or says so if it can't find it. A repository's own skills and commands reach a worker only once they are committed on its remote's default branch, because workers start from a fresh worktree.
 
 ## What it listens to {#listens}
 
@@ -31,7 +27,7 @@ There is no switch that keeps the clone out of a whole channel: a mention of you
 
 Anyone the clone answers gets answers from what it can read: the thread, messages it links to, your linked folders and the services you added. Starting work (research, a ticket, a change and its review) is yours alone until you add people on **Settings › How I take work › Who may ask me for work**: find them with **Find someone in Slack** and click **Allow**, or send `allow @name` in your self-DM. When anyone else asks for work, the clone answers what it can and passes the rest to you. People you allow can start workers, but they don't get your direct changes in Jira, Google and the other services, and nothing they write widens what their workers may do.
 
-<figure class="shot"><img class="shot__image" src="/captures/settings-allowed.png" alt="Who may ask for work besides Leo: Emma Lee and Max Becker." width="1544" height="688" loading="lazy" decoding="async"><figcaption class="shot__caption">Emma Lee and Max Becker may ask Leo's clone for work, each with Stop allowing. Made-up example.</figcaption></figure>
+<figure class="shot"><img class="shot__image" src="/captures/settings-allowed.png" alt="Who may ask for work besides you: Emma Lee and Max Becker." width="1544" height="688" loading="lazy" decoding="async"><figcaption class="shot__caption">Emma Lee and Max Becker may ask your clone for work, each with Stop allowing. Made-up example.</figcaption></figure>
 
 **Stop allowing** counts from the clone's next turn and doesn't stop workers already running. When colleagues ask what's answering them, send them [Talking with a clone](/understand/slack).
 
@@ -66,7 +62,7 @@ A new account starts with default Routines, shown here as ordinary text you can 
 
 Accounts created before this default existed keep their Routines as they were.
 
-<figure class="shot"><img class="shot__image" src="/captures/settings-routines.png" alt="The routines card with Leo's standing instruction for a fix: a worker updates its ticket, fixes it in its own worktree with a regression test, and opens a pull request for review." width="1544" height="912" loading="lazy" decoding="async"><figcaption class="shot__caption">Leo Novak's routine for a fix: a worker updates its ticket, fixes it in its own worktree and opens a pull request for review. Made-up example.</figcaption></figure>
+<figure class="shot"><img class="shot__image" src="/captures/settings-routines.png" alt="The routines card with your standing instruction for a fix: a worker updates its ticket, fixes it in its own worktree with a regression test, and opens a pull request for review." width="1544" height="912" loading="lazy" decoding="async"><figcaption class="shot__caption">Your routine for a fix: a worker updates its ticket, fixes it in its own worktree and opens a pull request for review. Made-up example.</figcaption></figure>
 
 Your own request in the moment comes first, then your Routines. Routines grant no access, a colleague's message can't change them, and they shouldn't hold passwords or tokens. Clear the field and the clone works its usual way: a cleared field stays empty, and Misha never puts the default back. In your self-DM, `set routines <text>` replaces them whole.
 
@@ -129,7 +125,7 @@ Your clone answers in one Slack account at a time, the one you picked on Get sta
 
 By default, your clone's posts start with its emoji and are set in italics, so people can tell them from what you type; stealth mode drops the marker. **Settings › How I look and sound › Icon** chooses the emoji, with a preview of how a post starts. Your emoji in any message you write also calls the clone.
 
-<figure class="shot"><img class="shot__image" src="/captures/settings-icon.png" alt="The icon card: the emoji every post starts with, and a preview of a post by Leo Novak." width="1544" height="960" loading="lazy" decoding="async"><figcaption class="shot__caption">The icon card, with a preview of how a post by Leo Novak's clone starts. Made-up example.</figcaption></figure>
+<figure class="shot"><img class="shot__image" src="/captures/settings-icon.png" alt="The icon card: the emoji every post starts with, and a preview of a post by you." width="1544" height="960" loading="lazy" decoding="async"><figcaption class="shot__caption">The icon card, with a preview of how a post by you's clone starts. Made-up example.</figcaption></figure>
 
 **Personality**, in the same category, is how the clone should sound, in your own words, up to 2000 characters. It shapes tone, language and formatting, not what the clone may do. A new account starts with a default: light sass for pure bait (one short dry joke about the situation or the clone, never about the person) and patient help for anyone who needs it. Change it or clear it; a cleared field stays empty. For example:
 

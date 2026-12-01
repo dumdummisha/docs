@@ -161,9 +161,9 @@ The reload button on Misha Browser's card loads the extension's new code at once
 
 It worked when **Extensions › What I can't run without** shows the browser extension as **Running** and Home no longer says "I can't hear Slack." Signing in again doesn't help here. If the message stays after its steps, [ask for help](#asking-for-help) with its wording.
 
-### After updating from Misha 0.1.1 {#from-0-1-1}
+### After updating to Misha 0.1.2 {#to-0-1-2}
 
-The Misha Browser that comes with Misha 0.1.2 speaks a newer version of the bridge than the one 0.1.1 brought, so after this update Slack stays disconnected until the extension has been reloaded once. Open Misha's **Extensions** and follow the sentence on Misha Browser's card. If it says the helper is older, quit the browser completely first, or both Chrome and Brave when both have the helper, and reopen the one you use for Slack. Then click the reload button on Misha Browser's card in that browser.
+The Misha Browser that comes with Misha 0.1.2 speaks a newer version of the bridge than the one earlier versions of Misha brought, so after updating from 0.1.0 or 0.1.1 Slack stays disconnected until the extension has been reloaded once. Open Misha's **Extensions** and follow the sentence on Misha Browser's card. If it says the helper is older, quit the browser completely first, or both Chrome and Brave when both have the helper, and reopen the one you use for Slack. Then click the reload button on Misha Browser's card in that browser.
 
 From this version on, each time the extension starts it checks whether its folder holds a different version, and it can reload itself once for that version. The reload button still loads the new code at once, also when that check or its reload didn't finish.
 

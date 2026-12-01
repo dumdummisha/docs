@@ -111,7 +111,7 @@ An already open Claude Code or OpenCode session then says "Misha was updated. Re
 
 A newer build brings misha-core, the bundled Misha extension and your connectors into line in each installed runtime, moving anything it would overwrite, such as your own edit, into `~/.misha/overwritten` (newest 10 batches kept). Database changes go forward only: an older build then says "Your Misha data was saved by a newer Misha. Install the latest Misha, then open it again."
 
-Misha Browser comes with the app and is loaded unpacked, not from the Chrome Web Store, so an update that changes it reaches your browser when the extension reloads. The reload button on Misha Browser's card on `chrome://extensions` or `brave://extensions` does that at once. Until then Slack can stay disconnected, and Misha's **Extensions** says what to do ([Misha Browser and Misha can't talk](/operate/troubleshooting#bridge-versions)). Updating from 0.1.1 needs this reload once ([after updating from Misha 0.1.1](/operate/troubleshooting#from-0-1-1)).
+Misha Browser comes with the app and is loaded unpacked, not from the Chrome Web Store, so an update that changes it reaches your browser when the extension reloads. The reload button on Misha Browser's card on `chrome://extensions` or `brave://extensions` does that at once. Until then Slack can stay disconnected, and Misha's **Extensions** says what to do ([Misha Browser and Misha can't talk](/operate/troubleshooting#bridge-versions)). Updating to 0.1.2 from 0.1.0 or 0.1.1 needs this reload once ([after updating to Misha 0.1.2](/operate/troubleshooting#to-0-1-2)).
 
 ## Remove Misha {#remove}
 

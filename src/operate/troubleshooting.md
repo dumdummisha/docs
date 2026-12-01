@@ -30,7 +30,7 @@ Each heading is a problem as Misha words it, mostly on Home's status card, with 
 - [A program is missing, or Misha needs a restart](#program-missing)
 - [Misha was updated](#updated)
 - [Your data was saved by a newer Misha](#newer-data)
-- [The browser bridge cannot be used](#bridge-versions)
+- [Misha Browser and Misha can't talk](#bridge-versions)
 - [A linked folder is unavailable](#linked-folder)
 - [A connector needs you to sign in](#integration-sign-in)
 - [A tool isn't available](#tool-not-available)
@@ -73,6 +73,8 @@ Home's card says **Not hearing Slack** and gives one of four reasons. While it s
 | "Slack is open, but I lost my hold on its tab..." | Open a fresh Slack tab, or reload the one you have. The same words show when the extension's own storage is failing, so if the card stays, [ask for help](#asking-for-help). |
 | "Your browser isn't running, or my extension in it isn't..." | Open Slack in the browser that has the Misha Browser extension. |
 | "Slack in your browser is signed in as someone else, so I stopped rather than answer as them." | Sign in to Slack as yourself again. Misha answers as one Slack account at a time, the one **Settings › Where I answer as you** names, and won't answer as anyone else. |
+
+When Misha Browser and Misha can't talk, for example right after an update, the card gives Misha's sentence for that instead of a reason, with **Open Extensions**: see [Misha Browser and Misha can't talk](#bridge-versions).
 
 It worked when the Slack card leaves Home and a notification says "Misha hears Slack again", with how long the outage lasted.
 
@@ -141,18 +143,29 @@ It worked when the message doesn't come back. [Updates](/operate/manage#updates)
 
 The menu bar shows this after "Misha could not start:" when you open an older build than the one that last used your data: a newer build upgraded `~/.misha/misha.db`, and its changes go forward only. Download [the latest release](https://github.com/dumdummisha/desktop-downloads/releases/latest), replace the app with it as in [Download and install](/start/get-started#download), and open it. It worked when Misha starts.
 
-## "The browser bridge between ... cannot be used" {#bridge-versions}
+## "Misha Browser is older than Misha, so they can't talk." {#bridge-versions}
 
-Misha Browser, its native host and Misha check each other's versions when they connect. When they disagree, Misha says "The browser bridge between", the two parts, "cannot be used:", the reason, then what to do:
+Misha Browser, its helper and Misha check that they speak the same version when they connect. Misha Browser comes with Misha and is loaded unpacked from inside the app, so an update of Misha reaches your browser only once the running extension is reloaded, and sometimes its helper restarted. When they don't match, Misha says which side is behind and what to do. The sentence shows on Home's "I can't hear Slack." card in place of the reason, with **Open Extensions**; on Misha Browser's card on **Extensions**, marked **Can't connect**; and in the "Misha can't hear Slack" notification and self-DM notice. Its steps name the extensions page of each browser that has the helper:
 
-| The message ends | Do this |
-| --- | --- |
-| "Update Misha Browser in Chrome, then reload the extension. If Chrome has not received it yet, wait for the store update." | Misha Browser comes with Misha and is loaded unpacked, with no store listing. Update Misha, then reload Misha Browser on your browser's Extensions page (`chrome://extensions` or `brave://extensions`). |
-| "Update Misha, then restart the browser to restart its native host." | Install the latest Misha, then quit and reopen the browser. |
-| "Restart the browser and Misha. If they still disagree, install the latest Misha." | Quit and reopen both. If the message comes back, install the latest Misha. |
-| "The browser bridge versions could not be checked. Update Misha and Misha Browser, then restart the browser." | Update Misha, reload Misha Browser on the Extensions page, then quit and reopen the browser. |
+| The message starts | What it means | Do this |
+| --- | --- | --- |
+| "Misha Browser is older than Misha, so they can't talk.", or with one browser "Misha Browser in Chrome is older than Misha" | The extension running in your browser is the old one. | Click the reload button on Misha Browser's card on `chrome://extensions` or `brave://extensions`, in the browser you use for Slack. That is the whole fix. |
+| "The helper that connects Misha Browser to Misha is still running an older version, so it can't talk to Misha." | The browser still runs the old helper. | Quit the browser and open it again so its new helper starts, then click the reload button. When both Chrome and Brave have the helper, quit both completely, then reopen the one you use for Slack and reload there: an old helper in the other browser keeps the connection from the new one. |
+| "Misha is older than Misha Browser, so they can't talk." | The Misha that runs is behind the extension. | Open the current Misha, updating it first if it isn't current. Then quit and reopen the browser, both browsers by the rule above, and click the reload button. |
+| "Misha is older than the helper that connects Misha Browser to it, so they can't talk." | The running Misha is older than the helper installed for it. | Quit Misha and open it again. Update Misha only if the message comes back. |
+| "Misha, Misha Browser and its helper couldn't check that they speak the same version, so they can't talk." | The versions couldn't be compared. | Quit and reopen the browser, both browsers by the rule above, then click the reload button. If they still can't talk, open the current Misha, updating it first if it isn't current, and do both steps again. |
 
-It worked when **Extensions › What I can't run without** shows the browser extension as **Running**. If the message stays, [ask for help](#asking-for-help) with its wording.
+When no browser has the helper, the message ends "Click Install the helper on Extensions in Misha.", after "Open the current Misha first, updating it if it isn't current." when Misha is the side behind. Click **Install the helper**, and the message then shows the next step for the browsers the install registered.
+
+The reload button on Misha Browser's card loads the extension's new code at once. Reloading a Slack tab doesn't. Misha doesn't offer a browser restart in its place, because whether a restart loads the new code depends on the extension version you had and on a check the extension makes when it starts. Don't load the extension again or copy its folder out of the app: **Show the extension** shows the current folder, and its steps start with the reload for someone who has just updated. The title of the extension's own toolbar button can give other steps, such as waiting for a store update; follow Misha's sentence instead.
+
+It worked when **Extensions › What I can't run without** shows the browser extension as **Running** and Home no longer says "I can't hear Slack." Signing in again doesn't help here. If the message stays after its steps, [ask for help](#asking-for-help) with its wording.
+
+### After updating from Misha 0.1.1 {#from-0-1-1}
+
+The Misha Browser that comes with Misha 0.1.2 speaks a newer version of the bridge than the one 0.1.1 brought, so after this update Slack stays disconnected until the extension has been reloaded once. Open Misha's **Extensions** and follow the sentence on Misha Browser's card. If it says the helper is older, quit the browser completely first, or both Chrome and Brave when both have the helper, and reopen the one you use for Slack. Then click the reload button on Misha Browser's card in that browser.
+
+From this version on, each time the extension starts it checks whether its folder holds a different version, and it can reload itself once for that version. The reload button still loads the new code at once, also when that check or its reload didn't finish.
 
 ## A linked folder is unavailable {#linked-folder}
 

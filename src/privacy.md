@@ -8,7 +8,7 @@ outline: [2, 3]
 
 # Privacy and security
 
-**Effective 30 November 2026.** Misha has no server of its own. It runs on your Mac and works through your own accounts: the clone sends what it reads and writes to the provider of the model you choose, Anthropic through your Claude Code or a provider such as OpenAI through your OpenCode, workers send their work to the provider of the model they run on, and Slack and the services you connect receive what Misha sends them. To update itself, the app reads a small public update file on Misha's website, dumdummisha.ai, and downloads a newer release from GitHub. Misha keeps its own records on your Mac, some of them with no age limit.
+**Effective 1 December 2026.** Misha has no server of its own. It runs on your Mac and works through your own accounts: the clone sends what it reads and writes to the provider of the model you choose, Anthropic through your Claude Code or a provider such as OpenAI through your OpenCode, workers send their work to the provider of the model they run on, and Slack and the services you connect receive what Misha sends them. To update itself, the app reads a small public update file on Misha's website, dumdummisha.ai, and downloads a newer release from GitHub. Misha keeps its own records on your Mac, some of them with no age limit.
 
 This page covers the Misha app for macOS, the Misha Browser extension and its native host, the Claude Code and OpenCode sessions Misha starts, this documentation site and the landing page at [dumdummisha.ai](https://dumdummisha.ai). It is the privacy policy for all of them, and the [terms of use](/terms) govern using them.
 

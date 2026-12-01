@@ -33,7 +33,7 @@ Jump to [your messages](#your-messages), [work requests](#questions-and-work), [
   </ol>
 </figure>
 
-The clone's reply has the marker and italics (code stays plain). A reaction from Leo's account carries no marker and may come from the clone. Workers can also post from Leo's account. A worker the clone started posts in the shape of the clone's replies, with the emoji and italics, or without them while stealth mode is on. A worker Leo started from Leo's own Claude Code or OpenCode session posts its text as written, without the emoji or italics. When it matters, ask Leo: every post the clone made is listed under **Recently** on Home in Misha's window, so Leo can check.
+The clone's reply has the marker and italics (code stays plain). A reaction from Leo's account carries no marker and may come from the clone. The clone can also send a message from Leo's account itself, to another conversation or as a DM, when Leo or someone Leo allows asks it to. It is set like the clone's replies and says whose words it passes on. Workers can also post from Leo's account. A worker the clone started posts in the shape of the clone's replies, with the emoji and italics, or without them while stealth mode is on. A worker Leo started from Leo's own Claude Code or OpenCode session posts its text as written, without the emoji or italics. When it matters, ask Leo: every post the clone made is listed under **Recently** on Home in Misha's window, so Leo can check.
 
 ## What happens to your messages {#your-messages}
 

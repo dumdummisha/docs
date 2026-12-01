@@ -130,7 +130,7 @@ Who can use them:
 
 | Agent | Slack tools |
 | --- | --- |
-| The clone | Slack's reads, these three included, on every turn, except that the file read refuses on a `misha_ask` turn. |
+| The clone | Slack's reads, these three included, on every turn, except that the file read refuses on a `misha_ask` turn. On a turn from you or someone you allow to ask for work, `slack_send_text` sends one text message of its own to another conversation or as a DM, marked like its replies. |
 | Workers with the researcher, implementer or reviewer profile | `slack_get_message_context`, `slack_get_thread` and the three attachment reads, so a worker can read its source message and that message's attachments itself. They have no send, and can't open a DM from a person's member id. |
 | Workers with the orchestrator profile | Every Slack tool, including the send a worker posts with. |
 | Your own Claude Code and OpenCode sessions | Every Slack tool the `misha` server serves. |

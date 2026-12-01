@@ -58,9 +58,9 @@ To stop the clone's work, pause and wait until **Working on now** lists none of 
 
 ## Approve what goes out {#approvals}
 
-While **Settings › Require my approval** holds them ([Make it yours](/use/make-it-yours#approvals)), the clone's replies, reactions, files, edits and notes to you, and the work it would start, wait on Home under **Waiting for your OK**. There is no notification: the menu bar's Misha menu shows "Waiting for your OK" with a count.
+While **Settings › Require my approval** holds them ([Make it yours](/use/make-it-yours#approvals)), the clone's replies, reactions, files, edits, notes to you and messages it sends to another conversation, and the work it would start, wait on Home under **Waiting for your OK**. There is no notification: the menu bar's Misha menu shows "Waiting for your OK" with a count.
 
-Each card asks a question, such as "Reply to Emma Lee in #shop-backend?" or "Start work for Emma Lee in #shop-backend?", and shows word for word what would go out, or the worker's brief. Above it, the message it answers has **Open in Slack** and its text (credentials shown as "[redacted]"), or **Show message** when Misha no longer holds it. A reply in your self-DM is headed "You wrote in your self-DM", with the answer under **My reply**. **Thread moved on** means someone wrote in the thread after the clone read it.
+Each card asks a question, such as "Reply to Emma Lee in #shop-backend?", "Start work for Emma Lee in #shop-backend?", "Post my message in #shop-backend?" or, when the DM doesn't exist yet, "Open a DM with Emma Lee and post my message there?", and shows word for word what would go out, or the worker's brief. Above it, the message it answers has **Open in Slack** and its text (credentials shown as "[redacted]"), or **Show message** when Misha no longer holds it. A reply in your self-DM is headed "You wrote in your self-DM", with the answer under **My reply**. **Thread moved on** means someone wrote in the thread after the clone read it.
 
 - **Approve** lets it go. Approved work starts its workers without asking again; stopping that work stops them all.
 - **Decline** drops it, and the clone learns you declined. For Misha's own reaction that shows it's on something, or its removal, the clone hears only a note you add.

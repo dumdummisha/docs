@@ -42,11 +42,11 @@ const SIDEBAR: DefaultTheme.SidebarItem[] = [
   {
     text: 'Reference',
     items: [
-      { text: 'Privacy and security', link: '/privacy' },
-      { text: 'Terms of use', link: '/terms' },
       { text: 'Settings and commands', link: '/reference/settings' },
       { text: 'MCP tools', link: '/reference/tools' },
+      { text: 'Terms of use', link: '/terms' },
       { text: 'Browser permissions', link: '/reference/permissions' },
+      { text: 'Privacy and security', link: '/privacy' },
     ],
   },
   // The sidebar is the site's only navigation, so the repository link closes it.

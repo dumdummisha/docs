@@ -58,9 +58,9 @@ To stop the clone's work, pause and wait until **Working on now** lists none of 
 
 ## Approve what goes out {#approvals}
 
-While **Settings › Require my approval** holds them ([Make it yours](/use/make-it-yours#approvals)), the clone's replies, reactions, files, edits and notes to you, and the work it would start, wait on Home under **Waiting for your OK**. There is no notification: the menu bar's Misha menu shows "Waiting for your OK" with a count.
+While **Settings › Require my approval** holds them ([Make it yours](/use/make-it-yours#approvals)), the clone's replies, reactions, files, edits, notes to you and messages it sends to another conversation, and the work it would start, wait on Home under **Waiting for your OK**. There is no notification: the menu bar's Misha menu shows "Waiting for your OK" with a count.
 
-Each card asks a question, such as "Reply to Emma Lee in #shop-backend?" or "Start work for Emma Lee in #shop-backend?", and shows word for word what would go out, or the worker's brief. Above it, the message it answers has **Open in Slack** and its text (credentials shown as "[redacted]"), or **Show message** when Misha no longer holds it. A reply in your self-DM is headed "You wrote in your self-DM", with the answer under **My reply**. **Thread moved on** means someone wrote in the thread after the clone read it.
+Each card asks a question, such as "Reply to Emma Lee in #shop-backend?", "Start work for Emma Lee in #shop-backend?", "Post my message in #shop-backend?" or, when the DM doesn't exist yet, "Open a DM with Emma Lee and post my message there?", and shows word for word what would go out, or the worker's brief. Above it, the message it answers has **Open in Slack** and its text (credentials shown as "[redacted]"), or **Show message** when Misha no longer holds it. A reply in your self-DM is headed "You wrote in your self-DM", with the answer under **My reply**. **Thread moved on** means someone wrote in the thread after the clone read it.
 
 - **Approve** lets it go. Approved work starts its workers without asking again; stopping that work stops them all.
 - **Decline** drops it, and the clone learns you declined. For Misha's own reaction that shows it's on something, or its removal, the clone hears only a note you add.
@@ -111,7 +111,7 @@ An already open Claude Code or OpenCode session then says "Misha was updated. Re
 
 A newer build brings misha-core, the bundled Misha extension and your connectors into line in each installed runtime, moving anything it would overwrite, such as your own edit, into `~/.misha/overwritten` (newest 10 batches kept). Database changes go forward only: an older build then says "Your Misha data was saved by a newer Misha. Install the latest Misha, then open it again."
 
-Misha Browser comes with the app and is loaded unpacked, not from the Chrome Web Store. If it and the app disagree after an update, Misha says what to do ([The browser bridge cannot be used](/operate/troubleshooting#bridge-versions)).
+Misha Browser comes with the app and is loaded unpacked, not from the Chrome Web Store, so an update that changes it reaches your browser when the extension reloads. The reload button on Misha Browser's card on `chrome://extensions` or `brave://extensions` does that at once. Until then Slack can stay disconnected, and Misha's **Extensions** says what to do ([Misha Browser and Misha can't talk](/operate/troubleshooting#bridge-versions)). Updating to 0.1.2 from 0.1.0 or 0.1.1 needs this reload once ([after updating to Misha 0.1.2](/operate/troubleshooting#to-0-1-2)).
 
 ## Remove Misha {#remove}
 

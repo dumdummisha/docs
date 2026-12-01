@@ -46,9 +46,9 @@ The clone runs on a configuration of Misha's, with none of your own Claude Code 
 
 What a turn may do depends on who sent the message, as the app identified them, never on what the message says:
 
-- **Anyone** the clone answers gets reads only: Slack, your linked folders and the services you added. No shell, file editing or web browsing.
+- **Anyone** the clone answers gets reads: Slack, your linked folders and the services you added. No shell, file editing or web browsing. For someone you haven't allowed to ask for work, that is all.
 - **You**, in your self-DM or with the clone's emoji, also get changes in those services and the GitHub and AWS command lines.
-- **You and the people you allow** can start workers.
+- **You and the people you allow** can start workers, and can have the clone send text to other conversations or DMs ([the rule](/reference/tools#slack-send-text)).
 
 The app enforces that list for the clone. The clone reads a linked folder as it is, uncommitted work and `.env` files included, and never writes in it; workers change code in their own git worktrees. Workers run with your sign-ins and a shell, so their limits are their instructions and what your accounts permit. The same goes for the rule to deploy only to dev and for where workers may merge. There is no operating-system sandbox. [What Misha may do](/privacy#authority) sets this out per actor.
 
@@ -58,7 +58,7 @@ Misha's records stay on your Mac, in `~/.misha`: your settings and notes, messag
 
 ## Approvals {#approvals}
 
-**Require my approval** in Settings is one switch, on for a new account. While it is on, replies, reactions, files, edits, new DMs, the clone's notes to you and its workers' posts wait on Home under **Waiting for your OK**, and a message that would start work shows you the worker's brief first; workers it starts after your OK don't ask again.
+**Require my approval** in Settings is one switch, on for a new account. While it is on, replies, reactions, files, edits, new DMs, the clone's notes to you, messages the clone sends to another conversation and its workers' posts wait on Home under **Waiting for your OK**, and a message that would start work shows you the worker's brief first; workers it starts after your OK don't ask again.
 
 The app enforces this, not the clone's instructions. It sends only what matches what you approved: when the text or a file changed after you approved it, nothing goes out and the card says so. Turning the switch off counts from the next thing Misha starts or sends; items already waiting still need your decision. [Settings and commands](/reference/settings#approvals) explains the switch.
 

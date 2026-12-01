@@ -152,7 +152,7 @@ Under it, the card lists every other Slack account the extension reports, each w
 
 ### Require my approval {#approvals}
 
-One switch, on for a new account, that holds things on Home under **Waiting for your OK** until you approve them: replies, reactions, files, edits, new DMs, the clone's notes to you (including the reaction that shows it's on something), its workers' posts, and work a message would start. For work you see the worker's brief first; workers it starts after your OK don't ask again, and stopping it stops all of them.
+One switch, on for a new account, that holds things on Home under **Waiting for your OK** until you approve them: replies, reactions, files, edits, new DMs, the clone's notes to you (including the reaction that shows it's on something), messages the clone sends to another conversation, its workers' posts, and work a message would start. For work you see the worker's brief first; workers it starts after your OK don't ask again, and stopping it stops all of them.
 
 Turning it on lets what is already on its way finish. Turning it off pre-approves new actions only: items already waiting still need your decision. Approving and declining happen on Home only; there is no Slack command for them. [How Misha works](/understand/how-it-works#approvals) explains how the app enforces them.
 

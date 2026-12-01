@@ -37,7 +37,7 @@ Misha ships its own small connectors instead of each vendor's full MCP server. T
 
 | Connector | What it does |
 | --- | --- |
-| Slack | Reads threads, channel history, linked messages and images through your Slack tab; workers post their results through it. |
+| Slack | Reads threads, channel history, linked messages and the images, videos and other files attached to them through your Slack tab; workers post their results through it. |
 | Jira and Confluence | Finds, reads, creates, updates, comments on, transitions, links and moves Jira issues across sprints, backlogs and epics; finds, reads, creates, updates and moves Confluence pages and works with their comments. |
 | Git and GitHub | Works on branches, commits and opens pull requests, reads the CI results on a pull request and re-runs failed workflow runs, and reads a repository's history, through git and the GitHub CLI. |
 | AWS | Opens AWS CLI sessions that hold only the environment profiles a task needs, signed in through IAM Identity Center. |

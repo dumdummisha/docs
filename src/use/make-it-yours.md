@@ -103,7 +103,7 @@ And `offline_access`, so the sign-in lasts.
 
 ## When it asks for your OK {#approvals}
 
-**Settings › Require my approval** is one switch, and a new clone has it on. While it is on, replies, reactions, files, edits, new DMs, the clone's notes to you and its workers' posts wait for your OK, and so does any work a message would start: Home shows you the work first. Workers it starts after that don't ask again.
+**Settings › Require my approval** is one switch, and a new clone has it on. While it is on, replies, reactions, files, edits, new DMs, the clone's notes to you, messages the clone sends to another conversation and its workers' posts wait for your OK, and so does any work a message would start: Home shows you the work first. Workers it starts after that don't ask again.
 
 What waits shows on Home under **Waiting for your OK**, with the exact words that would go out. **Approve** lets it go and **Decline** drops it. On something the clone wrote, such as a reply, **Ask for changes** sends it your note to write it again. The menu bar shows "Waiting for your OK" with a count.
 

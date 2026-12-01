@@ -118,11 +118,11 @@ When a fetched file is UTF-8 text with a line longer than 2,000 characters, `sla
 
 Where a fetched file goes, and who removes it:
 
-- **On a clone turn that answers Slack**, into a folder of that answering attempt under `~/.misha/clone/scratch/slack-files`, which only that attempt's turns may read and attach from. It is removed when the attempt ends, however it ended, and a retry gets a new folder.
+- **On a clone turn that answers Slack**, into a folder of that answering attempt under `~/.misha/clone/scratch/slack-files`, which only that attempt's turns may read and attach from. Misha tries to remove the folder when the attempt ends, whether it succeeded or failed, and a retry gets a new folder. A killed run or a failed removal can leave the folder behind; the next clone run tries to clear the scratch folder before it answers again, and again when it ends.
 - **On a `misha_ask` turn** the file read refuses: "slack_read_message_file reads no file on this turn: it has no folder for one. Images (slack_read_message_image) and videos (slack_read_message_video) still read here."
 - **For a worker or your own session**, into the folder its `outDir` names: a worker's in its own work area, yours wherever your session may write. Misha never removes those files: they are the worker's or yours to clean up.
 
-Each read makes a folder of its own inside that folder, so reading the same file again gives a new copy, and a read never replaces or removes a file it didn't write. A read that fails or is stopped removes its folder. One that is killed before it finishes can leave files named `.<name>.partial`, which marks them incomplete.
+Each read makes a folder of its own inside that folder, so reading the same file again gives a new copy, and a read never replaces or removes a file it didn't write. A failure, or a stop the read sees before it publishes its files, makes the read try to remove its folder; a stop that comes after that check doesn't undo the read. A killed read or a failed removal can leave the folder empty, with incomplete files named `.<name>.partial`, with completed files, or with both, so a completed file name alone doesn't prove the tool returned an answer.
 
 Removing the files removes their bytes, not what was read from them: what a clone turn read stays in the clone's session with its runtime, as everything a turn reads does ([what is stored](/privacy#other-records)). Claude Code may also keep a large tool output of a turn in its own project folder, which Misha doesn't remove.
 

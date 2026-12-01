@@ -35,7 +35,7 @@ Each row links to the section that holds its evidence.
 
 ### Where data goes {#data-flows}
 
-[![Diagram: inside your Mac, the Slack tab, the Misha Browser extension, the native host, the Misha app, the clone, the image-reading call, workers and optional agents with the misha-browser tools; outside it Slack, Anthropic, OpenAI or another provider set up in OpenCode, the services you connect and the sites your tabs have open. Numbered arrows match the list below.](/diagrams/where-data-goes.svg)](/diagrams/where-data-goes.svg)
+[![Diagram: inside your Mac, the Slack tab, the Misha Browser extension, the native host, the Misha app, the clone, the image or video-frame reading call, workers and optional agents with the misha-browser tools; outside it Slack, Anthropic, OpenAI or another provider set up in OpenCode, the services you connect and the sites your tabs have open. Numbered arrows match the list below.](/diagrams/where-data-goes.svg)](/diagrams/where-data-goes.svg)
 
 Select the diagram to open it full size.
 
@@ -127,7 +127,7 @@ Everything below lives under ~/.misha, unless the MISHA\_HOME environment variab
 | `~/.misha/clone/work` | The empty folder the clone's runtime runs in. Claude Code keeps the clone's session transcripts in its own folder, and OpenCode its sessions in its own database, both outside this one. |
 | `~/.misha/clone/opencode` | The configuration of each call the clone makes on OpenCode, one folder per call, deleted once the call ends. Nothing else sweeps it: the folder of a call whose process was killed before it ended is never deleted. |
 | `~/.misha/clone/outbox` | Copies of the files a reply of the clone attaches, one folder per reply, so they outlast the run's scratch. A folder is deleted once its reply has gone out. Nothing else sweeps the outbox: a folder staged for an answer that was never saved, because the app stopped first or the answer was dropped or sent back for repair, is never deleted. |
-| `~/.misha/clone/scratch` | What the tools of one clone run write, such as a design's render, and the only place a reply attaches files from. Emptied as each run starts and ends; a run stopped before its end leaves it until the next run starts. |
+| `~/.misha/clone/scratch` | What the tools of one clone run write, such as a design's render, and the only place a reply attaches files from. Misha tries to empty it as each run starts and ends; a killed run or a failed removal can leave files behind for the next run to try to clear. |
 | `~/.misha/clone/scratch/slack-files` | The Slack files a clone turn fetched with `slack_read_message_file`, and their reading copies, in a folder per answering attempt that only that attempt's turns may read. Misha tries to remove the folder when the attempt ends, whether it succeeded or failed. A killed run or a failed removal can leave it behind; the next clone run tries to clear the scratch before it answers again. |
 | `~/.misha/clone/inputs` | One folder per request for changes you made on a card that had files: the files the revised proposal attaches, for the clone and the work it starts to read and post. Deleted once the request is closed and no work started from it may still read it. |
 | `~/.misha/clone/ask-scratch` | What the tools write while the clone answers a question you asked through `misha_ask`, such as a design's render. Nothing in Misha deletes it. |

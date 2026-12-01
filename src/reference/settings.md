@@ -234,8 +234,10 @@ It walks you through setup and can make any change with an [MCP tool](/reference
 | Google Workspace | "Your Docs and Sheets." | Works | Sign in to Google Workspace |
 | Figma | "Your design files, read only. Figma gives you a key, and you paste it into OpenCode, never into me." | Works | Connect Figma |
 | Fireflies | "Your meeting notes. Fireflies gives you a key, and you paste it into OpenCode, never into me." | Works | Connect Fireflies |
-| AWS | "Logs in your AWS accounts." | Works | Sign in to AWS<br>Get the AWS CLI |
+| AWS | "Logs in your AWS accounts." | Works, also with no AWS session: "Nothing to sign in to yet: if AWS needs a sign-in the next time I work with it, I'll ask you then." | Sign in to AWS, while a session needs it<br>Get the AWS CLI |
 | Browser control | "Your browser's tabs, and the Mac's mouse, keyboard and screen." | Works | None |
 | Handoff compaction | "Writes a handoff when your Claude Code and OpenCode sessions compact, and resumes from it." | Works | None |
 
 A connector's sign-in opens in your browser, and the page says "Opened {name}'s sign-in in your browser: approve it there." only once the browser has opened; a sign-in that can't start says why on the card you pressed. Extensions checks again every 3 seconds for two minutes after a sign-in starts. **Open at login** is the menu bar's checkbox, and the sleep warning is on Settings, under **Pause Misha**. When an item isn't ready, see [Troubleshooting](/operate/troubleshooting).
+
+AWS signs in per session. While Misha holds no AWS session, before its first AWS work or after the last session ended, there is nothing to sign in to: the card shows **Works** with "Nothing to sign in to yet: if AWS needs a sign-in the next time I work with it, I'll ask you then." and no sign-in button. When that work needs a sign-in, the card and Home ask for it at Misha's next check. Without the AWS CLI the card shows **Not installed** and **Get the AWS CLI**.

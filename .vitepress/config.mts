@@ -23,6 +23,8 @@ const SIDEBAR: DefaultTheme.SidebarItem[] = [
   {
     text: 'Use Misha',
     items: [
+      { text: 'Home', link: '/use/home' },
+      { text: 'Projects', link: '/use/projects' },
       { text: 'Make it yours', link: '/use/make-it-yours' },
       { text: 'Put Misha to work', link: '/use/workflows' },
       { text: 'How Misha works', link: '/understand/how-it-works' },
@@ -46,7 +48,8 @@ const SIDEBAR: DefaultTheme.SidebarItem[] = [
       { text: 'MCP tools', link: '/reference/tools' },
       { text: 'Terms of use', link: '/terms' },
       { text: 'Browser permissions', link: '/reference/permissions' },
-      { text: 'Privacy and security', link: '/privacy' },
+      { text: 'Privacy', link: '/privacy' },
+      { text: 'Security', link: '/security' },
     ],
   },
   // The sidebar is the site's only navigation, so the repository link closes it.

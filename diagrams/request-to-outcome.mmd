@@ -1,15 +1,14 @@
 %%{init: {"flowchart": {"rankSpacing": 30, "nodeSpacing": 20, "padding": 6}}}%%
 flowchart TD
   accTitle: How a request ends
-  accDescr: A Slack message reaches the clone, which reads and then acts through Misha's gate. A read is answered from the thread and your linked code. A reply, reaction, edit, file or brief to you, and a worker start, both wait on Home for your OK while Require my approval is on, and go ahead at once when it is off. Declining sends or starts nothing. A worker start is refused unless every person the turn answers is you or has Can start work. A worker that starts runs in the background and ends completed, failed or stopped. A pause stops it and its report reaches nobody. Otherwise its report comes back to the same conversation as a new turn, where the clone answers through the gate again, or ends unanswered when an asker may no longer hear from the project. The numbered list under the diagram describes each path.
+  accDescr: A Slack message reaches the clone, which reads and then acts through Misha's gate. Answering is a post: a reply, reaction, edit, file or brief to you. A worker start is refused unless every person the turn answers is you or has Can start work. While Require my approval is on, a post or a worker start waits as a card on Home, and you approve or decline it. Declining sends or starts nothing. With approval off, it goes ahead at once. A worker that starts runs in the background. A pause makes Misha try to stop it, and no report goes back. When it ends completed, failed or stopped, Misha checks that every person who asked may still hear from the project, and if not the report ends unanswered. Otherwise the report returns to the same place as a new turn, where the clone answers through the gate again. The numbered list under the diagram describes each path.
 
   msg["1. A Slack message reaches the clone"]:::start
   turn["2. The clone reads, then acts through the gate"]:::start
 
   msg --> turn
 
-  turn -->|"a read"| read["Answered from the thread and your linked code"]:::result
-  turn -->|"a post"| post["3. A reply, reaction, edit, file or brief"]:::path
+  turn -->|"it answers"| post["3. A reply, reaction, edit, file or brief"]:::path
   turn -->|"work"| ask{"4. Is every asker you or a person with Can start work?"}:::decision
 
   ask -->|"no"| refused["Refused: nothing starts"]:::stop
@@ -19,18 +18,19 @@ flowchart TD
   start --> approval
 
   approval -->|"on"| card["A card waits on Home"]:::wait
-  card -->|"Decline"| declined["Nothing goes out or starts"]:::stop
-  card -->|"Approve"| go["It goes ahead exactly as the card shows"]:::result
+  card -->|"you decline"| declined["Nothing goes out or starts"]:::stop
+  card -->|"you approve"| go["It goes ahead"]:::result
   approval -->|"off"| go
 
   go -->|"a post"| sent["Posted where the turn answers, a brief in your self-DM"]:::result
   go -->|"a worker"| runs["6. The worker runs in the background"]:::path
 
-  runs -->|"you pause"| stopped["Stopped: its report reaches nobody"]:::stop
+  runs -->|"you pause"| stopped["Misha tries to stop it: no report goes back"]:::stop
   runs -->|"it ends"| ended["Completed, failed or stopped"]:::path
-  ended --> report["7. Its report returns as a new turn in the same conversation"]:::path
+  ended --> hear{"7. May every asker still hear from the project?"}:::decision
+  hear -->|"no"| unanswered["Ends unanswered"]:::stop
+  hear -->|"yes"| report["8. Its report returns as a new turn in the same place"]:::path
   report -->|"the clone checks it and answers"| turn
-  report -->|"an asker may no longer hear from the project"| unanswered["Ends unanswered"]:::stop
 
   classDef start fill:#ffcf4a,stroke:#1f1b16,stroke-width:1.5px,color:#1f1b16,font-weight:bold
   classDef path fill:#fff7da,stroke:#1f1b16,stroke-width:1.5px,color:#1f1b16,font-weight:bold

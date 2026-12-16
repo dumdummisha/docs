@@ -53,22 +53,22 @@ Linking a folder to a project is not a filesystem sandbox. It tells the clone wh
 
 [![How a request ends, from a Slack message through Misha's gate to a post or a worker start, your approval on Home, a check of who may still hear, and a worker's report returning as a new turn. The numbered list below describes it.](/diagrams/request-to-outcome.svg)](/diagrams/request-to-outcome.svg)
 
-Select the diagram to open it full size. Teal ends with something done, orange waits for you, red stops or refuses, and each diamond is a check.
+Select the diagram to open it full size. Teal ends with something done, or with no reply, orange waits for you, red stops or refuses, and each diamond is a check.
 
-1. A Slack message reaches your clone when routing gives it a turn ([Projects](/use/projects)). A turn doesn't always end in an answer: the clone may stay silent.
+1. A Slack message reaches your clone when routing gives it a turn ([Projects](/use/projects)). The clone replies only when it can help or is explicitly summoned. When it can do neither, it stays silent or reacts, and it doesn't send a reply saying you're unavailable.
 2. The clone reads what the answer stands on (the thread, linked messages it can read, your linked folders) and acts through Misha's gate. What its reads settle needs no worker, but the answer is still a post.
 3. A reply, reaction, edit, file or private brief is a post. The gate lets it go only where the turn answers, or to your self-DM for a brief.
 4. A worker start is checked first: every person the turn answers must be you or have **Can start work**. If not, nothing starts.
 5. While **Require my approval** is on, a post or a start waits as a card on Home, and you approve it with the card's button (**Send reply**, **Start work** and so on) or decline it. **Add a note to my decline** gives the clone your note as your own message. With the switch off, both go ahead at once, and cards already waiting still wait.
 6. A worker runs in the background and shows under **Working now** on Home. It ends completed, failed or stopped. If you pause, Misha tries to stop it, which it may fail to confirm, and no report goes back either way.
 7. Before the clone sees a report, Misha checks that everyone who asked may still hear from the project. It doesn't if their conversation now belongs to another project, a named project no longer lists them, or the project is set to **Never answer** them. Then the report ends unanswered.
-8. Otherwise the report returns as a new turn where the request came from, in the same thread if there was one. The clone checks it against the request, then replies, starts the next worker or asks you a question. Its reply is another post, so with approval on a delegated request takes at least two approvals: the start and the answer.
+8. Otherwise the report returns as a new turn where the request came from, in the same thread if there was one. The clone checks it against the request, then starts the next worker, replies if it has something to say, or sends nothing. A reply is another post. With approval on, a worker start needs one approval, and a reply needs another if the clone sends one.
 
 What the work leaves behind (an open pull request, a merge where you allowed one, a file, a document) comes from the request and your routines.
 
 ## Follow the work and take it over {#follow-and-take-over}
 
-The requester hears from the clone where the request came from, in the same thread if there was one, when it takes the work, needs an answer or finishes. A pause sends no update. A made-up exchange in `#shop-backend`, where `:misha:` is your clone's marker:
+The clone may tell the requester, where the request came from and in the same thread if there was one, when it takes the work, needs an answer or finishes, but it sends no reply when it has nothing to add. A pause sends no update. A made-up exchange in `#shop-backend`, where `:misha:` is your clone's marker:
 
 > **Emma Lee:** @you the checkout total drops discount codes again, can you take a look?
 >

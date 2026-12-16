@@ -10,7 +10,7 @@ outline: [2, 3]
 
 <a id="privacy-policy"></a>
 
-**Effective 16 December 2026.** Misha runs on your Mac and works through your own Slack and AI app accounts. It has no Misha server, account, update check or analytics, and nothing in the app or the extension sends data to its publisher. What the clone and the workers read goes to the provider of the AI model your AI app uses, and Slack receives what Misha posts. Misha keeps its records on your Mac, and most stay until you delete them ([what is stored](#storage)). What a model provider does with the data is set by its own policy and your account with it.
+**Effective 16 December 2026.** Misha runs on your Mac and works through your own Slack and AI app accounts. It has no Misha server, account or analytics, and nothing in the app or the extension sends data to its publisher. The app's one request of its own is its update check: at launch and once a day it asks GitHub whether a newer version is out. What the clone and the workers read goes to the provider of the AI model your AI app uses, and Slack receives what Misha posts. Misha keeps its records on your Mac, and most stay until you delete them ([what is stored](#storage)). What a model provider does with the data is set by its own policy and your account with it.
 
 This page is the privacy policy for the Misha app for macOS, the Misha Browser extension and its native host, this documentation site and the landing page at [dumdummisha.ai](https://dumdummisha.ai). The [terms of use](/terms) govern using them. What Misha can reach and what limits it is on [Security](/security).
 
@@ -26,7 +26,8 @@ Very little. Misha is one app and one small helper for your browser, and it need
 | Opening at login | Off. It turns on only if you tick **Open at login**, and it then uses macOS's own Login Items list, where you can remove it. Closing the window leaves Misha running in the menu bar until you quit it. |
 | macOS permissions | Misha asks for no Accessibility, Screen Recording or Full Disk Access. Alerts are off until you turn them on. |
 | Your AI apps | Misha writes nothing into their configuration. It reads your setup so a worker gets your instruction files and MCP servers. |
-| Updates, account, analytics | None. Misha doesn't update itself or check for updates, has no account, and has no analytics or crash reporting. |
+| Updates | At launch and once a day Misha asks GitHub, where its releases are, whether a newer version is out. If one is, it downloads it in the background to `~/Library/Caches/com.michaljarnot.misha.ShipIt`, and a helper inside Misha.app (Squirrel's ShipIt) puts it in place of Misha.app when Misha quits. The check carries none of Misha's data: GitHub sees it as it sees any download, with your IP address. |
+| Account, analytics | None. Misha has no account, and has no analytics or crash reporting. |
 
 ### What the extension can do
 
@@ -58,7 +59,7 @@ The programs Misha starts, your AI apps and what a worker runs in its shell, mak
 | Slack | What the clone posts, edits, uploads and reacts with, and the reads Misha makes | Your Slack account |
 | Your own services and sites, such as GitHub | What a worker sends them or asks of them. Misha adds none of its own | Your sign-in to each and their terms |
 | The publisher of Dumdum Misha | Nothing from the app or the extension. Only an email you send and what you enter when you book a call | [The websites](#websites) |
-| Vercel, GitHub and Calendly | Web requests to this site and the landing page, a download from GitHub, a call booking | Their own terms |
+| Vercel, GitHub and Calendly | Web requests to this site and the landing page, a download from GitHub, the app's update checks and update downloads from GitHub (your IP address and the request, as with any download), a call booking | Their own terms |
 
 Each recipient's own retention and training rules apply to what it receives. These docs haven't checked them and set none.
 

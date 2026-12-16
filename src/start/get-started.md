@@ -125,7 +125,7 @@ Misha doesn't read or convert 0.1's settings or data, so you set up again from t
 
 If 0.1 removes the shared browser helper, other programs that use it lose their Slack connection until Misha installs the helper again.
 
-What 0.1 had is gone: invite keys, automatic updates, the bundled connectors and Extensions page, and the **Uninstall Misha…** command. Misha adds nothing to Claude Code or OpenCode, and your workers use the MCP servers you already have. Two Mishas can't both hear Slack on one Mac, so run only one.
+What 0.1 had is gone: invite keys, the bundled connectors and Extensions page, and the **Uninstall Misha…** command. Misha still updates itself ([Updates](/operate/manage#updates)). Misha adds nothing to Claude Code or OpenCode, and your workers use the MCP servers you already have. Two Mishas can't both hear Slack on one Mac, so run only one.
 
 ## Next {#next}
 

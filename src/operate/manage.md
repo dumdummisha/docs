@@ -1,6 +1,6 @@
 ---
 title: Control and maintain Misha
-description: "Pause Misha, know what closing the window and quitting do, update it with a new download, and remove it: the app, the browser extension and its native host, and what removal can't erase."
+description: "Pause Misha, know what closing the window and quitting do, how it updates itself, and remove it: the app, the browser extension and its native host, and what removal can't erase."
 prev: false
 next:
   text: Troubleshooting
@@ -53,9 +53,13 @@ Closing the window only hides it. Misha keeps running, and its face stays in the
 
 ## Updates {#updates}
 
-Misha doesn't update itself and doesn't check for new versions. A new version is a new download from [Downloads and availability](https://github.com/dumdummisha/desktop-downloads).
+Misha updates itself. At launch and once a day it checks [its releases on GitHub](https://github.com/dumdummisha/desktop-downloads) for a newer version, downloads it in the background, and installs it the next time Misha quits. There is nothing to turn on or off.
 
-To update, choose **Quit Misha** in the menu bar, replace Misha.app with the new one, and open it. Quitting tries to stop the workers Misha started, so update when none is running. Your data in `~/.misha/app` stays, and a newer Misha may migrate it. An older build refuses a data format it can't read and shows "I couldn't start" with the reason ([Data saved by a newer Misha](/operate/troubleshooting#newer-data)).
+The menu bar's Misha menu shows where an update stands, such as **Misha is up to date**, and has **Check for updates**. Once a new version is downloaded, the menu says so and offers **Restart to update**, and Home and Settings show "Misha 0.2.1 is ready. It installs when Misha restarts." with a **Restart** button. Restarting quits Misha, installs the new version and opens it. Quitting tries to stop the workers Misha started, so restart when none is running.
+
+If a check or a download fails, the menu says so (**Couldn’t check for updates**), and Misha tries again at the next check. Misha installs only a version newer than the one it runs, signed like it, and replaces Misha.app where it is.
+
+Your data in `~/.misha/app` stays, and a newer Misha may migrate it. An older build refuses a data format it can't read and shows "I couldn't start" with the reason ([Data saved by a newer Misha](/operate/troubleshooting#newer-data)).
 
 Each start also installs Misha's native host again, naming the app where it now is, so moving Misha.app needs no extra step. If Home then says "My extension is too old for this app.", see [Troubleshooting](/operate/troubleshooting#extension).
 
@@ -72,6 +76,7 @@ A worker's unpushed or uncommitted changes can sit in Misha's folders, not in yo
 3. Copy out the changes you want from `~/.misha/app/work` and `~/.misha/app/workers/worktrees`.
 4. Programs that share Misha's browser helper can lose Slack access once the app is gone: read [the next section](#remove-extension) first. Then move Misha.app to the Trash.
 5. Move `~/.misha/app` to the Trash. This is everything the app owns: your settings and notes, the record of what Misha did (Recently), Slack files it fetched, its work folder, the clone's folder and its records and worktrees of workers. Trashing the app alone doesn't erase them. If you turned on session catch-up, its summary cache in `~/.misha-coding` stays too ([what it holds](/privacy#session-catch-up)).
+6. If `~/Library/Caches/com.michaljarnot.misha.ShipIt` exists, move it to the Trash too. It holds an update Misha downloaded and hadn't installed yet.
 
 ### Remove the browser extension and the native host {#remove-extension}
 

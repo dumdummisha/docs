@@ -52,7 +52,7 @@ The extension reaches the Misha app through a small helper the browser starts, c
 
 The helper is registered under the name `misha.browser_bridge`, and the registration lets only this extension start it. Misha creates no browser profile and changes no browser setting. It does not install the extension: you load it yourself on the browser's Extensions page. The helper only passes messages between the extension and the Misha app on your Mac, and writes none of them to disk.
 
-Programs you run as yourself can connect to the socket and ask for Slack calls, as they could act in your Slack tab anyway. Other users of the Mac can't open it, and it is not a network port. To remove the helper and its registration, see [Remove the browser extension and the native host](/operate/manage#remove-extension).
+Programs you run as yourself can connect to the socket and ask for Slack calls, and can read or post without having the tab. Other users of the Mac can't open it, and it is not a network port. To remove the helper and its registration, see [Remove the browser extension and the native host](/operate/manage#remove-extension).
 
 ## No macOS permissions {#macos-grants}
 
@@ -60,7 +60,7 @@ The extension and the helper need no macOS permission. The Misha app asks for no
 
 ## What it keeps and what it can pass on {#slack-transport-limits}
 
-New messages wait in a queue in the browser until the Misha app confirms it has saved them, so a browser restart doesn't lose one. The queue holds at most 2,000 messages and has no age limit. When it is full, a new message is not stored and is counted as lost. The extension writes nothing else of yours to disk. The [privacy policy](/privacy#browser-storage) says more about what is stored and where.
+Messages saved in the browser queue survive a restart and stay there until the app acknowledges them. The queue holds at most 2,000 messages and has no age limit. When it is full, a new message is not stored and is counted as lost. The extension writes nothing else of yours to disk. The [privacy policy](/privacy#browser-storage) says more about what is stored and where.
 
 These are the Slack Web API calls the extension makes when the app asks, and the message fields it keeps. It makes no other call, and the lists come from the extension's code.
 
@@ -72,7 +72,7 @@ A message is new when it has no subtype or one of `thread_broadcast` and `file_s
 
 ## Where Slack's credentials go {#where-slack-credentials-go}
 
-Your Slack session token stays in your Slack tab. Only the extension's script inside that page reads it. It adds the token to a call and sends the call only to your workspace's own address on Slack's domain. It never gives the token to the Misha app. A file download goes through the extension's background worker, only to `files.slack.com`, with your browser's cookies and not the token.
+Your Slack session token stays in your Slack tab. Only the extension's script inside that page reads it. It adds the token to a call and sends the call only to your workspace's own address on Slack's domain. It never gives the token to the Misha app. A file download goes through the extension's background worker. Downloads start at `files.slack.com` and follow redirects with cookies eligible for each destination. The extension accepts file bytes only from `https://files.slack.com` and sends no session token.
 
 A credential someone wrote into a message or a file comes through like any other content. Scripts already running in your Slack page, such as Slack's own code or another extension's, already hold your session and are outside what this extension protects.
 

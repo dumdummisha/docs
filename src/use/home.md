@@ -13,6 +13,8 @@ next:
 
 Home shows three things in order: is Misha working, what needs your OK, and what did it do. The header shows your Slack account and has **Settings** and **Pause** (**Resume** while paused).
 
+<figure class="shot"><img class="shot__image" src="/captures/v2-home.png" alt="Home while Misha answers Emma Lee in #shop-backend: the status with two more messages waiting, two held cards under Waiting for your OK (a worker start and a reply), two workers under Working now, and Recently rows with outcomes such as Reacted, No reply, Sent, Finished, Declined, Failed and Outcome not known." width="2200" height="3296" loading="lazy" decoding="async"><figcaption class="shot__caption">Home with made-up data: a turn under way, two cards waiting, two workers running and a mix of outcomes under Recently.</figcaption></figure>
+
 ## The status {#status}
 
 The top of Home is one sentence with a line under it saying what that means for you. When several things are true, Home shows the most pressing, in this order:
@@ -23,7 +25,7 @@ The top of Home is one sentence with a line under it saying what that means for 
 | "*Name* didn't start, so I can't answer." or "*Name* stopped, so I can't answer." | One of Misha's own servers is down. The line gives its reason. | Quit Misha and open it again. |
 | "I'm connecting to Slack." | The extension is reaching your Slack tab. | Nothing. |
 | "I can't reach my extension." | The browser with the extension isn't answering, or the connection failed. The line says which. | Open that browser, then **Check again**. |
-| "My extension is too old for this app." | The extension and the app are on versions that don't work together. | Install a newer extension and reload it in `chrome://extensions`, as the line says. |
+| "My extension is too old for this app." | The extension is older than the app needs, so the two can't work together. | Nothing to do on Home itself; the line explains the mismatch. |
 | "I can't hear Slack." | The extension sees no Slack tab. | **Open Slack** in the browser with the extension. |
 | "I'm hearing the wrong Slack account." | The Slack tab is signed in as someone other than the account you chose. | Switch the tab to that account. |
 | "Choose a model for *app* before I can answer." | The app lists no default model and you haven't chosen one. | **Choose a model**. |
@@ -48,6 +50,8 @@ Under **Waiting for your OK**, with the count beside it, each action waiting for
 - a worker the clone wants to start
 
 A card shows what would happen, exactly: the title (for example "Reply in #shop-backend, in the thread started 14:05"), who asked and when the call was held, and the evidence below it. A reply, brief or edit shows its text in italics under the marker, or as written when it would go out unmarked. A file shows its file name and the message sent with it, a reaction shows the emoji and which message it is on, and a worker shows the first line of its brief as its name, the rest of the brief and where it would run: the folder, then the worktree, agent, AI app, model and effort when they are specified, and whether it starts a new session. Once you have more than one project, each card names its project.
+
+<figure class="shot"><img class="shot__image" src="/captures/v2-held-card.png" alt="A held reply card titled Reply in #shop-frontend, in the thread started 13:40, with the Shop project label, who asked and when it was held, the reply text in italics under Misha's marker, and the buttons Send reply, Decline and Add a note to my decline." width="1644" height="432" loading="lazy" decoding="async"><figcaption class="shot__caption">A held reply: the text is exactly what would be posted, under the marker.</figcaption></figure>
 
 The first button does the call, and its label says which: **Send reply**, **Send brief**, **Save edit**, **Send file**, **Add reaction** or **Start work**. Approving does it exactly as the card shows. If Misha can't send it as stored, for example because a file's folder changed since, it refuses before sending, the reason appears under the card and you can still decline. A call that fails after you approved it moves to Recently as Failed, with the reason.
 

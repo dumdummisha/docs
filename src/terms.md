@@ -16,13 +16,11 @@ Misha is offered by the publisher of Dumdum Misha, named under [Who makes it](/s
 
 ## Who may use it {#eligibility}
 
-Misha is invite-only. Downloading it doesn't give you access: you need an invite key, made for your email address, which you ask for on [dumdummisha.ai](https://dumdummisha.ai). The publisher decides whom to invite. Your invite is for you alone, so don't share or sell your key.
-
 If you use Misha for work, make sure your employer or client allows it before you connect their Slack, code or services.
 
 ## Your clone acts as you {#your-responsibility}
 
-Misha posts, edits, uploads and reacts in Slack through your own signed-in account, and in Slack its posts are yours. Its workers run Claude Code or OpenCode on your Mac with your sign-ins and a shell, and can change code, tickets, pages and other things in the services you connect, as far as your accounts allow.
+Misha posts, edits, uploads and reacts in Slack through your own signed-in account, and in Slack its posts are yours. Its workers run your chosen AI app (Claude Code, OpenCode, Codex or Antigravity) on your Mac with your sign-ins and a shell, and can change code, tickets, pages and other things in the services you connect, as far as your accounts allow.
 
 You are responsible for everything your clone and its workers do, as if you had done it yourself. That includes work you approved, work started by people you allowed to ask for it, and anything that happens after you turn off **Require my approval**, turn on **May merge** or use stealth mode. [What Misha may do](/privacy#authority) lists what each part can do and what limits it.
 
@@ -32,13 +30,11 @@ Misha works through accounts you hold with other companies, and their terms appl
 
 - Slack, and your workspace's own rules. Misha acts through your signed-in web session, not as a Slack app. Whether Slack's terms or your organisation allow a personal agent to post this way is for you and your organisation to decide.
 - Anthropic, for Claude Code and your Claude subscription.
-- OpenAI, and any other model provider you use through OpenCode.
-- GitHub, Atlassian, Google, Figma, Fireflies and AWS, where you connect them.
+- OpenAI for Codex, Google for Antigravity, and any other model provider you use through OpenCode.
+- GitHub, Atlassian, Google, Figma, Fireflies, AWS and any other service your workers reach through your own sign-ins and MCP servers.
 - Your employer or client, including its policies on AI tools, data, code and personal agents.
 
-Separately, update checks reach Vercel, which hosts dumdummisha.ai, and update downloads reach GitHub. The app uses no account with either for updates; their terms apply to those requests.
-
-The publisher doesn't run or control these services and has no agreement with them on your behalf. Their availability, usage limits, prices and changes are theirs. Misha itself costs nothing: you pay only for your own Claude and for any model provider you use through OpenCode. The publisher may charge for Misha later, by changing these terms.
+The publisher doesn't run or control these services and has no agreement with them on your behalf. Their availability, usage limits, prices and changes are theirs. Misha itself costs nothing: you pay only for your own AI app and model provider subscriptions. The publisher may charge for Misha later, by changing these terms.
 
 Dumdum Misha is not affiliated with or endorsed by Slack, Anthropic, Google or the makers of OpenCode. Their names, and the other product names on this site, are their owners' trademarks.
 
@@ -53,7 +49,7 @@ Don't use Misha to:
 
 ## Licences {#licences}
 
-While these terms apply, you may install and use the Misha app for yourself: personally, and for your own work, including work you do for an employer. You may not redistribute, sell or resell the Misha app, or reverse engineer, decompile or disassemble it, except where the law gives you that right regardless of these terms. The Misha Browser extension and this site's code and prose are open source under the Apache License 2.0, which governs them. The Dumdum Misha name, mascot and app icon are brand artwork and are not licensed for reuse. The licences of the software Misha bundles are in the app: once Misha is activated and running, **Third-party notices** in the menu bar's Misha menu opens the folder that holds the licence and notice files of its bundled packages, Electron and Chromium.
+While these terms apply, you may install and use the Misha app for yourself: personally, and for your own work, including work you do for an employer. You may not redistribute, sell or resell the Misha app, or reverse engineer, decompile or disassemble it, except where the law gives you that right regardless of these terms. The Misha Browser extension and this site's code and prose are open source under the Apache License 2.0, which governs them. The Dumdum Misha name, mascot and app icon are brand artwork and are not licensed for reuse. Electron's and Chromium's licence files are in the app, in `Misha.app/Contents/Resources`.
 
 ## The AI can be wrong {#ai-mistakes}
 
@@ -69,7 +65,7 @@ To the extent the law allows, the publisher is not liable for indirect, incident
 
 ## Ending use {#termination}
 
-You can stop at any time: pause Misha, or remove it with **Uninstall Misha…**, in the menu bar or at the end of **Settings** ([Remove Misha](/operate/manage#remove)). The publisher may end your right to use Misha at any time, for example if you break these terms, and may stop offering, updating or inviting people to Misha. When your right ends, stop using Misha and uninstall it. The sections on your responsibility, no warranty and limitation of liability still apply afterwards.
+You can stop at any time: pause Misha, or remove it ([Remove Misha](/operate/manage#remove)). The publisher may end your right to use Misha at any time, for example if you break these terms, and may stop offering or updating Misha. When your right ends, stop using Misha and uninstall it. The sections on your responsibility, no warranty and limitation of liability still apply afterwards.
 
 ## Changes to these terms {#changes}
 

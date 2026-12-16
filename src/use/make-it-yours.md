@@ -15,7 +15,7 @@ In **Settings**, three tiles apply to every project, and each project has a page
 
 <figure class="shot"><img class="shot__image" src="/captures/v2-settings.png" alt="Settings with the tiles Your AI, Approval and voice and This Mac under For every project, and the projects General, Shop and Mobile with New project." width="2200" height="1532" loading="lazy" decoding="async"><figcaption class="shot__caption">Settings: three tiles for every project, then the projects. Made-up example.</figcaption></figure>
 
-Which channels and people a project lists, and which folders it links, is [Projects](/use/projects). You can also ask for the changes on this page in plain words, from your self-DM or from your own AI app's session, except Open at login, which is a switch on This Mac and in the menu bar. [Settings and commands](/reference/settings) lists both ways.
+Which channels and people a project lists, and which folders it links, is [Projects](/use/projects).
 
 ## Your AI {#your-ai}
 
@@ -50,8 +50,6 @@ The marker has a second job: it calls the clone. A message of yours outside your
 - **Open at login** has macOS start Misha when you log in. If macOS wants your OK first, the page says to allow Misha in System Settings › General › Login Items.
 - **Notify me when a decision needs your OK or I couldn't answer** turns on macOS notifications. They name no person and no message, locked or not. It starts off. Home offers it once there is something under Recently.
 - **Read my coding sessions** lets the clone catch up on your Claude Code and OpenCode sessions stored on this Mac when you ask it to. It starts off. It works only on your own messages, and anyone else's message is refused. Each summary is written by a model of Claude Code or OpenCode through that app's own sign-in, so the text of a session goes to that model's provider, which may not be the provider of the app answering Slack ([Privacy](/privacy)).
-
-Below the switches, **Use Misha's settings from your terminal** shows what to paste into each of the four AI apps. It gives the app two tools to read and change these settings. It installs nothing and can't approve held calls ([Settings and commands](/reference/settings)). It can't change Open at login.
 
 ## What each project has {#project}
 

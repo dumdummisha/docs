@@ -1,49 +1,34 @@
 flowchart TB
   accTitle: Where data goes
-  accDescr: Inside your Mac, Slack messages reach your signed-in Slack tab, the Misha Browser extension, the native host and the Misha app, which gives them to the clone. The clone runs on Claude Code or OpenCode and sends its conversation to Anthropic, or to OpenAI or another provider set up in OpenCode, and reads the services you connect. An image or a video's sampled frames go to a one-shot call that reaches Anthropic, or OpenAI or another provider. Workers started by the app talk to their model provider and to the services. The extension posts to Slack from your Slack tab. Your own agent sessions can use Browser control when it is on, or the standalone browser tools, and reach your other tabs, the sites they have open, and your screen, mouse and keyboard; workers you start there also need a profile that grants its tools. The shipped connector does not serve the Slack clone or workers it starts.
+  accDescr: Slack messages reach your signed-in Slack tab in Chrome or Brave, where the Misha Browser extension reads new ones and passes them through the native host to the Misha app, which keeps its records on your Mac. The app gives the messages that earn a turn to the clone, a session of your AI app, and starts workers, further sessions of that app, for work you or a person you allow ask for. The clone and the workers send their conversation, files, code and tool results to your model provider, and the workers also reach your own accounts and servers. The clone's Slack calls go back through the app, the extension and your Slack tab to Slack. If you turn on session catch-up, summaries of your own coding sessions are written by a model through Claude Code or OpenCode, and the text goes to its provider. The app itself sends nothing to Misha's publisher.
   subgraph mac["Your Mac"]
     direction TB
-    subgraph browser["Chrome or Brave"]
-      tab["Your signed-in Slack tab<br/>and the extension's function in it"]
-      ext["Misha Browser extension"]
-      tabs["Your other open tabs"]
-    end
+    tab["Your Slack tab in<br/>Chrome or Brave, with the<br/>Misha Browser extension"]
     host["Native host"]
-    app["Misha app and the Misha home"]
-    clone["Clone turn:<br/>Claude Code or OpenCode"]
-    vision["Image or video-frame reading: one-shot<br/>Claude Code or OpenCode call"]
-    workers["Workers: Claude Code or OpenCode"]
-    own["Optional: your own Claude Code or OpenCode<br/>sessions, and workers you start there,<br/>with the browser and desktop tools"]
-    desktop["Your screen, mouse and keyboard<br/>through macOS grants"]
+    app["The Misha app<br/>and its records in ~/.misha/app"]
+    clone["The clone<br/>a session of your AI app"]
+    workers["Workers<br/>sessions of your AI app,<br/>with your whole setup"]:::conditional
+    sessions["Your coding sessions<br/>stored on this Mac"]:::conditional
   end
   subgraph outside["Outside your Mac, under your accounts"]
+    direction TB
     slack["Slack"]
-    anthropic["Anthropic"]
-    openai["OpenAI, or another provider<br/>set up in OpenCode; optional"]
-    services["Services you connect:<br/>GitHub, Atlassian, Google,<br/>Figma, Fireflies, AWS"]
-    sites["Sites your tabs have open"]
+    provider["Your model provider"]
+    services["Your own accounts and<br/>servers, such as GitHub"]
   end
 
   slack -- "1" --> tab
-  tab -- "1" --> ext
-  ext <-->|"2"| host
-  host <-->|"2"| app
+  tab -- "2" --> host
+  host -- "2" --> app
   app -- "3" --> clone
-  clone <-->|"4"| anthropic
-  clone <-.->|"4"| openai
-  clone <-->|"5"| services
-  clone <-->|"6"| vision
-  vision -- "6" --> anthropic
-  vision -. "6" .-> openai
-  app -- "7" --> workers
-  workers <-->|"8"| anthropic
-  workers <-.->|"8"| openai
-  workers <-->|"5"| services
-  ext -- "9" --> tab
-  tab -- "9" --> slack
-  own <-.->|"10"| host
-  ext <-.->|"10"| tabs
-  tabs <-.-> sites
-  own <-.->|"10"| desktop
-  own <-.->|"11"| anthropic
-  own <-.->|"11"| openai
+  clone <-->|"4"| provider
+  clone -- "5" --> app
+  app -- "5" --> tab
+  tab -- "5" --> slack
+  app -.->|"6"| workers
+  workers <-.->|"7"| provider
+  workers <-.->|"7"| services
+  sessions -.->|"8"| provider
+
+  classDef conditional fill:#ffffff,stroke:#1f1b16,stroke-width:1.5px,stroke-dasharray:6 4,color:#1f1b16
+  style mac stroke-dasharray:8 5

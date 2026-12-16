@@ -17,13 +17,15 @@ Setting up takes four steps in Misha's window: your AI app, your browser, your S
 
 - A Mac.
 - Chrome or Brave, with Slack signed in there. Misha reads and writes Slack through an extension in that browser.
-- One of four AI apps, installed and signed in on this Mac: [Claude Code](https://claude.com/product/claude-code), [OpenCode](https://opencode.ai/), [Codex](https://developers.openai.com/codex) or [Antigravity](https://antigravity.google/). The clone and its workers run on the one you pick. Misha doesn't check that it is installed or signed in during setup; when an answer can't run, Home says why.
+- One of four AI apps, installed and signed in on this Mac: [Claude Code](https://claude.com/product/claude-code), [OpenCode](https://opencode.ai/), [Codex](https://developers.openai.com/codex) or [Antigravity](https://antigravity.google/). Your clone runs on the app you pick. Misha doesn't check that it is installed or signed in during setup; when an answer can't run, Home says why.
 
 ## No invite key {#invite}
 
-Misha has no invite key, account or licence check. Download it, open it, and the window opens on the first step. A new version is a new download.
+Misha has no invite key, account or licence check. A new version is a new download.
 
 ## Download and install {#download}
+
+If you used Misha 0.1, [uninstall it first](#from-misha-0-1).
 
 Download Misha from [the downloads page](https://github.com/dumdummisha/desktop-downloads), then open `Misha.app`. Its window opens on the first step of setup, and a Misha icon appears in the menu bar.
 
@@ -33,13 +35,13 @@ While Misha starts, the window says "Starting core…". If it can't start, the w
 
 ## The four steps {#first-run}
 
-First run shows one step at a time, with no Back or Next. It can't be left unfinished: the window shows the step you reached until you finish the last one, and closing Misha and opening it again returns to that step. Browser and Slack move on by themselves once they are done.
+First run shows one step at a time, with no Back or Next. If you quit during setup, Misha returns to the step you reached. Browser and Slack move on by themselves once they are done.
 
 ### 1. Your AI {#your-ai}
 
-The window asks "Which AI should answer in Slack?" and shows a card for each of Claude Code, OpenCode, Codex and Antigravity. Click **Use** on the one you want; **Install guide** opens that app's own page. The chosen card says "Chosen", and **Continue** moves on once one is chosen.
+The window asks "Which AI should answer in Slack?" and shows a card for each of Claude Code, OpenCode, Codex and Antigravity. Click **Use Claude Code**, **Use OpenCode**, **Use Codex** or **Use Antigravity** on the one you want; **Install guide** opens that app's own page. The chosen card says "Chosen", and **Continue** moves on once one is chosen.
 
-Until you choose a model, Misha runs the app's default one. **Settings › Your AI** changes the app, the model and the effort later, and every app behaves the same way.
+Misha selects a model for the app when it can. If Home later says "Choose a model for" your app, choose one under **Settings › Your AI** before you send your first request. The same page changes the app, the model and the effort later.
 
 ### 2. Browser {#browser}
 
@@ -49,29 +51,29 @@ The window asks you to add Misha's extension to your browser. Misha has already 
 
 <!-- Written once the extension's download is published. -->
 
-If the helper couldn't be installed, the step shows "I couldn't install the helper my extension reaches me through:" and the reason. Fix what the reason names and open Misha again; [Troubleshooting](/operate/troubleshooting) has the causes.
+If the helper couldn't be installed, the step shows "I couldn't install the helper my extension reaches me through:" and the reason. Fix what the reason names, then quit Misha and open it again; [Troubleshooting](/operate/troubleshooting) has the causes.
 
 ### 3. Slack {#slack}
 
-With the extension connected, the window asks you to open Slack in the browser that has it and sign in to your workspace. **Open Slack** opens it. The step moves on when Misha sees your signed-in Slack tab.
+With the extension connected, the window asks you to open Slack in the browser that has it and sign in to your workspace. **Open Slack** opens Slack through macOS, in your default browser; if that isn't the browser with the extension, open Slack there yourself.
 
-When the extension sees one Slack account, Misha chooses it. When it sees several, the window asks "Which Slack account should I answer as?" and lists them: click **Use this account** on yours. Two accounts with the same name also show their Workspace ID and Member ID, so you can tell them apart. The Workspace ID is the part after `app.slack.com/client/` in the browser's address; your Member ID is under your profile picture › Profile › ⋮ › Copy member ID.
+When the extension sees exactly one Slack account, Misha chooses it and the step moves on by itself. When it sees several, the window asks "Which Slack account should I answer as?" and lists them by workspace name: click **Use this account** on yours. Accounts in workspaces with the same name also show their Workspace ID and Member ID, so you can tell them apart. The Workspace ID is the part after `app.slack.com/client/` in the browser's address; your Member ID is under your profile picture › Profile › ⋮ › Copy member ID.
 
 Misha answers as one Slack account. Messages to any other account the browser is signed in to are not answered.
 
 ### 4. Project {#project}
 
-The last step asks "Want a project for one team or area?" It is optional. A project has its own channels, people and folders, and in its channels Misha answers only its people and you; everything else uses General. [Projects](/use/projects) explains how a message finds its project.
+The last step asks "Want a project for one team or area?" It is optional. A project has its own channels, people and folders, and in its channels Misha answers only its people and you. [Projects](/use/projects) explains how a message finds its project.
 
 To create one, give it a name such as Shop and add what you know now under **Channels**, **People** and **Folders**. Click **Create Shop and start**, with the name you typed. To go without one, click **Skip and start**. Either button finishes setup, and you can add projects any time in Settings.
 
-The step also states the starting settings: Misha listens as your Slack account, asks before it posts, reacts, sends a file or starts work, puts the `:misha:` marker on its messages, lets only you start work, and answers your DMs and mentions without watching extra channels. All of it changes in Settings ([Make it yours](/use/make-it-yours)).
+The step also states the starting settings. Unless you changed them in this step, Misha asks before it posts, reacts, sends a file or starts work, puts the `:misha:` marker on its messages, lets only you start work, and answers your DMs and mentions without watching extra channels. [Make it yours](/use/make-it-yours) changes these in Settings. The Slack account you chose stays as chosen.
 
 ### The Settings welcome {#welcome}
 
-After setup, Settings opens once with the banner "Setup is done: your configuration is ready." **Go to Home** opens Home; **Stay and explore** keeps you on Settings. Leaving the page any other way also ends the banner, and it doesn't return.
+After setup, Settings opens once with the banner "Setup is done: your configuration is ready." **Go to Home** opens Home; **Stay and explore** keeps you on Settings. The banner stays until you dismiss it or move to another page in Misha, and then it doesn't return.
 
-Settings has three tiles for every project (**Your AI**, **Approval and voice** and **This Mac**) and one tile per project, General included, plus **New project**.
+Settings has three tiles that apply to every project (**Your AI**, **Approval and voice** and **This Mac**), then one tile per project, General included, and **New project**.
 
 ## Your first request {#first-reply}
 
@@ -79,25 +81,31 @@ Settings has three tiles for every project (**Your AI**, **Approval and voice** 
 
 1. Open Home and check that the status says "I'm listening in Slack." Misha doesn't answer a message written before it began listening, so write after that.
 2. In Slack, in the browser with the extension, open your direct message to yourself and write a request that needs an answer, such as "Reply to me here with one line so I know you're listening."
-3. Misha reacts to your message with a looking reaction while it works (`:misha-looking:`, or 👀 where your workspace has no such emoji). The reaction isn't held; only what the clone writes is.
-4. Open Home. Under **Waiting for your OK · 1** a card titled "Reply in your DM with yourself" shows the text exactly as it would be posted, under the marker. Click **Send reply**.
+3. You may see `:misha-looking:` or 👀 on your message while Misha works. This automatic reaction doesn't need approval; your test reply does.
+4. Open Home. Under **Waiting for your OK**, find the card titled "Reply in your DM with yourself". It shows the text exactly as it would be posted, under the marker. Click **Send reply**.
 
-The reply arrives in your self-DM, in italics after the marker. That is your clone working. **Decline** drops the reply, and **Add a note to my decline** asks the clone to try again with your note. [Home](/use/home) covers approvals in full, including what an approval covers and the notification Home offers the first time.
+The reply arrives in your self-DM, in italics after the marker. That is your clone working. **Decline** drops the reply. **Add a note to my decline** opens a field, and **Decline with note** sends it and asks the clone to try again with it. [Home](/use/home) covers approvals in full, including what an approval covers and the notification offer Home shows once it has something under Recently.
 
-If no card appears, Home's status block says what is wrong, such as "I can't hear Slack." or "I'm paused." [Troubleshooting](/operate/troubleshooting) explains each.
+If no card appears, check the status block at the top of Home, and see [Troubleshooting](/operate/troubleshooting).
 
 ## Keep it running {#keep-it-running}
 
-- **Keep Misha open.** It answers only while it runs. Closing its window quits it, and so does **Quit Misha** in the menu bar. **Open at login**, in **Settings › This Mac** and in the menu bar's Misha menu, opens Misha when you log in.
-- **Keep the browser open with Slack signed in.** Without the extension or a signed-in Slack tab, Home says "I can't hear Slack."
+- **Keep Misha running.** It answers only while it runs. **Quit Misha** in the menu bar stops it. **Open at login**, in **Settings › This Mac** and in the menu bar's Misha menu, opens Misha when you log in.
+- **Keep the browser with the extension open, with a Slack tab signed in to the account you chose.**
 - **Expect no catching up.** Misha doesn't answer messages written before it began listening or while it was paused, and it keeps no queue of them. Answer those yourself or ask again.
 - **Pause when you need quiet.** Click Pause in the window or the menu bar, or type `pause` by itself in your self-DM and `resume` to start again ([Control and maintain Misha](/operate/manage#pause)).
 
 ## If you used Misha 0.1 {#from-misha-0-1}
 
-This is a new app, and it doesn't read, convert or clean up what 0.1 left on your Mac. Set it up again from the first step. What 0.1 had is gone: invite keys, automatic updates, the bundled connectors and Extensions page, and the **Uninstall Misha…** command. Misha now adds nothing to Claude Code or OpenCode, and your workers use the MCP servers you already have.
+Misha doesn't read or convert 0.1's settings or data, so you set up again from the first step. Uninstall 0.1 before you replace it:
 
-If 0.1 is still installed, run its own **Uninstall Misha…** first, so it removes what it added to Claude Code and OpenCode. Two Mishas can't both hear Slack on one Mac, so only one should run.
+1. In 0.1, choose **Uninstall Misha…** from the menu bar's Misha menu or at the end of **Settings**.
+2. The box **Keep Misha's database** starts unticked, so the uninstall deletes 0.1's database. Tick it only if you want the file kept; this version doesn't import it.
+3. Read the final list of what stayed. 0.1 leaves what you changed after it added it, such as edited files in Claude Code and OpenCode.
+
+The uninstall also removes the browser helper. Other programs that use it can't reach Slack through the extension until Misha starts and installs it again.
+
+What 0.1 had is gone: invite keys, automatic updates, the bundled connectors and Extensions page, and the **Uninstall Misha…** command. Misha adds nothing to Claude Code or OpenCode, and your workers use the MCP servers you already have. Two Mishas can't both hear Slack on one Mac, so run only one.
 
 ## Next {#next}
 

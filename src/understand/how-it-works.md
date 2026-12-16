@@ -62,7 +62,7 @@ What a turn may do depends on who sent the message, as the app identified them, 
 - **Every turn** can read the conversation it answers, with its files and images, and read code. It writes only into that conversation (a reply, a reaction, an edit of its own message, a file from the folder Misha gives it) and sends you a text brief in your self-DM. A message that would notify a whole channel or group is refused.
 - **Your own word** (your self-DM, or your message with the clone's emoji) also lets it read other conversations by their id, read git history and, with **Read my coding sessions** on, catch up on your coding sessions.
 - **Starting a worker** needs you or a person with **Can start work**. When one turn answers several people, all of them need that permission, and a worker model must be chosen for the AI app under **Your AI** ([Put Misha to work](/use/workflows#gate)).
-- **Checking or stopping a worker** is a separate rule: a turn can follow or stop a live worker started from its own project, conversation and thread, whoever asked, and on your own turn in your self-DM, any live worker.
+- **Checking or stopping a worker** is a separate rule: a turn can follow or stop a live worker started from its own project, conversation and thread, whoever asked, and on your own turn in your self-DM, any live worker Misha started.
 
 Misha gives the clone no shell, file editing or web browsing and none of your own setup, but it can't switch off everything in every AI app: Codex and Antigravity still load your instruction files and skills for the clone, and Antigravity keeps file read, search, skills and web tools on, because it asks no permission for them. Those don't go through the gate.
 
@@ -70,7 +70,7 @@ The clone's code reads follow git: uncommitted changes are visible, and files gi
 
 ## What Misha keeps {#stored}
 
-Misha's records stay on your Mac, in `~/.misha/app`: your settings and notes, the messages it was given with how each ended, a record of every post, edit, upload, reaction and worker start it made, the Slack files it fetched, its work folder, and workers' prompts, logs and state. Misha deletes none of these on a schedule. The native host and its socket live in `~/.misha/browser-bridge`. Your AI apps keep the clone's and workers' transcripts in their own data. When you use [session catch-up](/privacy#session-catch-up), a separate summary cache of your own coding sessions is kept outside `~/.misha`. [What is stored, and for how long](/privacy#storage) lists every file.
+Misha's records stay on your Mac, in `~/.misha/app`: your settings and notes, the messages it was given with how each ended, a record of Slack writes and worker starts made through the gate, the Slack files it fetched, its work folder, and workers' prompts, logs and state. Misha deletes none of these on a schedule. The native host and its socket live in `~/.misha/browser-bridge`. Your AI apps keep the clone's and workers' transcripts in their own data. When you use [session catch-up](/privacy#session-catch-up), a separate summary cache of your own coding sessions is kept outside `~/.misha`. [What is stored, and for how long](/privacy#storage) lists every file.
 
 ## Approvals {#approvals}
 

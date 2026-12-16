@@ -57,7 +57,7 @@ Found something wrong? Every page has a **Suggest a change to this page** link t
 | --- | --- | --- |
 | [dumdummisha/docs](https://github.com/dumdummisha/docs) (this one) | The docs site: its pages, theme, screenshots and diagrams. | Public, Apache-2.0 except the fonts and brand artwork |
 | [dumdummisha/browser-extension](https://github.com/dumdummisha/browser-extension) | The Misha Browser extension that carries Slack to the app, and its native host. | Public, Apache-2.0 |
-| [dumdummisha/desktop-downloads](https://github.com/dumdummisha/desktop-downloads) | Signed desktop builds as GitHub Releases, each a new download. | Public |
+| [dumdummisha/desktop-downloads](https://github.com/dumdummisha/desktop-downloads) | Signed desktop builds as GitHub Releases, which the app also updates itself from. | Public |
 | The Misha desktop app | The Mac app and its three servers (Slack, workers and code). | Private |
 
 ## Licence

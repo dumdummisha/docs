@@ -37,7 +37,7 @@ Two layers apply, and only the first is a check in code.
 - **Your approval.** With **Require my approval** on, each worker start is a card on Home. Approving it authorises exactly the start the card shows; Home then shows how it ended ([Home](/use/home)).
 - **Where the clone posts.** Replies, reactions, edits and files go only into the conversation the turn answers, and a private brief goes only to your self-DM. A message carrying Slack's markup that notifies a whole channel or a user group is refused.
 - **What it can follow or stop.** A turn can check or stop only the workers started from the same project, conversation and thread. In your self-DM, on your own request, it can follow every worker still working.
-- **Your settings.** The clone's gate changes them only at your own word in your self-DM, never from anyone else's message. Your own terminal can change them too, if you pasted the snippet from **This Mac** ([Settings and commands](/reference/settings)).
+- **Your settings.** The clone has no tool for them: settings change only in Misha's window ([Settings and commands](/reference/settings)), and pause and open at login also in the menu bar.
 
 **What the clone and its workers are only told:**
 

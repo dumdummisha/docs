@@ -68,7 +68,7 @@ What the work leaves behind (an open pull request, a merge where you allowed one
 
 ## Follow the work and take it over {#follow-and-take-over}
 
-The clone may tell the requester, where the request came from and in the same thread if there was one, when it takes the work, needs an answer or finishes, but it sends no reply when it has nothing to add. A pause sends no update. A made-up exchange in `#shop-backend`, where `:misha:` is your clone's marker:
+The clone may tell the requester, where the request came from and in the same thread if there was one, when it takes the work, needs an answer or finishes, but it sends no reply when it can't help and wasn't summoned. A pause sends no update. A made-up exchange in `#shop-backend`, where `:misha:` is your clone's marker:
 
 > **Emma Lee:** @you the checkout total drops discount codes again, can you take a look?
 >

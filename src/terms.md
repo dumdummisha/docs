@@ -30,11 +30,11 @@ Misha works through accounts you hold with other companies, and their terms appl
 
 - Slack, and your workspace's own rules. Misha acts through your signed-in web session, not as a Slack app. Whether Slack's terms or your organisation allow a personal agent to post this way is for you and your organisation to decide.
 - Anthropic, for Claude Code and your Claude subscription.
-- OpenAI for Codex, Google for Antigravity, and any other model provider you use through OpenCode.
-- GitHub, Atlassian, Google, Figma, Fireflies, AWS and any other service your workers reach through your own sign-ins and MCP servers.
+- OpenAI for Codex, Google for Antigravity, and whichever model provider you use through OpenCode.
+- Any other service your workers use through your accounts.
 - Your employer or client, including its policies on AI tools, data, code and personal agents.
 
-The publisher doesn't run or control these services and has no agreement with them on your behalf. Their availability, usage limits, prices and changes are theirs. Misha itself costs nothing: you pay only for your own AI app and model provider subscriptions. The publisher may charge for Misha later, by changing these terms.
+The publisher doesn't run or control these services and has no agreement with them on your behalf. Their availability, usage limits, prices and changes are theirs. Misha itself costs nothing. Your AI provider and other services you use may charge you. The publisher may charge for Misha later, by changing these terms.
 
 Dumdum Misha is not affiliated with or endorsed by Slack, Anthropic, Google or the makers of OpenCode. Their names, and the other product names on this site, are their owners' trademarks.
 
@@ -57,7 +57,7 @@ Misha runs on AI models. Its replies and work can be wrong, incomplete or confid
 
 ## No warranty {#no-warranty}
 
-Misha is an early release, provided "as is" and "as available", without warranties of any kind, express or implied, including merchantability, fitness for a particular purpose and non-infringement, to the extent the law allows. The publisher doesn't promise that Misha works without errors or interruptions, keeps your data or stays available. Each update replaces the whole app and can't be rolled back. No support response time is promised.
+Misha is an early release, provided "as is" and "as available", without warranties of any kind, express or implied, including merchantability, fitness for a particular purpose and non-infringement, to the extent the law allows. The publisher doesn't promise that Misha works without errors or interruptions, keeps your data or stays available. No support response time is promised.
 
 ## Limitation of liability {#liability}
 

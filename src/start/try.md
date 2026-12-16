@@ -40,7 +40,7 @@ By default, what your clone posts starts with an icon you choose and is set in i
 
 Choose Claude Code, OpenCode, Codex or Antigravity as your AI. Misha behaves the same on each: the same approval, the same limits on what the clone may do, the same projects. You also choose the model and effort the clone answers with, and, separately, the model and effort its workers run on; a request or a routine can name another model of that app for one worker. For parts of a request that don't depend on each other, the clone can start separate workers, which can run at the same time.
 
-Misha adds nothing to your AI app's own configuration. Workers start with your whole setup (instruction files, skills, hooks, MCP servers and the rest), as a session you start yourself does. You change Misha's settings only in its window ([Settings](/reference/settings)).
+Misha adds nothing to your AI app's own configuration. Workers start with your whole setup (instruction files, skills, hooks, MCP servers and the rest), as a session you start yourself does. Settings can't be changed from Slack or a terminal. They change in Misha's window, and **Open at login** also in the menu bar ([Settings](/reference/settings)).
 
 ## Who makes it {#publisher}
 

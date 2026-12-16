@@ -25,7 +25,7 @@ Made-up requests, written in your self-DM (the direct message to yourself in Sla
 
 A worker runs on the AI app you chose for Misha, with the **Workers** model and effort you set under **Your AI** unless the request or a routine names another model of that app ([Make it yours](/use/make-it-yours#your-ai)). How the work is done comes from your request and the routines of the project: which tracker, whether anything is reviewed, how far it goes. A worker loads your whole setup, as a session you start yourself would: instruction files, skills, agents, commands, hooks, plugins and MCP servers.
 
-A worker can read the Slack messages and attachments its brief names.
+A worker can read the Slack messages and attachments its brief names only if its own tools can; otherwise that is missing access, and it says so in its report.
 
 ## Who can ask, and what Misha enforces {#gate}
 

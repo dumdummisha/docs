@@ -44,8 +44,7 @@ const SIDEBAR: DefaultTheme.SidebarItem[] = [
   {
     text: 'Reference',
     items: [
-      { text: 'Settings and commands', link: '/reference/settings' },
-      { text: 'MCP tools', link: '/reference/tools' },
+      { text: 'Settings', link: '/reference/settings' },
       { text: 'Terms of use', link: '/terms' },
       { text: 'Browser permissions', link: '/reference/permissions' },
       { text: 'Privacy', link: '/privacy' },

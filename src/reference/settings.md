@@ -119,7 +119,7 @@ Misha keeps a folder under the path macOS spells for it, symlinks resolved. The 
 
 | Field | Default | Limits |
 | --- | --- | --- |
-| **Personality** | General starts with a text asking for one short, dry joke about the situation or the clone itself when a reply is called for, never about a person, and patient, full help for anyone who needs it. A new project copies General's. | None: any length, and empty is allowed. |
+| **Personality** | General starts with a text that allows one short, dry joke about the situation or the clone itself, never about a person, and only when a message is pure bait and a reply is called for. Anyone who needs help gets it patiently and in full, and frustration is not bait. A new project copies General's. | None: any length, and empty is allowed. |
 
 ### Routines {#routines}
 
@@ -129,10 +129,10 @@ Misha keeps a folder under the path macOS spells for it, symlinks resolved. The 
 
 The starting routines tell the clone to:
 
-- take a code change asked for by someone allowed, in a linked repository, through an orchestrator: analysis, a plan reviewed before code, and a pull request reviewed until its final head is approved. It merges only where **May merge** is on and checks pass, and otherwise stops and leaves the merge to you;
+- take a code change asked for by someone allowed, in a linked repository, through an orchestrator: analysis, a plan reviewed before code, and a pull request reviewed until its final head is approved. Where **May merge** is off it stops there and leaves the merge to you. Where it is on, it merges after checks pass and, if that deploys to development, verifies the deployed change with the access available, establishing the destination and access first and reporting missing access as a blocker;
 - diagnose a bug report from runtime evidence, without changes, before any fix;
-- take dependency updates one at a time, reviewing each and merging only where allowed;
-- give every review its own reviewer, on another provider's model when the AI app offers one, and wait out a usage limit instead of switching models, telling the requester and briefing you with the reset time;
+- take dependency updates one at a time, reviewing each and merging only where allowed with checks passing, and leave an update the review finds could break what the code relies on for you, with what it found;
+- give every review its own reviewer, on another provider's model when the AI app offers one, and wait out a usage limit instead of switching models, telling the requester and briefing you with the reset time, or that it is unknown, and resuming that review only when asked after the reset;
 - stop at a reviewed, unmerged pull request for any merge that deploys to staging or production, because staging, production and releases are yours;
 - file a short ticket for work in someone else's repository, and leave their code change to their own approval.
 

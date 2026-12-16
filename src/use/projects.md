@@ -28,7 +28,7 @@ You set all of this on the project's page in Settings.
 | Who I ignore | People the clone never answers, or answers only when they use your marker. |
 | What I remember | Notes the clone keeps between conversations. |
 
-A channel belongs to one project. Adding a channel that another project lists asks whether to move it, and you can change its **Answer without a mention** switch before you do. A person can be on several projects' lists, which matters for DMs (below). A project's name can't repeat another's or be General's, because you also name projects when you ask for a change in Slack, such as "In Shop, add Emma Lee."
+A channel belongs to one project. Adding a channel that another project lists asks whether to move it, and you can change its **Answer without a mention** switch before you do. A person can be on several projects' lists, which matters for DMs (below). A project's name can't repeat another's or be General's.
 
 ## General {#general}
 
@@ -68,7 +68,7 @@ Routing decides the project. Whether the clone then looks at the message, which 
 - **Anyone else** gets a turn for a DM. In a channel they get one only when the message mentions you, is in a thread you started or one Misha has seen you or your clone reply in, or is in a channel with **Answer without a mention** on. In a named project's channel they must also be on its People list. Someone else's marker alone starts nothing.
 - **A person you ignore** gets none, or, if you chose "Only when they use my emoji", gets one only when their message contains your marker and would otherwise qualify. Each project has its own ignore list.
 
-A turn doesn't always end in a reply. The clone may react or send nothing, for instance when colleagues talk among themselves in a channel in a way that isn't for you. When a message calls the clone and it can't do what is asked, it says so briefly. It is told to reply to every message you write in your self-DM, though [approval](/use/home) can still hold the send. While Misha is paused no message gets a turn, and `pause` or `resume` typed alone in your self-DM are Misha's own commands that never reach the clone ([Manage](/operate/manage#pause)).
+A turn doesn't always end in a reply. The clone may react or send nothing, for instance when colleagues talk among themselves in a channel in a way that isn't for you. When a message calls the clone and it can't do what is asked, it says so briefly. It is told to reply to every message you write in your self-DM, though [approval](/use/home) can still hold the send. While Misha is paused no message gets a turn. Pause and resume it with **Pause** and **Resume** in the window or **Pause Misha** and **Resume Misha** in the menu bar ([Manage](/operate/manage#pause)).
 
 ## Work in a project {#work}
 
@@ -82,7 +82,7 @@ The clone answers one turn at a time across all projects. Messages that arrive w
 
 ## Create, change and delete {#manage}
 
-**Create** a project from Settings, under Projects, with **New project**. First run's last step lets you create one or skip it. A new project starts with a one-time copy of General's personality, routines, ignore list and notes, so General's notes are visible to its clone from the start. Later changes to either don't follow, and its people, channels and folders aren't copied from General, and its conversations start empty. A project made in first run also gets the people, channels and folders you entered there. **Change** its lists and texts on its page, or ask in your self-DM: "In Shop, add Emma Lee." A request that names no project changes General, and when it is unclear which project you mean, the clone asks.
+**Create** a project from Settings, under Projects, with **New project**. First run's last step lets you create one or skip it. A new project starts with a one-time copy of General's personality, routines, ignore list and notes, so General's notes are visible to its clone from the start. Later changes to either don't follow, and its people, channels and folders aren't copied from General, and its conversations start empty. A project made in first run also gets the people, channels and folders you entered there. **Change** its lists and texts on its page.
 
 **Start fresh** is a button on a project's page, named "Start a fresh Shop conversation in Claude Code" with your project and AI app. Your clone keeps one running conversation per project on each AI app, so it remembers what it said across the project's channels and DMs. Start fresh begins a new one on the chosen app and forgets what you and the clone said in that project there. The notes, settings, Recently and other projects stay.
 

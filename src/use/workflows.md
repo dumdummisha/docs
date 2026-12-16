@@ -23,7 +23,7 @@ Made-up requests, written in your self-DM (the direct message to yourself in Sla
 - Emma asks in `#shop-backend` whether to drop the legacy discount API. The clone answers what its reads show and sends you a text-only brief for the decision, which is a card titled "Brief to you, in your DM with yourself" and goes nowhere else.
 - A request to message someone else, such as "Tell Max I'm back from lunch," isn't something the clone can send: it posts only into the conversation it is answering. Write to Max yourself.
 
-A worker runs on the AI app you chose for Misha, with the model and effort you set for the clone unless the request or a routine names another model of that app. How the work is done comes from your request and the routines of the project ([Make it yours](/use/make-it-yours)): which tracker, whether anything is reviewed, how far it goes. A worker keeps the MCP servers your AI app has configured. What else of your own setup it loads (settings, hooks, skills, commands, instruction files) varies by AI app; Codex and Antigravity still load instruction files and skills, for example. So put what the work needs in the request or a routine, and don't count on a command name alone.
+A worker runs on the AI app you chose for Misha, with the **Workers** model and effort you set under **Your AI** unless the request or a routine names another model of that app ([Make it yours](/use/make-it-yours#your-ai)). How the work is done comes from your request and the routines of the project: which tracker, whether anything is reviewed, how far it goes. A worker loads your whole setup, as a session you start yourself would: instruction files, skills, agents, commands, hooks, plugins and MCP servers.
 
 A worker can read the Slack messages and attachments its brief names.
 
@@ -37,7 +37,7 @@ Two layers apply, and only the first is a check in code.
 - **Your approval.** With **Require my approval** on, each worker start is a card on Home. Approving it authorises exactly the start the card shows; Home then shows how it ended ([Home](/use/home)).
 - **Where the clone posts.** Replies, reactions, edits and files go only into the conversation the turn answers, and a private brief goes only to your self-DM. A message carrying Slack's markup that notifies a whole channel or a user group is refused.
 - **What it can follow or stop.** A turn can check or stop only the workers started from the same project, conversation and thread. In your self-DM, on your own request, it can follow every worker still working.
-- **Your settings.** The clone has no tool for them: settings change only in Misha's window ([Settings and commands](/reference/settings)), and pause and open at login also in the menu bar.
+- **Your settings.** The clone has no tool for them: settings change only in Misha's window ([Settings](/reference/settings)), and pause and open at login also in the menu bar.
 
 **What the clone and its workers are only told:**
 

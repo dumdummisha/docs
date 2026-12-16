@@ -9,7 +9,8 @@
   "redirects": [
     { "source": "/", "destination": "/start/try", "permanent": true },
     { "source": "/start/why", "destination": "/start/try", "permanent": true },
-    { "source": "/start/decide", "destination": "/start/try", "permanent": true }
+    { "source": "/start/decide", "destination": "/start/try", "permanent": true },
+    { "source": "/reference/tools", "destination": "/reference/settings", "permanent": true }
   ],
   "headers": [
     {

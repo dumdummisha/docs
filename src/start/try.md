@@ -28,7 +28,7 @@ Misha is your AI clone in Slack. While you're busy it answers colleagues' questi
 
 Misha starts with **Require my approval** on. Every post, edit, reaction and file upload the clone would make in Slack, and every worker it would start, waits as a card on Home until you approve or decline it. You turn the switch off when you trust how it works ([Home](/use/home), [Make it yours](/use/make-it-yours)).
 
-Approving a start doesn't approve what the worker then does: its later commands don't come back to Home for approval. The small "looking" reaction that shows Misha has picked a message up isn't held.
+Approving a start doesn't approve what the worker then does: its later commands don't come back to Home for approval. While approval is on, Misha adds no "looking" reaction to the messages it picks up; with it off, that reaction goes out without asking.
 
 **Pause**, from the window or the menu bar, stops the clone's new turns and worker starts and tries to stop the workers it started. Home tells you if one can't be confirmed stopped. A message already sent isn't recalled, and you can still approve a held reply. Your own AI sessions keep working.
 
@@ -38,9 +38,9 @@ By default, what your clone posts starts with an icon you choose and is set in i
 
 ## Four AI apps, one behaviour {#ai-apps}
 
-Choose Claude Code, OpenCode, Codex or Antigravity as your AI. Misha behaves the same on each: the same approval, the same limits on what the clone may do, the same projects. You also choose the model and effort the clone runs on. Workers use that model and effort unless your request or a routine names another. For parts of a request that don't depend on each other, the clone can start separate workers, which can run at the same time.
+Choose Claude Code, OpenCode, Codex or Antigravity as your AI. Misha behaves the same on each: the same approval, the same limits on what the clone may do, the same projects. You also choose the model and effort the clone answers with, and, separately, the model and effort its workers run on; a request or a routine can name another model of that app for one worker. For parts of a request that don't depend on each other, the clone can start separate workers, which can run at the same time.
 
-Misha adds nothing to your AI app's own configuration. If you want to read and change Misha's settings from a terminal session, This Mac in Settings shows a snippet to paste yourself. Your own MCP servers stay available to the workers Misha starts, as they are to a session you start yourself.
+Misha adds nothing to your AI app's own configuration. Workers start with your whole setup (instruction files, skills, hooks, MCP servers and the rest), as a session you start yourself does. You change Misha's settings only in its window ([Settings](/reference/settings)).
 
 ## Who makes it {#publisher}
 

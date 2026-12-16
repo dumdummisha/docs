@@ -74,7 +74,7 @@ Misha's records stay on your Mac, in `~/.misha/app`: your settings and notes, th
 
 ## Approvals {#approvals}
 
-**Require my approval** in Settings is one switch, on for a new account. While it is on, the Slack writes and worker starts the clone makes through the gate (replies, reactions, files, edits, your briefs, worker starts) wait on Home under **Waiting for your OK**, each as a card. The looking reaction that shows Misha picked a message up is sent directly and is not held.
+**Require my approval** in Settings is one switch, on for a new account. While it is on, the Slack writes and worker starts the clone makes through the gate (replies, reactions, files, edits, your briefs, worker starts) wait on Home under **Waiting for your OK**, each as a card. While approval is on, Misha adds no looking reaction to the messages it picks up.
 
 The app enforces this, not the clone's instructions. What you approve is the stored call: for a message, its text and destination; for a file, the file's name and path and the text sent with it, not a copy of its contents; for a worker, the start. If Misha can't send a call as stored, nothing goes out and the card says so. An approved send waits for Slack when Slack is out of reach, and pausing doesn't cancel it, so it can still go out when Slack returns. If a server never answers, Misha records the outcome as not known and can't say whether it went out. Approving a start approves the start, not each command the worker then runs, and a reply the clone writes after the worker reports needs its own OK. Turning the switch off counts from the next thing Misha starts or sends; cards already waiting still need your decision ([Home](/use/home#approvals), [Make it yours](/use/make-it-yours#approvals)).
 

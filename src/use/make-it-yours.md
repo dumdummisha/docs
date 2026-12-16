@@ -19,13 +19,13 @@ Which channels and people a project lists, and which folders it links, is [Proje
 
 ## Your AI {#your-ai}
 
-**Your AI** chooses the AI app that writes the clone's answers, and the model and effort it runs at. One choice answers for every project.
+**Your AI** chooses the AI app, then a model and effort for **Answering** (the clone's messages) and another pair for **Workers** (the workers it starts). One choice answers for every project, and each app keeps its own pairs.
 
 - **AI app:** Claude Code, OpenCode, Codex or Antigravity. Each answers for your projects in the same way.
-- **Model:** picked from the chosen app's own list, which Misha asks the app for. If it can't reach the list, your saved choice stays and the page says so.
+- **Model:** picked from the chosen app's own list, which Misha asks the app for. If it can't reach the list, your saved choice stays and the page says so. A request or a routine can name another model of that app for one worker.
 - **Effort:** how hard the model thinks. Claude Code and Codex offer the efforts the model supports, OpenCode takes a typed effort that its model accepts, and on Antigravity the field is its thinking level, separate from the base model. Leave it empty and the model runs at the default effort shown beside the field; when none is known, each conversation keeps the effort it last ran at.
 
-Until you pick a model, Misha selects the one the app's list names as its default, where it names one. For OpenCode, Misha selects GPT-6 Astra at medium effort when OpenCode's list offers it. Each project keeps a separate conversation in each AI app, so switching apps keeps what each project said in the others. A new model, effort or app is used when the clone next starts an attempt at a message ([When a change counts](#when-a-change-counts)).
+Until you pick a model, Misha selects the one the app's list names as the default for answering, where it names one. For OpenCode, Misha selects GPT-6 Astra at medium effort when OpenCode's list offers it. Workers start from their own defaults (the newest Opus on Claude Code and Antigravity, GPT-6 Astra at high on OpenCode, Codex's own default); where the list offers none, worker starts are refused until you choose one ([Settings](/reference/settings#your-ai)). Each project keeps a separate conversation in each AI app, so switching apps keeps what each project said in the others. A new model, effort or app is used when the clone next starts an attempt at a message ([When a change counts](#when-a-change-counts)).
 
 ## Approval {#approvals}
 

@@ -42,6 +42,7 @@ Each message goes to one project.
 
 - **A message in a channel** goes to the project that lists the channel, or to General when none does.
 - **A DM or group DM** goes to the one project other than General that lists its sender. If no such project lists them, or several do, it goes to General. Being on General's list changes nothing here, so a person on General's list and on one named project's list still goes to the named project.
+- **Your DM with yourself** goes to General, except a thread that starts with a brief the clone sent you: your answers there go to the project whose turn sent the brief, or to General once that project is gone.
 
 A person is matched by their Slack name: the handle, the display name or the real name, ignoring upper and lower case and a leading `@`. Slack lets anyone change their own display name, so the list identifies a name, not an account. [Security](/security) covers the consequence.
 

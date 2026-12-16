@@ -109,7 +109,7 @@ If no card appears, check the status block at the top of Home, and see [Troubles
 - **Keep Misha running.** It answers only while it runs. **Quit Misha** in the menu bar stops it. **Open at login**, in **Settings › This Mac** and in the menu bar's Misha menu, opens Misha when you log in.
 - **Keep the browser with the extension open, with a Slack tab signed in to the account you chose.**
 - **Expect no catching up.** Misha doesn't answer messages written before it began listening or while it was paused, and it keeps no queue of them. Answer those yourself or ask again.
-- **Pause when you need quiet.** Click **Pause** in the window or the menu bar, and **Resume** to start again ([Control and maintain Misha](/operate/manage#pause)).
+- **Pause when you need quiet.** Click **Pause** in the window or **Pause Misha** in the menu bar, and **Resume** or **Resume Misha** to start again ([Control and maintain Misha](/operate/manage#pause)).
 
 ## If you used Misha 0.1 {#from-misha-0-1}
 

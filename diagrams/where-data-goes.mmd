@@ -1,6 +1,6 @@
 flowchart TB
   accTitle: Where data goes
-  accDescr: Slack messages reach your signed-in Slack tab in Chrome or Brave, where the Misha Browser extension reads new ones and passes them through the native host to the Misha app, which keeps its records on your Mac. The app gives the messages that earn a turn to the clone, a session of your AI app, and starts workers, further sessions of that app, for work you or a person you allow ask for. The clone and the workers send their conversation, files, code and tool results to their model providers, which can differ: the clone's, the workers' and the summary model's. The workers also reach your own accounts and servers and, through their shell, other destinations such as git remotes and websites, and an AI app can keep web tools of its own outside Misha. The clone's Slack calls go from the app through the native host and the extension to your Slack tab and on to Slack. If you turn on session catch-up, a session that needs a new summary has its text sent to the model that writes it. The app itself has no hosted backend and sends nothing to Misha's publisher.
+  accDescr: Slack messages reach your signed-in Slack tab in Chrome or Brave, where the Misha Browser extension reads new ones and passes them through the native host to the Misha app, which keeps its records on your Mac. The app gives the messages that earn a turn to the clone, a session of your AI app, and starts workers, further sessions of that app, for work you or a person you allow ask for. The clone and the workers send their conversation, files, code and tool results to their model providers, which can differ: the clone's, the workers' and the summary model's. Only when a run asks for a new worktree, the app's worker server first fetches the base commit from the repository's remote. The workers also reach your own accounts and servers and, through their shell, other destinations such as git remotes and websites, and an AI app can keep web tools of its own outside Misha. The clone's Slack calls go from the app through the native host and the extension to your Slack tab and on to Slack. If you turn on session catch-up, a session that needs a new summary has its text sent to the model that writes it. The app itself has no hosted backend and sends nothing to Misha's publisher.
   subgraph mac["Your Mac"]
     direction TB
     tab["Your Slack tab in<br/>Chrome or Brave, with the<br/>Misha Browser extension"]
@@ -31,6 +31,7 @@ flowchart TB
   host -- "5" --> tab
   tab -- "5" --> slack
   app -.->|"6"| workers
+  app -.->|"6, base-commit fetch, only for a new worktree"| other
   workers <-.->|"7"| workerProvider
   workers <-.->|"7"| services
   workers -.->|"7"| other

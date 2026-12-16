@@ -37,7 +37,7 @@ For other turn failures, Misha makes up to three attempts in total. It doesn't r
 
 The line under "I'm listening in Slack." and "I'm answering…" also tells you where approval stands. With **Require my approval** on it says "I ask before I post, react, send a file or start work." With it off it says "Approval is off: I post, react, send files and start allowed work without asking."
 
-Before anything has happened, Home adds one line: "Message yourself in Slack. Type `pause` or `resume` by itself. For other requests, I need to be running and signed in."
+Before anything has happened, the line under "I'm listening in Slack." starts with "Nothing needs you."
 
 ## Waiting for your OK {#approvals}
 

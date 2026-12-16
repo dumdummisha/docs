@@ -30,7 +30,7 @@ Misha starts with **Require my approval** on. Every post, edit, reaction and fil
 
 Approving a start doesn't approve what the worker then does: its later commands don't come back to Home for approval. The small "looking" reaction that shows Misha has picked a message up isn't held.
 
-**Pause**, from the window, the menu bar or by typing `pause` in your Slack DM with yourself, stops the clone's new turns and worker starts and tries to stop the workers it started. Home tells you if one can't be confirmed stopped. A message already sent isn't recalled, and you can still approve a held reply. Your own AI sessions keep working.
+**Pause**, from the window or the menu bar, stops the clone's new turns and worker starts and tries to stop the workers it started. Home tells you if one can't be confirmed stopped. A message already sent isn't recalled, and you can still approve a held reply. Your own AI sessions keep working.
 
 ## Marked by default, or stealth mode {#marker}
 

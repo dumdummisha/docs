@@ -21,7 +21,7 @@ While Misha is paused:
 - No worker starts on the clone's work, and Misha tries to stop the running ones, including the workers they started. It tries only for workers Misha started for the clone: the Claude Code, OpenCode, Codex and Antigravity sessions you run yourself, and their workers, keep running.
 - Misha keeps no backlog. A message written while it is paused is dropped, and after you resume it answers new messages only, so ask again where one matters.
 - A stopped worker isn't restarted, and its report reaches nobody, so whoever asked hears nothing unless you tell them. What the worker had already changed stays as it is.
-- Cards still waiting for your OK stay on Home. **Send reply** and the other sends and plain **Decline** still work; **Start work** and **Add a note to my decline** are disabled until you resume ([Home](/use/home#approval-off)). Pausing doesn't cancel a call you already approved: one under **Waiting for Slack**, or on its way, goes out once Slack can be reached ([what it waits for](/operate/troubleshooting#waiting-for-slack)).
+- Cards still waiting for your OK stay on Home. **Send reply** and the other sends and plain **Decline** still work; **Start work** and **Add a note to my decline** are disabled until you resume ([Home](/use/home#approval-off)). Pausing doesn't cancel a call you already approved: one under **Waiting for Slack**, or on its way, may still go out: Misha checks it again when Slack can be reached and doesn't send it if the check fails ([what it waits for](/operate/troubleshooting#waiting-for-slack)).
 - The pause survives quitting: Misha opens paused, and tries again to stop any worker an earlier run left.
 
 Pause is all or nothing. To stop one worker, ask the clone in your self-DM. Who gets an answer from the clone, and when, is set per project: see [Projects](/use/projects).
@@ -65,12 +65,13 @@ Removing Misha is three separate jobs. Do the first alone to stop using it; do t
 
 ### Remove the app
 
-Copy out what you want first. A worker's unpushed or uncommitted changes can sit in Misha's folders, not in your repository: its work folder `~/.misha/app/work` and its worktrees in `~/.misha/app/workers/worktrees`. Trashing `~/.misha/app` deletes them.
+A worker's unpushed or uncommitted changes can sit in Misha's folders, not in your repository: its work folder `~/.misha/app/work` and its worktrees in `~/.misha/app/workers/worktrees`. Trashing `~/.misha/app` deletes them, so quit Misha and copy out what you want before you trash anything.
 
 1. If **Open at login** is ticked in the menu bar's Misha menu, untick it. If Misha is still listed afterwards, remove it in System Settings › General › Login Items.
-2. Choose **Pause Misha**, wait for the top card on Home to say "I stopped my workers…", then choose **Quit Misha**. Stopping is a try, so don't trash the folders below while the card says a worker may still be running.
-3. Programs that share Misha's browser helper can lose Slack access once the app is gone: read [the next section](#remove-extension) first. Then move Misha.app to the Trash.
-4. Move `~/.misha/app` to the Trash. This is everything the app owns: your settings and notes, the record of what Misha did (Recently), Slack files it fetched, its work folder, the clone's folder and its records and worktrees of workers. Trashing the app alone doesn't erase them.
+2. Stop Misha. Once setup is finished, choose **Pause Misha** unless Misha is already paused, wait for the top card on Home to say "I stopped my workers…", then choose **Quit Misha**. Stopping is a try: if the card says a worker may still be running, don't go on. While setup is unfinished the menu has no **Pause Misha**; choose **Quit Misha** directly.
+3. Copy out the changes you want from `~/.misha/app/work` and `~/.misha/app/workers/worktrees`.
+4. Programs that share Misha's browser helper can lose Slack access once the app is gone: read [the next section](#remove-extension) first. Then move Misha.app to the Trash.
+5. Move `~/.misha/app` to the Trash. This is everything the app owns: your settings and notes, the record of what Misha did (Recently), Slack files it fetched, its work folder, the clone's folder and its records and worktrees of workers. Trashing the app alone doesn't erase them.
 
 ### Remove the browser extension and the native host {#remove-extension}
 

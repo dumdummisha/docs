@@ -1,8 +1,120 @@
 ---
 title: Home
-description: "What Misha is doing, what waits for your OK, and what it did."
+description: "What Misha is doing, what waits for your OK, and what it did: the status, approving or declining held calls, working now, recently, alerts, notifications and the menu bar."
+prev:
+  text: Get started
+  link: /start/get-started
+next:
+  text: Projects
+  link: /use/projects
 ---
 
 # Home
 
-This page is being written for the new Misha.
+Home is where you spend most of your time with Misha. It answers three questions in order: is Misha working, what needs your OK, and what did it do. The header shows your Slack account and has **Settings** and **Pause** (**Resume** while paused).
+
+## The status {#status}
+
+The top of Home is one sentence with a line under it saying what that means for you. When several things are true, Home shows the most pressing, in this order:
+
+| You read | It means | What to do |
+| --- | --- | --- |
+| "I'm paused." | You paused Misha. The line says whether it is still stopping workers and that a message already sent to Slack may still arrive. | **Resume**, or leave it ([Pause](/operate/manage#pause)). |
+| "*Name* didn't start, so I can't answer." or "*Name* stopped, so I can't answer." | One of Misha's own servers is down. The line gives its reason. | Quit Misha and open it again. |
+| "I'm connecting to Slack." | The extension is reaching your Slack tab. | Nothing. |
+| "I can't reach my extension.", "My extension is too old for this app." | The browser or the extension isn't answering, or the extension is older than the app. | **Check again**, or **Get the extension**. |
+| "I can't hear Slack." | The extension sees no Slack tab. | **Open Slack** in the browser with the extension. |
+| "I'm hearing the wrong Slack account." | The Slack tab is signed in as someone other than the account you chose. | Switch the tab to that account. |
+| "Choose a model for *app* before I can answer." | The app lists no default model and you haven't chosen one. | **Choose a model**. |
+| "I'm answering Leo Novak in #shop-backend." | A turn is under way. The line says how many more messages wait, and "Trying again, attempt 2 of 3" shows after a failed attempt. | Nothing. |
+| "Claude Code was signed out.", "Claude Code ran out of usage." or "I couldn't answer Leo Novak in #shop-backend." | The last message could not be answered. The line says when, and that Misha won't try that message again. | Sign in again, wait for the reset it names, or read the reason. The status clears when a later message is answered. |
+| "I'm listening in Slack." | Nothing is wrong. | |
+
+A turn that fails is tried three times before Misha gives up on that message. [Troubleshooting](/operate/troubleshooting) explains each cause in more detail.
+
+The line under "I'm listening in Slack." and "I'm answering…" also tells you where approval stands. With **Require my approval** on it says "I ask before I post, react, send a file or start work." With it off it says "Approval is off: I post, react, send files and start allowed work without asking."
+
+Before anything has happened, Home adds one line: "Message yourself in Slack. Type `pause` or `resume` by itself. For other requests, I need to be running and signed in."
+
+## Waiting for your OK {#approvals}
+
+Under **Waiting for your OK**, with the count beside it, each call the clone wants to make is a card, oldest first. With **Require my approval** on, which is how Misha starts, these calls wait here:
+
+- a reply or an edit of Misha's own message in Slack
+- a file sent to Slack
+- a reaction (the `:misha-looking:` reaction that shows Misha picked a message up is not held)
+- a brief the clone sends to you in your self-DM
+- a worker the clone wants to start
+
+A card shows what would happen, exactly: the title (for example "Reply in #shop-backend, in the thread started 14:05"), who asked and when the call was held, and the evidence below it. A reply, brief or edit shows its text in italics under the marker, or as written when it would go out unmarked. A file shows its name and its text, a reaction shows the emoji and the message it is on, and a worker shows the first line of its brief as its name, the rest of the brief and where it would run: folder, worktree, agent, AI app, model, effort and whether it starts a new session. Once you have more than one project, each card names its project.
+
+The first button does the call, and its label says which: **Send reply**, **Send brief**, **Save edit**, **Send file**, **Add reaction** or **Start work**. Approving does it exactly as the card shows. If Misha can't do it as stored, for example because a file's folder changed since, the reason appears under the card and you can still decline.
+
+**Decline** drops the call, and the clone isn't asked to try again. **Add a note to my decline** opens a field; **Decline with note** drops the call and gives the clone your note as a message from you in the same place, so it can try again with it. With approval on, its new attempt is a new card. The note asks for another try; it doesn't edit the draft.
+
+Approving a worker's start approves that start. It does not approve each command the worker then runs, and those commands don't come back to Home. When the worker ends, its report reaches the clone, which answers in the thread ([Put Misha to work](/use/workflows)).
+
+### Turning approval off, and pausing {#approval-off}
+
+Turning **Require my approval** off in **Settings › Approval and voice** changes new calls only. Cards already on Home stay and still need your answer; the status says so.
+
+While Misha is paused, **Start work** is disabled and **Add a note to my decline** is disabled. **Send reply** and the other sends, and plain **Decline**, still work. Resume to start a worker or to decline with a note.
+
+## Working now {#working}
+
+Each worker the clone started and that hasn't ended is a row: the first line of its brief, who it is for, its folder, the place it was asked in and when it started. A worker stays here until it finishes, fails or is stopped, and then it moves to Recently.
+
+## Recently {#recently}
+
+Recently lists the latest 30 things that ended, newest first, each with its time, what it was and how it ended. It lists what Misha did outward (a reply, a brief, a file, an edit, a reaction, a worker) and the messages it handled without doing any.
+
+| Outcome | Meaning |
+| --- | --- |
+| Sent, Reacted, Edited | The call went out. |
+| Finished | A worker's run ended. |
+| Declined | You declined the card. |
+| Stopped | Misha stopped the worker, as a pause does. |
+| No reply | The clone read the message and chose to say nothing. |
+| Not answered: paused, no longer routed, Misha restarted | The message wasn't answered for that reason. |
+| Not answered: signed out, out of usage | Your AI app was signed out or out of usage. |
+| Failed: *reason* | The call or the turn failed, with the reason it gave. |
+| Outcome not known | The server never answered, so the call may have gone out. Check Slack. |
+
+## One alert per cause {#alerts}
+
+A message Misha couldn't answer because your AI app was signed out, was out of usage, or failed all three tries shows on the status and as its own row under Recently. The alert is not per message. Misha alerts once for each cause, which is the kind of failure together with the AI app, so ten messages that arrive while Claude Code is signed out raise one alert. It alerts for that cause again only after a later message has been answered.
+
+## Notifications {#notifications}
+
+Notifications are off until you turn them on. After your first row appears under Recently, Home offers them once: "Want a notification when a decision needs your OK, or when I couldn't answer? It never names a person or quotes a message." **Turn on** enables them; **No thanks** closes the offer for good. **Settings › This Mac** has the same switch.
+
+With them on, macOS shows an alert titled Misha in two cases:
+
+- "Your OK is needed." when the held calls go from none to some, not for each further one.
+- "I couldn't answer: Claude Code was signed out.", "I couldn't answer: Claude Code ran out of usage. It resets at 14:05." or "I couldn't answer: all 3 tries failed." once per cause.
+
+An alert never names a person or quotes a message, so it reads the same on a locked screen. No alert appears while Home is the window in front of you, because the status already says it. Misha alerts nothing for what it found waiting when it started. Clicking an alert brings the window forward on Home.
+
+Misha can't read macOS's own permission for its notifications. If macOS blocks them, no alert appears and nothing in Misha says so; allow Misha in System Settings › Notifications.
+
+## The menu bar {#menu-bar}
+
+Misha puts its face in the macOS menu bar. The face looks awake when Misha is listening, asleep when it is paused, and questioning when something needs you (a problem from the status table above, such as a server down or Slack out of hearing). A dot on the icon means at least one call waits for your OK.
+
+Click it for a menu:
+
+- Your Slack account's name, then a line that repeats Home's status without its full stop, and "· 2 waiting" when calls wait, for example "I'm listening in Slack · 2 waiting".
+- **Open Misha**, which opens the window on Home.
+- **Pause Misha**, or **Resume Misha** while paused.
+- **Open at login**, a checkbox.
+- **Quit Misha**, which stops Misha. It answers only while it runs.
+
+You can't approve from the menu; approvals are cards on Home. Until setup is finished the menu says "Not answering yet" and offers no pause, and while Misha is starting it says "Starting core…".
+
+## Open at login {#login}
+
+**Open at login**, in **Settings › This Mac** and in the menu, asks macOS to open Misha when you log in. Misha reads back what macOS then says, so the switch shows what macOS did. If macOS needs your OK first, the switch says to allow Misha in System Settings › General › Login Items.
+
+## Next {#next}
+
+[Projects](/use/projects) explains how a message finds its project, and [Make it yours](/use/make-it-yours) covers the settings behind what you see here.

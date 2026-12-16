@@ -25,13 +25,13 @@ The top of Home is one sentence with a line under it saying what that means for 
 | "*Name* didn't start, so I can't answer." or "*Name* stopped, so I can't answer." | One of Misha's own servers is down. The line gives its reason. | Quit Misha and open it again. |
 | "I'm connecting to Slack." | The extension is reaching your Slack tab. | Nothing. |
 | "I can't reach my extension." | The browser with the extension isn't answering, or the connection failed. The line says which. | Open that browser, then **Check again**. |
-| "My extension is too old for this app." | The extension is older than the app needs, so the two can't work together. | Nothing to do on Home itself; the line explains the mismatch. |
+| "My extension is too old for this app." | The extension is older than the app needs, so the two can't work together. | **Get the extension**, unzip the new version and reload it in `chrome://extensions` (or `brave://extensions`), as the line says. |
 | "I can't hear Slack." | The extension sees no Slack tab. | **Open Slack** in the browser with the extension. |
 | "I'm hearing the wrong Slack account." | The Slack tab is signed in as someone other than the account you chose. | Switch the tab to that account. |
 | "Choose a model for *app* before I can answer." | The app lists no default model and you haven't chosen one. | **Choose a model**. |
-| "I'm answering Leo Novak in #shop-backend." | A turn is under way. The line says how many more messages wait, and "Trying again, attempt 2 of 3" shows after a failed attempt. | Nothing. |
+| "I'm answering Leo Novak in #shop-backend." | A turn is under way. The line says how many more messages wait, and "Trying again, try 2 of 3" shows after a failed attempt. | Nothing. |
 | "Claude Code was signed out.", "Claude Code ran out of usage." or "I couldn't answer Leo Novak in #shop-backend." | The last message could not be answered. The line says when, and that Misha won't try that message again. | Sign in again, wait for the reset time if the app gave one, or read the reason. The status clears when a later turn succeeds, even one that posts nothing. |
-| "I'm listening in Slack." | Nothing is wrong. | |
+| "I'm listening in Slack." | No problem on this list applies. It doesn't by itself show that Slack's messages are being captured; an [outage alert](/operate/troubleshooting#alerts) says when they aren't. | |
 
 For other turn failures, Misha makes up to three attempts in total. It doesn't retry a message it missed because the AI app was signed out or out of usage. [Troubleshooting](/operate/troubleshooting) explains each cause in more detail.
 
@@ -45,9 +45,11 @@ Under **Waiting for your OK**, with the count beside it, each action waiting for
 
 - a reply or an edit of Misha's own message in Slack
 - a file sent to Slack
-- a reaction (the `:misha-looking:` reaction that shows Misha picked a message up, or `:eyes:` where the workspace lacks it, is not held)
+- a reaction the clone chooses to add
 - a brief the clone sends to you in your self-DM
 - a worker the clone wants to start
+
+While approval is on, Misha adds no automatic `:misha-looking:` reaction to the messages it picks up. With approval off it adds that reaction (`:eyes:` where the workspace lacks it) without asking.
 
 A card shows what would happen, exactly: the title (for example "Reply in #shop-backend, in the thread started 14:05"), who asked and when the call was held, and the evidence below it. A reply, brief or edit shows its text in italics under the marker, or as written when it would go out unmarked. A file shows its file name and the message sent with it, a reaction shows the emoji and which message it is on, and a worker shows the first line of its brief as its name, the rest of the brief and where it would run: the folder, then the worktree, agent, AI app, model and effort when they are specified, and whether it starts a new session. Once you have more than one project, each card names its project.
 
@@ -71,7 +73,7 @@ Each worker the clone started and that hasn't ended is a row: the first line of 
 
 ## Recently {#recently}
 
-Recently lists the latest 30 things that ended, newest first, each with its time, what it was and how it ended. It lists what Misha did outward (a reply, a brief, a file, an edit, a reaction, a worker) and the messages it handled without doing any.
+Recently lists the latest 30 things that ended, newest first, each with its time, what it was and how it ended. It lists what Misha did outward (a reply, a brief, a file, an edit, a reaction, a worker) and the messages it handled without doing any. **Load more** under the list adds the 30 before the last one shown, and goes away when none are left. A row for a reply, an edit or a reaction that went out, or for a message Misha handled, has **Open in Slack**: Misha asks Slack for that message's link and opens it in your default browser, and says under the row if it couldn't. Briefs, files and workers have none.
 
 | Outcome | Meaning |
 | --- | --- |
@@ -93,12 +95,13 @@ A message Misha couldn't answer because your AI app was signed out, was out of u
 
 Notifications are off until you turn them on. After your first row appears under Recently, Home offers them once: "Want a notification when a decision needs your OK, or when I couldn't answer? It never names a person or quotes a message." **Turn on** enables them; **No thanks** closes the offer for good. **Settings › This Mac** has the same switch.
 
-With them on, macOS shows an alert titled Misha in two cases:
+With them on, macOS shows an alert titled Misha in three cases, which [Troubleshooting](/operate/troubleshooting#alerts) lists in full:
 
 - "Your OK is needed." when the held calls go from none to some, not for each further one.
 - "I couldn't answer: Claude Code was signed out.", "I couldn't answer: Claude Code ran out of usage. It resets at 14:05." or "I couldn't answer: all 3 tries failed." once per cause.
+- "I haven't heard Slack for 1 minute." followed by what to do, and "I hear Slack again after 7 minutes without it." when Slack comes back.
 
-An alert's text names no person and quotes no message. Whether macOS shows that text on a locked screen is macOS's setting. No alert appears while Home is the window in front of you, because the status already says it. Misha alerts nothing for what it found waiting when it started. Clicking an alert brings the window forward on Home.
+The first two kinds of alert name no person and quote no message; an outage alert ends with Home's line for its cause, which can name your Slack workspaces. Whether macOS shows that text on a locked screen is macOS's setting. No alert appears while Home is the window in front of you, because the status already says it. Misha alerts nothing for what it found waiting when it started. Clicking an alert brings the window forward on Home.
 
 Misha doesn't check macOS's permission for its notifications. If macOS blocks them, no alert appears and Misha doesn't say so; allow Misha in System Settings › Notifications.
 

@@ -71,7 +71,7 @@ A worker's unpushed or uncommitted changes can sit in Misha's folders, not in yo
 2. Stop Misha. Once setup is finished, choose **Pause Misha** unless Misha is already paused, wait for the top card on Home to say "I stopped my workers…", then choose **Quit Misha**. Stopping is a try: if the card says a worker may still be running, don't go on. While setup is unfinished the menu has no **Pause Misha**; choose **Quit Misha** directly.
 3. Copy out the changes you want from `~/.misha/app/work` and `~/.misha/app/workers/worktrees`.
 4. Programs that share Misha's browser helper can lose Slack access once the app is gone: read [the next section](#remove-extension) first. Then move Misha.app to the Trash.
-5. Move `~/.misha/app` to the Trash. This is everything the app owns: your settings and notes, the record of what Misha did (Recently), Slack files it fetched, its work folder, the clone's folder and its records and worktrees of workers. Trashing the app alone doesn't erase them.
+5. Move `~/.misha/app` to the Trash. This is everything the app owns: your settings and notes, the record of what Misha did (Recently), Slack files it fetched, its work folder, the clone's folder and its records and worktrees of workers. Trashing the app alone doesn't erase them. If you turned on session catch-up, its summary cache in `~/.misha-coding` stays too ([what it holds](/privacy#session-catch-up)).
 
 ### Remove the browser extension and the native host {#remove-extension}
 

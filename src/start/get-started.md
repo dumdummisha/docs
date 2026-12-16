@@ -31,7 +31,7 @@ Download Misha from [the downloads page](https://github.com/dumdummisha/desktop-
 
 Misha keeps what it owns in `~/.misha/app`: its settings, conversations and the records of its workers. It installs one thing outside that folder, the helper the browser extension uses to reach Misha (the native host). That helper is a launcher in `~/.misha/browser-bridge` and a registration file in each of Chrome's and Brave's `NativeMessagingHosts` folders, for each of them that has a profile on this Mac. Misha writes nothing into Claude Code's or OpenCode's own configuration. [Remove Misha](/operate/manage#remove) lists what deleting it takes with it, and [Privacy](/privacy) says where your data goes.
 
-While Misha starts, the window says "Starting core…". If it can't start, the window says why and offers **Retry**; [Troubleshooting](/operate/troubleshooting) explains each message.
+While Misha starts, the window says "Starting Misha…". If it can't start, the window says why and offers **Retry**; [Troubleshooting](/operate/troubleshooting) explains each message.
 
 ## The four steps {#first-run}
 
@@ -49,12 +49,16 @@ Misha selects a model for the app when it can. If Home later says "Choose a mode
 
 The window asks you to add Misha's extension to your browser. Misha has already installed the helper the extension talks to, so what is left is loading the extension in Chrome or Brave. The step moves on by itself when the extension connects.
 
-<!-- Draft figure: it shows the extension's get and load instructions. Recheck it against the published extension download before this page is published. -->
 <figure class="shot"><img class="shot__image" src="/captures/v2-first-run-browser.png" alt="The Browser step, which waits for the extension to connect and shows how to get and load it." width="2200" height="1132" loading="lazy" decoding="async"><figcaption class="shot__caption">The Browser step, which moves on by itself when the extension connects.</figcaption></figure>
 
 #### Load the extension {#hear-slack}
 
-<!-- Written once the extension's download is published. -->
+**Get the extension** opens the extension's page on GitHub. The step then lists what to do:
+
+1. Unzip the download.
+2. Open your browser's Extensions page: `chrome://extensions` or `brave://extensions`. **Copy** beside each address copies it for you to paste.
+3. Turn on **Developer mode**.
+4. Click **Load unpacked** and choose the unzipped folder.
 
 If the helper couldn't be installed, the step shows "I couldn't install the helper my extension reaches me through:" and the reason. Fix what the reason names, then quit Misha and open it again; [Troubleshooting](/operate/troubleshooting) has the causes.
 
@@ -79,7 +83,7 @@ To create one, give it a name such as Shop and add what you know now under **Cha
 The step also states the starting settings. Misha asks before posting, reacting, sending a file or starting work. Its messages carry `:misha:`. Unless you changed the channel or people switches here, only you can start work and Misha doesn't watch extra channels. [Make it yours](/use/make-it-yours) changes these in Settings. The Slack account you chose stays as chosen.
 
 <!-- Retake this capture after the app's ProjectStep copy fix: its text says everything else uses General. -->
-<figure class="shot"><img class="shot__image" src="/captures/v2-first-run-project.png" alt="The Project step with the name Shop, two channels, two people and two folders, and the buttons Create Shop and start and Skip and start." width="2200" height="3774" loading="lazy" decoding="async"><figcaption class="shot__caption">The Project step with a made-up Shop draft. The switches for answering without a mention and for starting work are off. The app's line "everything else uses General" leaves out DMs: a DM from someone listed in exactly one named project goes to that project.</figcaption></figure>
+<figure class="shot"><img class="shot__image" src="/captures/v2-first-run-project.png" alt="The Project step with the name Shop, two channels, two people and two folders, and the buttons Create Shop and start and Skip and start." width="2200" height="3774" loading="lazy" decoding="async"><figcaption class="shot__caption">The Project step with a made-up Shop draft. The switches for answering without a mention and for starting work are off. This screenshot's line "everything else uses General" leaves out DMs: a DM from someone listed in exactly one named project goes to that project.</figcaption></figure>
 
 ### The Settings welcome {#welcome}
 
@@ -97,7 +101,7 @@ Settings has three tiles that apply to every project (**Your AI**, **Approval an
 
 1. Open Home and check that the status says "I'm listening in Slack." Misha doesn't answer a message written before it began listening, so write after that.
 2. In Slack, in the browser with the extension, open your direct message to yourself and write a request that needs an answer, such as "Reply to me here with one line so I know you're listening."
-3. You may see `:misha-looking:` or 👀 on your message while Misha works. This automatic reaction doesn't need approval; your test reply does.
+3. Misha adds no `:misha-looking:` reaction while **Require my approval** is on, so nothing shows in Slack yet.
 4. Open Home. Under **Waiting for your OK**, find the card titled "Reply in your DM with yourself". It shows the text exactly as it would be posted, under the marker. Click **Send reply**.
 
 The reply arrives in your self-DM, in italics after the marker. That is your clone working. **Decline** drops the reply. **Add a note to my decline** opens a field, and **Decline with note** sends it and asks the clone to try again with it. [Home](/use/home) covers approvals in full, including what an approval covers and the notification offer Home shows once it has something under Recently.

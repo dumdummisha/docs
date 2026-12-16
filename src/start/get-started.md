@@ -78,7 +78,8 @@ To create one, give it a name such as Shop and add what you know now under **Cha
 
 The step also states the starting settings. Misha asks before posting, reacting, sending a file or starting work. Its messages carry `:misha:`. Unless you changed the channel or people switches here, only you can start work and Misha doesn't watch extra channels. [Make it yours](/use/make-it-yours) changes these in Settings. The Slack account you chose stays as chosen.
 
-<figure class="shot"><img class="shot__image" src="/captures/v2-first-run-project.png" alt="The Project step with the name Shop, two channels, two people and two folders, and the buttons Create Shop and start and Skip and start." width="2200" height="3774" loading="lazy" decoding="async"><figcaption class="shot__caption">The Project step with a made-up Shop draft. The switches for answering without a mention and for starting work are off.</figcaption></figure>
+<!-- Retake this capture after the app's ProjectStep copy fix: its text says everything else uses General. -->
+<figure class="shot"><img class="shot__image" src="/captures/v2-first-run-project.png" alt="The Project step with the name Shop, two channels, two people and two folders, and the buttons Create Shop and start and Skip and start." width="2200" height="3774" loading="lazy" decoding="async"><figcaption class="shot__caption">The Project step with a made-up Shop draft. The switches for answering without a mention and for starting work are off. The app's line "everything else uses General" leaves out DMs: a DM from someone listed in exactly one named project goes to that project.</figcaption></figure>
 
 ### The Settings welcome {#welcome}
 

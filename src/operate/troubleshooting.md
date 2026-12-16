@@ -40,7 +40,7 @@ Misha keeps its settings, queue and Recently in `settings.db` in `~/.misha/app`.
 - "The settings in /Users/leo/.misha/app/settings.db can't be read: its settings are of schema version 3; this Misha reads 2"
 - "The store in /Users/leo/.misha/app/settings.db can't be brought up to date: its tables are of version 8; this Misha knows 7"
 
-Misha doesn't change the file, and Retry gives the same answer until something else reads it. [Ask for help](#asking-for-help) with the whole line. A settings or store error that doesn't say "schema version" or "version" is not this refusal.
+Misha doesn't change the file, so Retry gives the same answer. [Ask for help](#asking-for-help) with the whole line. A settings or store error that doesn't say "schema version" or "version" is not this refusal.
 
 ### "I can't reach my extension." and "My extension is too old for this app." {#extension}
 
@@ -118,7 +118,7 @@ While Misha is paused, **Start work** is disabled: the card says "Resume to star
 
 ### "Approved. It goes out once Slack is back." {#waiting-for-slack}
 
-You approved a reply, brief, edit, file or reaction while Misha can't reach Slack. Home's status says why: see [I can't hear Slack](#slack-unheard), [the extension](#extension) and [the wrong account](#wrong-account). The card moves from **Waiting for your OK** to **Waiting for Slack** and stays there, also through a restart. It has no button, so you can't cancel it from there, and a pause doesn't cancel it either: it goes out when Slack is reachable, even while Misha is paused.
+You approved a reply, brief, edit, file or reaction while Misha can't reach Slack. Home's status says why, unless a pause or a server failure takes precedence ([which status Home shows](#which-card)). The causes are in [I can't hear Slack](#slack-unheard), [the extension](#extension) and [the wrong account](#wrong-account). The card moves from **Waiting for your OK** to **Waiting for Slack** and stays there, also through a restart. It has no button, so you can't cancel it from there, and a pause doesn't cancel it either: it goes out when Slack is reachable, even while Misha is paused.
 
 When Misha reaches Slack again it checks first that the call is still fine to send:
 
@@ -128,7 +128,7 @@ When Misha reaches Slack again it checks first that the call is still fine to se
 
 A call that fails a check is not sent. Recently records it as **Failed** with the reason and "so it was not sent", for example "the thread 1733403900.000100 is gone, so it was not sent". While Misha is paused the clone doesn't hear about it, so ask again if it still matters.
 
-A call that was sent but whose result Misha couldn't confirm shows **Outcome not known** in Recently: look in Slack before sending it again. It worked when the card leaves **Waiting for Slack** and Recently shows **Sent** for a reply, brief or file, **Edited** for an edit or **Reacted** for a reaction.
+A call that may or may not have gone out, because Misha couldn't confirm the result, shows **Outcome not known** in Recently: look in Slack before sending it again. It worked when the card leaves **Waiting for Slack** and Recently shows **Sent** for a reply, brief or file, **Edited** for an edit or **Reacted** for a reaction.
 
 ### Notifications and alerts {#alerts}
 
@@ -160,7 +160,7 @@ A page in Settings shows the reason under the control you changed:
 | "The settings in ... were not saved: ..." | Core couldn't write the change. | Read the reason, fix what it names and make the change again. |
 | Another reason, such as a model the list doesn't offer | Core refused the change and says why. | Fix what it names and make the change again. |
 | "Core stopped before it replied, so I don't know whether this was saved." | Core stopped before it answered, so Misha can't say whether the change landed. | Get core running again (see [the notice with Retry](#couldnt-start)), open the page and look at the setting, and change it again if it didn't stick. |
-| "Core restarted before this change showed" | A new core replaced the one you changed. | Look at the current setting, and change it again if it isn't what you chose. |
+| "Core restarted before this change showed, so I don't know whether this was saved." | A new core replaced the one you changed. | Look at the current setting, and change it again if it isn't what you chose. |
 
 ### A project can't be deleted yet {#project-delete}
 

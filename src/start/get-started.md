@@ -21,7 +21,7 @@ Setting up takes four steps in Misha's window: your AI app, your browser, your S
 
 ## No invite key {#invite}
 
-Misha has no invite key, account or licence check. A new version is a new download.
+Misha has no invite key, account or licence check.
 
 ## Download and install {#download}
 

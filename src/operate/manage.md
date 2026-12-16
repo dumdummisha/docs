@@ -57,7 +57,7 @@ Misha updates itself. At launch and once a day it checks [its releases on GitHub
 
 The menu bar's Misha menu shows where an update stands, such as **Misha is up to date**, and has **Check for updates**. Once a new version is downloaded, the menu says so and offers **Restart to update**, and Home and Settings show "Misha 0.2.1 is ready. It installs when Misha restarts." with a **Restart** button. Restarting quits Misha, installs the new version and opens it. Quitting tries to stop the workers Misha started, so restart when none is running.
 
-If a check or a download fails, the menu says so (**Couldn’t check for updates**), and Misha tries again at the next check. Misha installs only a version newer than the one it runs, signed like it, and replaces Misha.app where it is.
+If a check or a download fails, the menu says so, and Misha tries again at the next check. Misha installs only a version newer than the one it runs, signed like it, and replaces Misha.app where it is.
 
 Your data in `~/.misha/app` stays, and a newer Misha may migrate it. An older build refuses a data format it can't read and shows "I couldn't start" with the reason ([Data saved by a newer Misha](/operate/troubleshooting#newer-data)).
 
@@ -75,12 +75,12 @@ A worker's unpushed or uncommitted changes can sit in Misha's folders, not in yo
 2. Stop Misha. Once setup is finished, choose **Pause Misha** unless Misha is already paused, wait for the top card on Home to say "I stopped my workers…", then choose **Quit Misha**. Stopping is a try: if the card says a worker may still be running, don't go on. While setup is unfinished the menu has no **Pause Misha**; choose **Quit Misha** directly.
 3. Copy out the changes you want from `~/.misha/app/work` and `~/.misha/app/workers/worktrees`.
 4. Programs that share Misha's browser helper can lose Slack access once the app is gone: read [the next section](#remove-extension) first. Then move Misha.app to the Trash.
-5. Move `~/.misha/app` to the Trash. This is everything the app owns: your settings and notes, the record of what Misha did (Recently), Slack files it fetched, its work folder, the clone's folder and its records and worktrees of workers. Trashing the app alone doesn't erase them. If you turned on session catch-up, its summary cache in `~/.misha-coding` stays too ([what it holds](/privacy#session-catch-up)).
+5. Move `~/.misha/app` to the Trash. It holds your settings and notes, the record of what Misha did (Recently), Slack files it fetched, its work folder, the clone's folder and its records and worktrees of workers. Trashing the app alone doesn't erase them. If you turned on session catch-up, its summary cache in `~/.misha-coding` stays too ([what it holds](/privacy#session-catch-up)).
 6. If `~/Library/Caches/com.michaljarnot.misha.ShipIt` exists, move it to the Trash too. It holds an update Misha downloaded and hadn't installed yet.
 
 ### Remove the browser extension and the native host {#remove-extension}
 
-Misha's helper for the browser, the native host, is the only thing it installs outside `~/.misha/app`. It serves every program that uses the extension, and its launcher points at the executable inside Misha.app. Once the app is gone, those programs can lose their Slack access even if you leave the extension and the registration installed, so decide about them before you trash the app. Misha installs the host again each time it starts, so remove it after Misha is gone.
+Misha's helper for the browser is the native host. It serves every program that uses the extension, and its launcher points at the executable inside Misha.app. Once the app is gone, those programs can lose their Slack access even if you leave the extension and the registration installed, so decide about them before you trash the app. Misha installs the host again each time it starts, so remove it after Misha is gone.
 
 1. Remove the extension on the browser's Extensions page (`chrome://extensions` or `brave://extensions`). If you copied the unpacked extension folder somewhere, delete that copy yourself.
 2. Move `~/.misha/browser-bridge` to the Trash. It holds the launcher.

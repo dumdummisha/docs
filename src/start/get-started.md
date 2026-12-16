@@ -41,11 +41,16 @@ First run shows one step at a time, with no Back or Next. If you quit during set
 
 The window asks "Which AI should answer in Slack?" and shows a card for each of Claude Code, OpenCode, Codex and Antigravity. Click **Use Claude Code**, **Use OpenCode**, **Use Codex** or **Use Antigravity** on the one you want; **Install guide** opens that app's own page. The chosen card says "Chosen", and **Continue** moves on once one is chosen.
 
+<figure class="shot"><img class="shot__image" src="/captures/v2-first-run-your-ai.png" alt="The Your AI step with four cards for Claude Code, OpenCode, Codex and Antigravity; Claude Code is chosen and a Continue button follows." width="2200" height="1320" loading="lazy" decoding="async"><figcaption class="shot__caption">The Your AI step, with Claude Code chosen as an example.</figcaption></figure>
+
 Misha selects a model for the app when it can. If Home later says "Choose a model for" your app, choose one under **Settings › Your AI** before you send your first request. The same page changes the app, the model and the effort later.
 
 ### 2. Browser {#browser}
 
 The window asks you to add Misha's extension to your browser. Misha has already installed the helper the extension talks to, so what is left is loading the extension in Chrome or Brave. The step moves on by itself when the extension connects.
+
+<!-- Draft figure: it shows the extension's get and load instructions. Recheck it against the published extension download before this page is published. -->
+<figure class="shot"><img class="shot__image" src="/captures/v2-first-run-browser.png" alt="The Browser step, which waits for the extension to connect and shows how to get and load it." width="2200" height="1132" loading="lazy" decoding="async"><figcaption class="shot__caption">The Browser step, which moves on by itself when the extension connects.</figcaption></figure>
 
 #### Load the extension {#hear-slack}
 
@@ -57,7 +62,11 @@ If the helper couldn't be installed, the step shows "I couldn't install the help
 
 With the extension connected, the window asks you to open Slack in the browser that has it and sign in to your workspace. **Open Slack** opens Slack through macOS, in your default browser; if that isn't the browser with the extension, open Slack there yourself.
 
+<figure class="shot"><img class="shot__image" src="/captures/v2-first-run-slack.png" alt="The Slack step asking you to open Slack in the browser with the extension, with an Open Slack button." width="2200" height="744" loading="lazy" decoding="async"><figcaption class="shot__caption">The Slack step before a signed-in Slack tab has been found.</figcaption></figure>
+
 When the extension sees exactly one Slack account, Misha chooses it and the step moves on by itself. When it sees several, the window asks "Which Slack account should I answer as?" and lists them by workspace name: click **Use this account** on yours. Accounts in workspaces with the same name also show their Workspace ID and Member ID, so you can tell them apart. The Workspace ID is the part after `app.slack.com/client/` in the browser's address; your Member ID is under your profile picture › Profile › ⋮ › Copy member ID.
+
+<figure class="shot"><img class="shot__image" src="/captures/v2-first-run-slack-accounts.png" alt="The Slack step asking which account to answer as, with two Acme workspaces told apart by their IDs and a Use this account button on each." width="2200" height="1092" loading="lazy" decoding="async"><figcaption class="shot__caption">The Slack step when the extension sees several accounts. Both are named Acme, so their IDs tell them apart.</figcaption></figure>
 
 Misha answers as one Slack account. Messages to any other account the browser is signed in to are not answered.
 
@@ -67,13 +76,19 @@ The last step asks "Want a project for one team or area?" It is optional. A proj
 
 To create one, give it a name such as Shop and add what you know now under **Channels**, **People** and **Folders**. Click **Create Shop and start**, with the name you typed. To go without one, click **Skip and start**. Either button finishes setup, and you can add projects any time in Settings.
 
-The step also states the starting settings. Unless you changed them in this step, Misha asks before it posts, reacts, sends a file or starts work, puts the `:misha:` marker on its messages, lets only you start work, and answers your DMs and mentions without watching extra channels. [Make it yours](/use/make-it-yours) changes these in Settings. The Slack account you chose stays as chosen.
+The step also states the starting settings. Misha asks before posting, reacting, sending a file or starting work. Its messages carry `:misha:`. Unless you changed the channel or people switches here, only you can start work and Misha doesn't watch extra channels. [Make it yours](/use/make-it-yours) changes these in Settings. The Slack account you chose stays as chosen.
+
+<figure class="shot"><img class="shot__image" src="/captures/v2-first-run-project.png" alt="The Project step with the name Shop, two channels, two people and two folders, and the buttons Create Shop and start and Skip and start." width="2200" height="3774" loading="lazy" decoding="async"><figcaption class="shot__caption">The Project step with a made-up Shop draft. The switches for answering without a mention and for starting work are off.</figcaption></figure>
 
 ### The Settings welcome {#welcome}
 
 After setup, Settings opens once with the banner "Setup is done: your configuration is ready." **Go to Home** opens Home; **Stay and explore** keeps you on Settings. The banner stays until you dismiss it or move to another page in Misha, and then it doesn't return.
 
+<figure class="shot"><img class="shot__image" src="/captures/v2-settings-welcome.png" alt="Settings right after setup, with the banner Setup is done and the buttons Go to Home and Stay and explore." width="2200" height="1864" loading="lazy" decoding="async"><figcaption class="shot__caption">Settings right after setup, with the one-time banner.</figcaption></figure>
+
 Settings has three tiles that apply to every project (**Your AI**, **Approval and voice** and **This Mac**), then one tile per project, General included, and **New project**.
+
+<figure class="shot"><img class="shot__image" src="/captures/v2-settings.png" alt="Settings later on, with the tiles Your AI, Approval and voice and This Mac, and the projects General, Shop and Mobile." width="2200" height="1532" loading="lazy" decoding="async"><figcaption class="shot__caption">A later example of Settings, with more projects and different settings than right after setup.</figcaption></figure>
 
 ## Your first request {#first-reply}
 
@@ -103,7 +118,7 @@ Misha doesn't read or convert 0.1's settings or data, so you set up again from t
 2. The box **Keep Misha's database** starts unticked, so the uninstall deletes 0.1's database. Tick it only if you want the file kept; this version doesn't import it.
 3. Read the final list of what stayed. 0.1 leaves what you changed after it added it, such as edited files in Claude Code and OpenCode.
 
-The uninstall also removes the browser helper. Other programs that use it can't reach Slack through the extension until Misha starts and installs it again.
+If 0.1 removes the shared browser helper, other programs that use it lose their Slack connection until Misha installs the helper again.
 
 What 0.1 had is gone: invite keys, automatic updates, the bundled connectors and Extensions page, and the **Uninstall Misha…** command. Misha adds nothing to Claude Code or OpenCode, and your workers use the MCP servers you already have. Two Mishas can't both hear Slack on one Mac, so run only one.
 

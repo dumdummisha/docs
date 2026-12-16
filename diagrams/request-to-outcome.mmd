@@ -1,41 +1,37 @@
-%%{init: {"flowchart": {"rankSpacing": 28, "nodeSpacing": 18, "padding": 6}}}%%
-flowchart LR
-  accTitle: A request and its possible outcomes
-  accDescr: A Slack message reaches the clone, which judges it. While Require my approval is on, its reply and any work it would start wait on Home for your OK, and a declined one sends and starts nothing. The clone judges the message as a refused request, a question, your own change to a service, research or work. A refusal ends with what the person's side needs. A question ends with an answer, or goes to you when the asker may not ask for work. Your own change is made, and anyone else's changes nothing. Research ends with an answer or a blocked report, and a confirmed problem goes on as work. Work goes to a worker per independent part and ends with an open pull request, a merge where workers may merge, or a result in the thread, and it can wait on something missing, stop, be blocked by a sign-in or access, or ask you one short question. The numbered list under the diagram describes every path.
+%%{init: {"flowchart": {"rankSpacing": 30, "nodeSpacing": 20, "padding": 6}}}%%
+flowchart TD
+  accTitle: How a request ends
+  accDescr: A Slack message reaches the clone, which reads and then acts through Misha's gate. The clone replies when it can help or was explicitly summoned; when it can't help and wasn't summoned, it sends no reply. Answering is a post: a reply, reaction, edit, file or brief to you. A worker start is refused unless every person the turn answers is you or has Can start work. While Require my approval is on, a post or a worker start waits as a card on Home, and you approve or decline it. Declining sends or starts nothing. With approval off, it goes ahead at once. A worker that starts runs in the background. A pause makes Misha try to stop it, and no report goes back. When it ends completed, failed or stopped, Misha checks that every person who asked may still hear from the project, and if not the report ends unanswered. Otherwise the report returns to the same place as a new turn, where the clone replies through the gate, starts the next worker, or, if it can't help and wasn't summoned, sends no reply. The numbered list under the diagram describes each path.
 
-  msg["1. A Slack message"]:::start
-  judge["2. The clone judges it"]:::start
+  msg["1. A Slack message reaches the clone"]:::start
+  turn["2. The clone reads, then acts through the gate"]:::start
 
-  msg --> judge
+  msg --> turn
 
-  judge -->|"Require my approval on"| held["Waits on Home for your OK"]:::conditional
-  held -->|"declined"| declined["Nothing goes out or starts"]:::stop
+  turn -->|"it can help, or was summoned"| post["3. A reply, reaction, edit, file or brief"]:::path
+  turn -->|"it can't help"| silent["No reply: it can't help and wasn't summoned"]:::result
+  turn -->|"work"| ask{"4. Is every asker you or a person with Can start work?"}:::decision
 
-  judge --> refused["3. Staging, production, a release, or others' work without approval"]:::path
-  judge --> question["4. A question"]:::path
-  judge --> own["5. Your own change to a service"]:::path
-  judge --> research["6. Research"]:::path
-  judge --> work["7. Work, a worker per independent part"]:::path
+  ask -->|"no"| refused["Refused: nothing starts"]:::stop
+  ask -->|"yes"| start["Start work, with the merge rule added to its brief"]:::path
 
-  refused --> said["Refused, or what their side needs"]:::stop
+  post --> approval{"5. Require my approval on?"}:::decision
+  start --> approval
 
-  question --> answer["A marked answer"]:::result
-  question --> passed["The rest goes to you"]:::decision
+  approval -->|"on"| card["A card waits on Home"]:::wait
+  card -->|"you decline"| declined["Nothing goes out or starts"]:::stop
+  card -->|"you approve"| go["It goes ahead"]:::result
+  approval -->|"off"| go
 
-  own --> changed["Made, and said what changed"]:::result
-  own -->|"someone else"| unchanged["Nothing changes, passed to you"]:::stop
+  go -->|"a post"| sent["Posted where the turn answers, a brief in your self-DM"]:::result
+  go -->|"a worker"| runs["6. The worker runs in the background"]:::path
 
-  research --> report["An answer, with sources"]:::result
-  research --> blocked["Blocked: a sign-in or access"]:::stop
-  research -->|"confirmed"| goes["Goes on as work (7)"]:::conditional
-
-  work --> pr["An open pull request"]:::result
-  work --> merged["Merged, where workers may merge"]:::conditional
-  work --> done["A result in the thread"]:::result
-  work --> waits["A step waits, the rest goes on"]:::wait
-  work --> stops["Stopped, or failed twice"]:::stop
-  work --> blockedwork["Blocked: a sign-in"]:::stop
-  work --> ask["One short question to you"]:::decision
+  runs -->|"you pause"| stopped["Misha tries to stop it: no report goes back"]:::stop
+  runs -->|"it ends"| ended["Completed, failed or stopped"]:::path
+  ended --> hear{"7. May every asker still hear from the project?"}:::decision
+  hear -->|"no"| unanswered["Ends unanswered"]:::stop
+  hear -->|"yes"| report["8. Its report returns as a new turn in the same place"]:::path
+  report -->|"the clone checks it and acts again"| turn
 
   classDef start fill:#ffcf4a,stroke:#1f1b16,stroke-width:1.5px,color:#1f1b16,font-weight:bold
   classDef path fill:#fff7da,stroke:#1f1b16,stroke-width:1.5px,color:#1f1b16,font-weight:bold
@@ -43,4 +39,3 @@ flowchart LR
   classDef wait fill:#ffdcc0,stroke:#8a3d00,stroke-width:1.5px,color:#1f1b16
   classDef stop fill:#fbd5ce,stroke:#a82a1a,stroke-width:1.5px,color:#1f1b16
   classDef decision fill:#ffeeb0,stroke:#1f1b16,stroke-width:1.5px,color:#1f1b16
-  classDef conditional fill:#ffffff,stroke:#1f1b16,stroke-width:1.5px,stroke-dasharray:6 4,color:#1f1b16

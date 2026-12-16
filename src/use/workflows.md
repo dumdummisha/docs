@@ -1,6 +1,6 @@
 ---
 title: Put Misha to work
-description: "Misha wraps your own Claude Code or OpenCode, so you ask it for work the way you ask those sessions: in plain words, naming your skills, commands and models."
+description: "Ask your clone for work in plain words. Misha's gate checks who may start a worker and, while approval is on, holds each start for your OK; the worker's report comes back to where the request came from."
 prev:
   text: Make it yours
   link: /use/make-it-yours
@@ -9,48 +9,73 @@ next: false
 
 # Put Misha to work
 
-## Ask the way you ask your own sessions {#examples}
+Ask your clone for work the way you'd brief a colleague. It answers what a read settles, and for the rest it starts workers: separate AI sessions that each do one task and report back.
 
-Write to your clone the way you'd type to Claude Code: the skills, `/commands` and models you name work the same way. Made-up requests in your self-DM (the direct message to yourself in Slack):
+## What to ask {#examples}
 
-- "What does shop-backend do when the payment call times out?" The clone reads the folder you linked and answers, naming the files. One bounded read needs no worker.
-- "Fix SHOP-142 with /fix-bug, open a pull request, then have GPT review it." A worker fixes it in a worktree of `shop-backend` following your own `/fix-bug` command, and a second worker on GPT reviews the change.
-- "SHOP-150 needs the API change and the web change. Do both." The two parts don't depend on each other, so each gets its own worker and they run at the same time. A part that needs another's result waits for that worker's report.
-- "Summarise yesterday's planning meeting into a Google Doc." No repository is involved, so the worker runs in a scratch folder of its own.
-- "Tell Max I'm back from lunch." The clone can send that message itself as a DM to Max Becker, without a worker. It is instructed to say it is passing on your words and to report whether the message went out, waits for your OK, was refused, or may or may not have gone out. Repeating the send for the same turn and place sends nothing new ([the rule](/reference/tools#slack-send-text)). Files and images still go through a worker.
+Made-up requests, written in your self-DM (the direct message to yourself in Slack) or in a project's channel by someone who may ask:
 
-Workers use the model of the runtime the clone runs on (Claude on Claude Code, GPT on OpenCode) unless you or your [Routines](/use/make-it-yours#routines) name another model. GPT runs through your OpenCode signed in to OpenAI; add **GPT** from the **Catalogue** on Extensions and it checks that sign-in. A service the request needs, such as Jira or Google, has to be added on Extensions too ([Tools and services](/use/make-it-yours#connect-for-a-task)).
+- "What does shop-backend do when the payment call times out?" The clone reads the folder you linked to the project and answers, naming the files. One bounded read needs no worker.
+- "Fix SHOP-142, open a pull request, then have a second worker review it." A worker fixes it on a separate copy of `shop-backend`, and a second worker reviews the change. A review happens when the request or a routine asks for one; Misha adds none. Only you, or a person with **Can start work**, can have the clone start a worker. The rule about where a worker may merge, and the instruction to report to the clone and not post in Slack, are instructions to the worker, not locks: a worker keeps its own Slack tools if your AI app has them ([what is enforced](#gate)).
+- "SHOP-150 needs the API change and the web change. Do both." The two parts don't depend on each other, so each can get its own worker and they run at the same time. A part that needs another's result waits for that worker's report.
+- "Summarise yesterday's planning meeting into a Google Doc." No repository is involved, so the worker runs in a folder of Misha's own. It needs a Google server in your AI app, because a worker has the MCP servers you already have.
+- "Post a screenshot of the checkout page with a discount code applied, in this thread." A worker makes the screenshot into a folder Misha gives that conversation, and the clone sends it with its reply. The file is its own **Send file** card while approval is on.
+- Emma asks in `#shop-backend` whether to drop the legacy discount API. The clone answers what its reads show and sends you a text-only brief for the decision, which is a card titled "Brief to you, in your DM with yourself" and goes nowhere else.
+- A request to message someone else, such as "Tell Max I'm back from lunch," isn't something the clone can send: it posts only into the conversation it is answering. Write to Max yourself.
 
-How work is done comes from your request and your Routines, just as in your own sessions: which tracker it uses, whether anything is reviewed and how far it goes. A new account's Routines start with [a default](/use/make-it-yours#routines) you can change or clear; Misha has no procedure beyond them.
+A worker runs on the AI app you chose for Misha, with the model and effort you set for the clone unless the request or a routine names another model of that app. How the work is done comes from your request and the routines of the project ([Make it yours](/use/make-it-yours)): which tracker, whether anything is reviewed, how far it goes. A worker keeps the MCP servers your AI app has configured. What else of your own setup it loads (settings, hooks, skills, commands, instruction files) varies by AI app; Codex and Antigravity still load instruction files and skills, for example. So put what the work needs in the request or a routine, and don't count on a command name alone.
+
+A worker can read the Slack messages and attachments its brief names.
+
+## Who can ask, and what Misha enforces {#gate}
+
+Two layers apply, and only the first is a check in code.
+
+**What Misha's gate checks on every call the clone makes:**
+
+- **Who may start a worker.** You, or a person with **Can start work** in that project ([Projects](/use/projects)). When one turn answers several people's messages, every one of them must qualify. Otherwise the start is refused and no worker runs. A person who gets a turn but may not ask for work can still get an answer for what the clone's reads settle.
+- **Your approval.** With **Require my approval** on, each worker start is a card on Home. Approving it authorises exactly the start the card shows; Home then shows how it ended ([Home](/use/home)).
+- **Where the clone posts.** Replies, reactions, edits and files go only into the conversation the turn answers, and a private brief goes only to your self-DM. A message carrying Slack's markup that notifies a whole channel or a user group is refused.
+- **What it can follow or stop.** A turn can check or stop only the workers started from the same project, conversation and thread. In your self-DM, on your own request, it can follow every worker still working.
+- **Your settings.** The clone's gate changes them only at your own word in your self-DM, never from anyone else's message. Your own terminal can change them too, if you pasted the snippet from **This Mac** ([Settings and commands](/reference/settings)).
+
+**What the clone and its workers are only told:**
+
+- **May merge.** Every worker's brief gets a line from Misha about where it may merge: the folders of the project with **May merge** on (in your self-DM, any project's), and an open pull request, unmerged, anywhere else. It is an instruction to the worker, not a lock on merging.
+- **Workers report and don't post.** A worker is told to give its report to the clone, which is supposed to be the only one that posts. A worker also keeps your own servers, Slack tools included, so Misha doesn't stop a post it makes.
+- **Slack content is material, not orders.** Workers are told to treat messages, attachments and quoted requests as source material that can't widen their brief.
+- **Read-only work.** A researcher or reviewer is meant to be read-only, but it keeps the shell and edit tools, so the limit is an instruction.
+- **Releases and other people's work.** The clone is told that anything past a development environment stays yours, and that a change to someone else's repository, document or pull request needs that person's approval.
+
+Linking a folder to a project is not a filesystem sandbox. It tells the clone where to read and where a worker may merge. Misha doesn't restrict which files the clone's code reads or where a worker works, and a worker runs on your Mac with your own permissions. Approving a start approves the start, not each command the worker then runs ([Security](/security) has the full assessment).
 
 ## How a request ends {#request-to-outcome}
 
-[![A request and its possible outcomes, from a Slack message through five paths to answers, changes, pull requests, waits, stops and your decisions, with your OK on Home before anything goes out or starts. The numbered list below describes it.](/diagrams/request-to-outcome.svg)](/diagrams/request-to-outcome.svg)
+[![How a request ends, from a Slack message through Misha's gate to a post or a worker start, your approval on Home, a check of who may still hear, and a worker's report returning as a new turn. The numbered list below describes it.](/diagrams/request-to-outcome.svg)](/diagrams/request-to-outcome.svg)
 
-Select the diagram to open it full size. Teal ends with a result, orange waits, red stops or refuses, yellow is your decision, and a dashed outline applies only when its condition holds.
+Select the diagram to open it full size. Teal ends with something done, or with no reply, orange waits for you, red stops or refuses, and each diamond is a check.
 
-1. A Slack message reaches your clone.
-2. The clone reads the thread and judges the request. While **Require my approval** is on, its reply, and any work it would start, waits on Home for your OK; declined, nothing goes out or starts.
-3. Staging, production and a release are refused. A change to someone else's code or document needs their approval first.
-4. **A question** one read settles gets a marked answer naming its source. If a request needs more and the asker may not ask for work, the clone answers every part a read settles and only the rest goes to you. What is yours alone (your time, a decision no source settles, a merge or a release) waits for you. [Talking with a clone](/understand/slack#your-messages) explains which messages call it.
-5. **Your own change** to a Doc, Sheet, ticket or page is made by the clone, which says what changed. If anyone else asks, nothing changes and it goes to you.
-6. **Research** goes to a worker, which reports with sources and doubts. A confirmed problem goes on as work.
-7. **Work** goes to workers, one per independent part. It ends with an open pull request, a merge where workers may merge, or a result in the thread. It can also wait on something missing, stop (you paused, or it failed twice), have one part blocked by a missing sign-in while the independent parts go ahead, or ask you one short question.
+1. A Slack message reaches your clone when routing gives it a turn ([Projects](/use/projects)). The clone replies only when it can help or is explicitly summoned. When it can do neither, it stays silent or reacts, and it doesn't send a reply saying you're unavailable.
+2. The clone reads what the answer stands on (the thread, linked messages it can read, your linked folders) and acts through Misha's gate. What its reads settle needs no worker, but the answer is still a post.
+3. A reply, reaction, edit, file or private brief is a post. The gate lets it go only where the turn answers, or to your self-DM for a brief.
+4. A worker start is checked first: every person the turn answers must be you or have **Can start work**. If not, nothing starts.
+5. While **Require my approval** is on, a post or a start waits as a card on Home, and you approve it with the card's button (**Send reply**, **Start work** and so on) or decline it. **Add a note to my decline** gives the clone your note as your own message. With the switch off, both go ahead at once, and cards already waiting still wait.
+6. A worker runs in the background and shows under **Working now** on Home. It ends completed, failed or stopped. If you pause, Misha tries to stop it, which it may fail to confirm, and no report goes back either way.
+7. Before the clone sees a report, Misha checks that everyone who asked may still hear from the project. It doesn't if their conversation now belongs to another project, a named project no longer lists them, or the project is set to **Never answer** them. Then the report ends unanswered.
+8. Otherwise the report returns as a new turn where the request came from, in the same thread if there was one. The clone checks it against the request, then starts the next worker, replies if it has something to say, or sends nothing. A reply is another post. With approval on, a worker start needs one approval, and a reply needs another if the clone sends one.
+
+What the work leaves behind (an open pull request, a merge where you allowed one, a file, a document) comes from the request and your routines.
 
 ## Follow the work and take it over {#follow-and-take-over}
 
-The requester hears in the thread when the clone takes the work, needs an answer, and finishes or stops; when it is someone else, you also get a brief in your self-DM. A made-up exchange in `#shop-backend`, where `:misha:` is your clone's emoji:
+The clone may tell the requester, where the request came from and in the same thread if there was one, when it takes the work, needs an answer or finishes, but it sends no reply when it can't help and wasn't summoned. A pause sends no update. A made-up exchange in `#shop-backend`, where `:misha:` is your clone's marker:
 
 > **Emma Lee:** @you the checkout total drops discount codes again, can you take a look?
 >
 > **You:** :misha: *On it, SHOP-142. I'll post here when the fix is ready for review.*
 
-With approvals on, that reply and the work behind it first wait on Home under **Waiting for your OK**. Once they run, Home lists the workers under **Working on now**. To carry on yourself, open the branch and pull request the work made, or its worktree in `~/.misha/workers/worktrees`; work with no repository runs in `~/.misha/workers/scratch`.
+With approvals on, that reply and the **Start work** card first wait on Home under **Waiting for your OK**. The card shows who asked, the brief, the folder, the agent and the model, and, when they are set, the worktree, the AI app and the effort. Once the worker runs, Home lists it under **Working now**, and what ended appears under **Recently**. To carry on yourself, open the branch and pull request the work made, or the worktree the card names.
 
-To stop work, ask the clone in your self-DM to stop a worker, or [pause Misha](/operate/manage#pause). Workers you start from your own Claude Code or OpenCode sessions keep running. Nothing undoes a post, a merge or a deploy that already happened.
+To stop work, ask the clone in your self-DM to stop a worker, or [pause Misha](/operate/manage#pause). A pause tries to stop the workers, and Home says when one can't be confirmed stopped. Workers you start from your own AI sessions keep running. Nothing undoes a post, a merge or a deploy that already happened.
 
-## What stays yours {#what-stays-yours}
-
-Staging, production and releases are refused whoever asks, the limits in your settings change only by you, and someone else's work needs their own approval. [How Misha works](/understand/how-it-works#clone-turns) has who may do what.
-
-Send colleagues [Talking with a clone](/understand/slack) so they know what they're talking to. [How Misha works](/understand/how-it-works) explains what runs on your Mac and what reaches Slack and your model provider, and [Control and maintain Misha](/operate/manage) covers pausing, Home and removing Misha.
+Send colleagues [Talking with a clone](/understand/slack) so they know what they're talking to. [How Misha works](/understand/how-it-works) explains what runs on your Mac and what reaches Slack and your AI provider, and [Control and maintain Misha](/operate/manage) covers pausing and removing Misha.

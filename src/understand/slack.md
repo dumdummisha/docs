@@ -50,7 +50,7 @@ If you're a colleague writing in a named project's channel, you must be on that 
 
 Misha never catches up. A message sent while Misha is paused or not running isn't answered when it comes back.
 
-Whatever reaches the clone, it may reply, react, do both or do nothing. While Leo has **Require my approval** off, Misha puts a looking reaction (`:misha-looking:`, or `:eyes:` if the workspace lacks that emoji) on each message the clone handles and removes it afterwards, including when the clone ends up saying nothing. While approval is on, which is how a new setup starts, Misha adds no such reaction, so you can't tell from one that the clone has seen your message. Reactions the clone chooses to leave are separate.
+Whatever reaches the clone, it may reply, react, do both or do nothing. While Leo has **Require my approval** off, Misha tries to put a looking reaction (`:misha-looking:`, or `:eyes:` if the workspace lacks that emoji) on each message the clone handles and to remove it afterwards, and Slack can refuse either, so one may be missing or stay. It tries this even when the clone ends up saying nothing. While approval is on, which is how a new setup starts, Misha adds no such reaction, so you can't tell from one that the clone has seen your message. Reactions the clone chooses to leave are separate.
 
 ## When it answers {#when-it-answers}
 
@@ -88,7 +88,7 @@ No Slack command changes Leo's settings, so what the clone does for you is Leo's
 - Ask Leo to pause the clone altogether.
 - Say in the conversation that you want Leo and not the clone. It is told to give nothing more to someone who asks for the real person, and to react instead of replying when someone keeps trying what it already refused.
 
-Ignoring you means fewer answers, not less collection. It stops your message from starting a turn, but Misha's Slack tab still receives your messages, and the clone can read a new one of yours as context when it reads a thread to answer someone else. History, earlier posts and what already went to a provider stay.
+Ignoring you means fewer answers, not less collection. With **Never answer**, your message starts no turn; with the icon-only setting, a message that contains Leo's icon still can. Either way Misha's Slack tab still receives your messages, and the clone can read a new one of yours as context when it reads a thread to answer someone else. History, earlier posts and what already went to a provider stay.
 
 ## If something is wrong {#if-something-is-wrong}
 

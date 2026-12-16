@@ -1,6 +1,6 @@
 flowchart TB
   accTitle: What runs where
-  accDescr: Slack talks to your signed-in Slack tab in Chrome or Brave, where the Misha Browser extension hears new messages and makes the calls Misha asks for. The extension reaches the Misha app on your Mac through a small helper, the native host, over a socket only you can open. The app routes messages, keeps your settings and records, and gives each message to the clone, a session of your own AI app. Every call the clone makes goes through the app's gate, which checks it and, while approval is on, holds it on Home. The clone can start workers, which are separate sessions of your AI app, when you or a person you allow ask for work. Outside your Mac, the clone and the workers talk to your model provider, and the workers also reach your own accounts and servers, such as GitHub.
+  accDescr: Slack talks to your signed-in Slack tab in Chrome or Brave, where the Misha Browser extension hears new messages and makes the calls Misha asks for. The extension reaches the Misha app on your Mac through a small helper, the native host, over a socket only you can open. The app routes messages, keeps your settings and records, and gives each message to the clone, a session of your own AI app. The clone's calls to Misha's tools go through the app's gate, which checks each one and, while approval is on, holds Slack writes and worker starts on Home. The clone can start workers, which are separate sessions of your AI app, when you or a person you allow ask for work. Outside your Mac, the clone and the workers talk to your model provider, and the workers also reach your own accounts and servers, such as GitHub.
 
   slack["Slack"]
 
@@ -23,7 +23,7 @@ flowchart TB
   tab <-->|"native messaging"| host
   host <-->|"a socket only you can open"| app
   app -->|"new messages"| clone
-  clone -->|"every call goes through the gate"| app
+  clone -->|"calls to Misha's tools go through the gate"| app
   app -.->|"work you allow"| workers
   clone <--> provider
   workers <-.-> provider

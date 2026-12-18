@@ -23,6 +23,8 @@ const SIDEBAR: DefaultTheme.SidebarItem[] = [
   {
     text: 'Use Misha',
     items: [
+      { text: 'Home', link: '/use/home' },
+      { text: 'Projects', link: '/use/projects' },
       { text: 'Make it yours', link: '/use/make-it-yours' },
       { text: 'Put Misha to work', link: '/use/workflows' },
       { text: 'How Misha works', link: '/understand/how-it-works' },
@@ -42,11 +44,11 @@ const SIDEBAR: DefaultTheme.SidebarItem[] = [
   {
     text: 'Reference',
     items: [
-      { text: 'Settings and commands', link: '/reference/settings' },
-      { text: 'MCP tools', link: '/reference/tools' },
+      { text: 'Settings', link: '/reference/settings' },
       { text: 'Terms of use', link: '/terms' },
       { text: 'Browser permissions', link: '/reference/permissions' },
-      { text: 'Privacy and security', link: '/privacy' },
+      { text: 'Privacy', link: '/privacy' },
+      { text: 'Security', link: '/security' },
     ],
   },
   // The sidebar is the site's only navigation, so the repository link closes it.
@@ -64,14 +66,14 @@ const readmeFirstLine = (readme: string): string => {
 }
 
 // The landing page, the canonical privacy policy and terms of use, the browser extension's source and where
-// availability is published, with the desktop app version and day the pages describe.
+// availability is published, with the day the pages describe the desktop app.
 const FOOTER_MESSAGE = [
   `<a href="${LANDING_URL}">Dumdum Misha</a>`,
   '<a href="/privacy">Privacy</a>',
   '<a href="/terms">Terms</a>',
   `<a href="${BROWSER_REPOSITORY_URL}">Browser extension source</a>`,
   `<a href="${DOWNLOADS_REPOSITORY_URL}">Downloads and availability</a>`,
-  'Describes the desktop app 0.1.2 as of 2026-12-01',
+  'Describes the desktop app as of 2026-12-16',
 ].join(' · ')
 
 const description = readmeFirstLine(await readFile(new URL('../README.md', import.meta.url), 'utf8'))

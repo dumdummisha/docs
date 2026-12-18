@@ -11,7 +11,7 @@ Everything here is public. Examples use made-up people only (Leo Novak, the owne
 Screenshots are PNG files in `src/public/captures/`. A screenshot goes into a page as a figure, so it gets the site's screenshot styling, its size and lazy loading:
 
 ```html
-<figure class="shot"><img class="shot__image" src="/captures/home.png" alt="What the screenshot shows" width="2200" height="2214" loading="lazy" decoding="async"><figcaption class="shot__caption">The caption under it.</figcaption></figure>
+<figure class="shot"><img class="shot__image" src="/captures/v2-home.png" alt="What the screenshot shows" width="2200" height="3296" loading="lazy" decoding="async"><figcaption class="shot__caption">The caption under it.</figcaption></figure>
 ```
 
 Give `width` and `height` the PNG's pixel size, so the page doesn't move while the image loads.

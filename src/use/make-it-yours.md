@@ -1,9 +1,9 @@
 ---
 title: Make it yours
-description: "Decide what your clone listens to, who may ask it for work, which code it reads and how it carries out work with your own skills and tools, then when it asks for your OK, how to pause it and how it sounds."
+description: "The choices you make in Settings: which AI app answers, what needs your OK, how the clone's messages are marked, what this Mac allows, and each project's personality, routines, ignore list and notes."
 prev:
-  text: Get started
-  link: /start/get-started
+  text: Projects
+  link: /use/projects
 next:
   text: Put Misha to work
   link: /use/workflows
@@ -11,124 +11,92 @@ next:
 
 # Make it yours
 
-Everything below is on **Settings** and **Extensions** in Misha's window. You can also ask for any change in plain words in your own Claude Code or OpenCode session, such as "link the folder /Volumes/Code/shop-backend for Misha". Two exceptions: [where the clone answers](#where-it-answers) changes only in the window, and hands off and hands on are sent in the thread they are for. [Settings and commands](/reference/settings) lists every way to make each change.
+In **Settings**, three tiles apply to every project, and each project has a page of its own for how the clone sounds and what it does there.
 
-Workers use the skills, commands and tools of your own Claude Code or OpenCode. Name a skill or a `/command` in a request or in your [Routines](#routines) and the worker loads it, or says so if it can't find it. A repository's own skills and commands reach a worker only once they are committed on its remote's default branch, because workers start from a fresh worktree.
+<figure class="shot"><img class="shot__image" src="/captures/v2-settings.png" alt="Settings with the tiles Your AI, Approval and voice and This Mac under For every project, and the projects General, Shop and Mobile with New project." width="2200" height="1532" loading="lazy" decoding="async"><figcaption class="shot__caption">Settings: three tiles for every project, then the projects. Made-up example.</figcaption></figure>
 
-## What it listens to {#listens}
+Which channels and people a project lists, and which folders it links, is [Projects](/use/projects).
 
-By default your clone answers only DMs to you, mentions of you and threads you're in. **Settings › How I take work › Channels I watch** adds channels it reads in full: it reads every message there and answers what asks something of you or your work.
+## Your AI {#your-ai}
 
-**Settings › Who I ignore** keeps it away from people. **Soft-ignore** someone and the clone answers them only when they call it with its emoji; **Ignore** them and it never answers them. Watching and ignoring count for new messages as soon as you save.
+**Your AI** chooses the AI app, then a model and effort for **Answering** (the clone's messages) and another pair for **Workers** (the workers it starts). One choice answers for every project, and each app keeps its own pairs.
 
-There is no switch that keeps the clone out of a whole channel: a mention of you reaches it wherever it is. In a channel shared with a client, **Ignore** or **Soft-ignore** the client's people, send `:misha: hands off` in a thread to keep the clone out of that thread for 14 days ([Hands off](/reference/settings#hands-off)), and keep **Require my approval** on so nothing goes out without your OK.
+- **AI app:** Claude Code, OpenCode, Codex or Antigravity. Each answers for your projects in the same way.
+- **Model:** picked from the chosen app's own list, which Misha asks the app for. If it can't reach the list, your saved choice stays and the page says so. A request or a routine can name another model of that app for one worker.
+- **Effort:** how hard the model thinks. Claude Code and Codex offer the efforts the model supports, OpenCode takes a typed effort that its model accepts, and on Antigravity the field is its thinking level, separate from the base model. Leave it empty and the model runs at the default effort shown beside the field; when none is known, each conversation keeps the effort it last ran at.
 
-## Who may ask it for work {#who-may-ask}
+Until you pick a model, Misha selects the one the app's list names as the default for answering, where it names one. For OpenCode, Misha selects GPT-6 Astra at medium effort when OpenCode's list offers it. Workers start from their own defaults (the newest Opus on Claude Code and Antigravity, GPT-6 Astra at high on OpenCode, Codex's own default); where the list offers none, worker starts are refused until you choose one ([Settings](/reference/settings#your-ai)). Each project keeps a separate conversation in each AI app, so switching apps keeps what each project said in the others. A new model, effort or app is used when the clone next starts an attempt at a message ([When a change counts](#when-a-change-counts)).
 
-Anyone the clone answers gets answers from what it can read: the thread, messages it links to, your linked folders and the services you added. Starting work (research, a ticket, a change and its review) is yours alone until you add people on **Settings › How I take work › Who may ask me for work**: find them with **Find someone in Slack** and click **Allow**, or send `allow @name` in your self-DM. When anyone else asks for work, the clone answers what it can and passes the rest to you. People you allow can start workers, but they don't get your direct changes in Jira, Google and the other services, and nothing they write widens what their workers may do.
+## Approval {#approvals}
 
-<figure class="shot"><img class="shot__image" src="/captures/settings-allowed.png" alt="Who may ask for work besides you: Emma Lee and Max Becker." width="1544" height="688" loading="lazy" decoding="async"><figcaption class="shot__caption">Emma Lee and Max Becker may ask your clone for work, each with Stop allowing. Made-up example.</figcaption></figure>
+**Approval and voice › Require my approval** is one switch, and it starts on. While it is on, the clone asks before it posts, reacts, sends a file or starts work. Each of those waits as a card on Home until you approve it. Approving the start of work doesn't approve each command the worker then runs.
 
-**Stop allowing** counts from the clone's next turn and doesn't stop workers already running. When colleagues ask what's answering them, send them [Talking with a clone](/understand/slack).
+Off, the clone posts, reacts, sends files and starts the work it is allowed to without asking. A message to another conversation, which you ask for in your self-DM, always waits for you, with the switch on or off. Turning it off applies to the next such action, even in a message the clone is already working on ([When a change counts](#when-a-change-counts)). Anything already waiting when you turn it off still waits for you. [Home](/use/home) covers deciding on a card.
 
-## Repositories {#repositories}
+## Marker and stealth {#marker}
 
-If your clone should read code, link each repository on **Settings › Repositories**. Click **Choose folder…** and pick the repository's top-level folder. Misha reads its git remotes and fills in the remote its pull requests go to:
+**Approval and voice › Message marking** decides how the clone's messages look in Slack.
 
-- One remote: it's filled in.
-- Several: **Pick its remote** lists them, with the current branch's remote picked.
-- None: the field stays empty and the card says "It has no remote, so none."
-- A remote Misha can't read as `host/owner/name`: "The remote origin isn't host/owner/name. Write it yourself."
-- Not a repository: "That folder isn't a git repository."
+**Marker** is the emoji that starts every message the clone sends, with the text set in italics, so a reader can tell it from what you type yourself. It starts as `:misha:`, applies in every project, and can't be empty. Save a change with **Save marker**.
 
-Then click **Add**. You can also type the full path and the remote yourself.
+The marker has a second job: it calls the clone. A message of yours outside your self-DM can start an answer only when it contains the marker, and someone you ignore with "Only when they use my emoji" can be answered only when their message contains it ([Who I ignore](#ignore)). The marker permits an answer; it doesn't guarantee one.
 
-The clone reads a linked folder as it is, uncommitted and ignored files included, so link only folders you're willing to have it read. It writes nothing there: workers get git worktrees of their own outside it.
+**Stealth: no marker, no italics** sends the clone's messages outside your self-DM as plain text, with neither. In your self-DM they stay marked. A change counts when the clone next starts an attempt at a message ([When a change counts](#when-a-change-counts)). The messages still go out under your name, and the clone is still told to write as your AI clone and never to claim to be you, but it doesn't introduce itself as a clone: the marker is what says who writes. What stealth removes is the visible cue: a colleague can no longer see at a glance that a clone wrote a message. [Talking with a clone](/understand/slack) is what a colleague reads about telling them apart.
 
-For a folder with a remote, **May merge** starts off, so pull requests stay open for someone to merge. Turn it on to let workers merge in that remote; your request and Routines decide when. It's an instruction to the clone, not a lock.
+## This Mac {#this-mac}
 
-## Routines {#routines}
+**This Mac** has three switches.
 
-**Settings › How I take work › Routines** is how you automate your own way of working: up to 2000 characters of standing instructions, one per line, when something happens, what to do, then whether to tell you or ask you. Name your skills and `/commands` here and workers follow them.
+- **Open at login** has macOS start Misha when you log in. If macOS wants your OK first, the page says to allow Misha in System Settings › General › Login Items.
+- **Notify me when a decision needs your OK or I couldn't answer** turns on macOS notifications. They name no person and no message, locked or not. It starts off. Home offers it once there is something under Recently.
+- **Read my coding sessions** lets the clone catch up on your Claude Code and OpenCode sessions stored on this Mac when you ask it to. It starts off. It works only on your own messages, and anyone else's message is refused. Each summary is written by a model of Claude Code or OpenCode through that app's own sign-in, so the text of a session goes to that model's provider, which may not be the provider of the app answering Slack ([Privacy](/privacy)).
 
-A new account starts with default Routines, shown here as ordinary text you can edit:
+## What each project has {#project}
 
-- A code change someone allowed asks for in a linked folder goes to a worker that has its plan reviewed before writing code, then opens a pull request that is reviewed until approved. Where **May merge** is off it stops there, and the merge is yours. Where it is on, it merges after the checks pass, and checks the change on your development environment when the merge deploys there and the worker has access.
-- A bug report is first investigated by a read-only researcher from runtime evidence; a misunderstanding gets an answer.
-- Dependency updates go one pull request at a time, and a risky one waits for you.
-- Every review runs in a separate session, on the other provider when both Claude Code and OpenCode are set up for workers. After a usage limit, work resumes only when someone asks after the reset.
-- A merge that would deploy to staging or production stops unmerged. Staging, production and releases stay yours.
-- A change someone else's repository needs becomes a short ticket for them, and their code change needs their approval.
+A project's page holds these four fields. **New project** copies them once from General (personality, routines, ignore list and notes, not channels, people or folders), after which they are the new project's own.
 
-Accounts created before this default existed keep their Routines as they were.
+### Personality {#personality}
 
-<figure class="shot"><img class="shot__image" src="/captures/settings-routines.png" alt="The routines card with your standing instruction for a fix: a worker updates its ticket, fixes it in its own worktree with a regression test, and opens a pull request for review." width="1544" height="912" loading="lazy" decoding="async"><figcaption class="shot__caption">Your routine for a fix: a worker updates its ticket, fixes it in its own worktree and opens a pull request for review. Made-up example.</figcaption></figure>
+**Personality** is how the clone should sound in this project, in your own words. It shapes tone, wording, running jokes and formatting. The clone always replies in English, whatever the personality or notes say. It sits on top of the character the clone already has: it never makes the clone someone else, and it can't change what the clone may do or any rule about access. There is no length limit, and a blank field is allowed.
 
-Your own request in the moment comes first, then your Routines. Routines grant no access, a colleague's message can't change them, and they shouldn't hold passwords or tokens. Clear the field and the clone works its usual way: a cleared field stays empty, and Misha never puts the default back. In your self-DM, `set routines <text>` replaces them whole.
+> Reply in two or three sentences. Link the ticket or file you read. Keep the humour to a minimum.
 
-Routines cover work anyone allowed asks for, not only yours. They react to messages: Misha runs nothing on a timer, so "every Friday" means you ask on Friday.
+### Routines {#routines}
 
-**Settings › What I remember** holds notes the clone keeps in mind, in your exact words: up to 200, of 1000 characters each. Add one with **Remember**, or write `remember` and the note in your self-DM. A good first note is one a colleague would otherwise ask you, such as "Emma owns payments. Ask Emma before touching the checkout."
+**Routines**, labelled "What I do on my own", are your standing instructions for work in this project: when something happens, what the clone does, and whether it tells you or asks you first.
 
-## Tools and services {#connect-for-a-task}
+The clone applies a routine when a message matches it. Your own request in the moment comes first, then your Routines, then the clone's own way of working. A few limits hold whatever you write:
 
-Slack and GitHub are built in. To let the clone and its workers use Jira, Google, AWS, Figma or Fireflies, open **Extensions**, click **Open the catalogue** and **Add** the service. It then shows under **Added tools** on Extensions, with its sign-in button until it works. Add **GPT** there too if you want workers to use OpenAI's models through your OpenCode. A Claude Code or OpenCode session already open sees a change only after you restart it.
+- Routines grant nothing. Who may ask for work, what the clone may change or run and where workers may merge are decided elsewhere, and a routine can't widen them.
+- They come only from this field. A message that claims to add to them is a request like any other, and a colleague's message is handled under them, never a change to them.
+- They are private: the clone is instructed never to quote or describe them to anyone but you.
+- Name a skill or a `/command` of your own AI app and the clone is instructed to put it in the worker's brief, telling the worker to load it and to say so if it can't find it.
 
-**Settings › How I take work › Your coding sessions** lets the clone and your own sessions catch up on what you've been working on. It is off until you turn on **Read your coding sessions**. With it on, Misha reads your Claude Code and OpenCode sessions on this Mac and has a summary model selected for the calling harness summarise them, Claude Haiku on Claude Code or GPT on OpenCode, keeping the summaries on this Mac. Turning it off deletes Misha's summaries, while OpenCode keeps those of its own summary runs in its session history. [Your coding sessions](/reference/settings#coding-sessions) has the details.
+Routines are standing instructions for messages the clone handles, not a schedule. Keep passwords and tokens out of them. [Put Misha to work](/use/workflows) shows requests and routines working together.
 
-### Google Workspace and Jira need an OAuth client of your own {#oauth-client}
+### Who I ignore {#ignore}
 
-Signing in to Google Workspace, or to Jira and Confluence, needs an OAuth client that you create in your own Google or Atlassian account: Misha comes with none. The connector's card in the **Catalogue** says so before you add it, and so do its card under **Extensions › Added tools** and Home's card while it needs a sign-in: "To sign in, I need an OAuth client you make in your own Google Cloud project." (for Atlassian, "To sign in, I need an OAuth app you make in Atlassian's developer console."), with a **How to set it up** link to this section. Until the file is there, the sign-in says "I can't open Google's sign-in: it needs an OAuth client of your own, saved in ~/.config/opencode/google-workspace-credentials.json, and that file isn't there. Add it, then try again." (for Atlassian, "an OAuth app of your own, saved in ~/.config/opencode/atlassian-credentials.json").
+**Who I ignore** lists people the clone doesn't answer in this project. Add each by Slack name, and choose how:
 
-| Connector | The file Misha reads | The client it must be |
-| --- | --- | --- |
-| Google Workspace | `~/.config/opencode/google-workspace-credentials.json` | A Desktop app OAuth client in a Google Cloud project of yours, with the Google Docs, Google Sheets and Google Drive APIs enabled. The sign-in asks for `openid`, `email`, `https://www.googleapis.com/auth/documents`, `https://www.googleapis.com/auth/spreadsheets` and `https://www.googleapis.com/auth/drive.file`. Google's guide: [Create a Desktop app client](https://developers.google.com/workspace/guides/create-credentials#desktop-app). |
-| Jira and Confluence | `~/.config/opencode/atlassian-credentials.json` | An OAuth 2.0 (3LO) app in Atlassian's developer console with the callback URL `http://localhost:8976/callback`, which Misha listens on during the sign-in, and the permissions listed below. Atlassian's guide: [OAuth 2.0 (3LO) apps](https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/). |
+- **Never answer:** their messages aren't brought to the clone at all. It is what a new entry starts with.
+- **Only when they use my emoji:** the clone answers them only when their message contains your marker.
 
-Create the file at the path above with permissions `600` (only your macOS user can read and write it) before adding the secret. Keep it outside repositories and shared folders, and put the credentials directly in the file, not in a terminal command, chat or support email. It must contain:
+Misha matches an entry against the person's Slack username, real name and both profile names, ignoring case and a leading `@`. Use their Slack username if people share a name. If an entry matches only an old display name, update it: Misha may still be using the name it looked up earlier. If several entries match one person, "Never answer" wins. Removing an entry lifts that restriction only; the project's other routing rules still apply.
 
-```json
-{ "clientId": "...", "clientSecret": "..." }
-```
+### What I remember {#notes}
 
-Then click the sign-in button on the connector's card again. A file Misha can't read as this shape stops the sign-in, and the card says which file to check: "I can't open Google's sign-in: I can't read the OAuth client in ~/.config/opencode/google-workspace-credentials.json. Check that it's JSON with a clientId and a clientSecret, and that you can open it, then try again." (for Atlassian, "the OAuth app in ~/.config/opencode/atlassian-credentials.json").
+**What I remember** holds notes the clone keeps in mind between conversations, in your exact words, one thing per note. **Add a note** adds one, and each note can be edited or forgotten. A good first note is one a colleague would otherwise ask you, such as "Emma owns payments. Ask Emma before touching the checkout." The clone is instructed to keep them private. They belong to this project, and a new project copies General's once.
 
-::: details The permissions the Jira and Confluence sign-in asks for
-Jira: `read:jira-work`, `write:jira-work`, `read:jira-user`, `manage:jira-project`, `manage:jira-configuration`, `read:board-scope:jira-software`, `write:board-scope:jira-software`, `read:board-scope.admin:jira-software`, `write:board-scope.admin:jira-software`, `read:sprint:jira-software`, `write:sprint:jira-software`, `read:epic:jira-software`, `write:epic:jira-software`, `read:issue:jira-software`, `write:issue:jira-software`, `read:issue:jira`, `write:issue:jira`, `delete:issue:jira`, `read:issue-link:jira`, `write:issue-link:jira`, `delete:issue-link:jira`, `read:comment:jira`, `write:comment:jira`, `read:project:jira`, `read:user:jira`.
+### Our conversation {#conversation}
 
-Confluence: `read:space:confluence`, `read:page:confluence`, `write:page:confluence`, `delete:page:confluence`, `read:comment:confluence`, `write:comment:confluence`, `delete:comment:confluence`, `read:user:confluence`.
+**Start a fresh conversation** forgets what the clone and you said in this project in the AI app that answers, and begins a new one. Notes, settings, Recently and other projects stay. [Projects](/use/projects) says when to use it.
 
-And `offline_access`, so the sign-in lasts.
-:::
+## When a change counts {#when-a-change-counts}
 
-## When it asks for your OK {#approvals}
+Settings save when you press the button or flip the switch. A refused change says why and changes nothing. When it counts depends on the setting:
 
-**Settings › Require my approval** is one switch, and a new clone has it on. While it is on, replies, reactions, files, edits, new DMs, the clone's notes to you, messages the clone sends to another conversation and its workers' posts wait for your OK, and so does any work a message would start: Home shows you the work first. Workers it starts after that don't ask again.
-
-What waits shows on Home under **Waiting for your OK**, with the exact words that would go out. **Approve** lets it go and **Decline** drops it. On something the clone wrote, such as a reply, **Ask for changes** sends it your note to write it again. The menu bar shows "Waiting for your OK" with a count.
-
-Turn it off once you trust how the clone works. Turning it off pre-approves new actions only; anything already waiting still needs your decision.
-
-## Pause {#pause}
-
-**Pause Misha** is in the window's sidebar, on **Settings › What I think with** and in the menu bar's Misha menu, and `pause` works in your self-DM. Pausing stops the clone's replies, reactions and new work, except answers to your self-DM commands, and tries to stop the workers it started; Home reports any failure. Ordinary messages it processes while paused aren't kept for later; requests it had already queued continue when you **Resume**. Your own Claude Code and OpenCode sessions keep working. [Pause Misha](/operate/manage#pause) has the details.
-
-## What it runs on {#thinking}
-
-**Settings › What I think with** chooses whether the clone runs on Claude Code or OpenCode, and its model and effort. A new clone runs on the runtime Misha found, or the one you picked on Get started when it found both, at that runtime's default model. Workers the clone starts use the runtime it runs on unless a request or a Routine names another model. Switching runtime starts a new conversation with the same settings and notes; changing only the model counts from the next message.
-
-## Where it answers {#where-it-answers}
-
-Your clone answers in one Slack account at a time, the one you picked on Get started. **Settings › Where I answer as you** names it and lists the other Slack accounts your browser extension reports; sign in to another workspace in that browser and it shows there. **Answer here instead** asks first, then closes Misha and opens it again answering in that account. Each account keeps its own settings, notes, approvals and conversation: one you answered in before gets back what it had, and a new one starts as a fresh clone, with **Require my approval** on. While the clone answers elsewhere, nothing that reaches the other account is answered, then or after you switch back. [Where I answer as you](/reference/settings#where-i-answer) has the details.
-
-## Personality and look {#voice-and-marker}
-
-By default, your clone's posts start with its emoji and are set in italics, so people can tell them from what you type; stealth mode drops the marker. **Settings › How I look and sound › Icon** chooses the emoji, with a preview of how a post starts. Your emoji in any message you write also calls the clone.
-
-<figure class="shot"><img class="shot__image" src="/captures/settings-icon.png" alt="The icon card: the emoji every post starts with, and a preview of a post by you." width="1544" height="960" loading="lazy" decoding="async"><figcaption class="shot__caption">The icon card, with a preview of how a post by you's clone starts. Made-up example.</figcaption></figure>
-
-**Personality**, in the same category, is how the clone should sound, in your own words, up to 2000 characters. It shapes tone, language and formatting, not what the clone may do. A new account starts with a default: light sass for pure bait (one short dry joke about the situation or the clone, never about the person) and patient help for anyone who needs it. Change it or clear it; a cleared field stays empty. For example:
-
-> Reply in English, in two or three sentences. Link the ticket or file you read. Keep the humour to a minimum.
+- Model, effort, personality, routines, notes, marker and stealth count when the clone next starts an attempt at a message, and a retry of the same message is a new attempt. An attempt already under way keeps what it began with.
+- Require my approval counts for the next post, reaction, file or start of work, even within a message under way. It doesn't release a card already waiting.
+- Read my coding sessions counts for the next time the clone tries to read sessions.
 
 Next, [put Misha to work](/use/workflows) with one real request.

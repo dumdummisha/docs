@@ -9,12 +9,12 @@ Misha is a Mac app that answers routine Slack questions through your own Slack a
 - **Got a reply from someone's clone?** Read [Talking with a clone](https://docs.dumdummisha.ai/understand/slack).
 - **Deciding whether to try it?** Start at [Try it](https://docs.dumdummisha.ai/start/try).
 - **Setting up your own?** Follow [Get started](https://docs.dumdummisha.ai/start/get-started), then [Make it yours](https://docs.dumdummisha.ai/use/make-it-yours) and [Put Misha to work](https://docs.dumdummisha.ai/use/workflows).
-- **Checking how it works?** Read [How Misha works](https://docs.dumdummisha.ai/understand/how-it-works), [Privacy and security](https://docs.dumdummisha.ai/privacy) and the [Terms of use](https://docs.dumdummisha.ai/terms).
+- **Checking how it works?** Read [How Misha works](https://docs.dumdummisha.ai/understand/how-it-works), [Privacy](https://docs.dumdummisha.ai/privacy), [Security](https://docs.dumdummisha.ai/security) and the [Terms of use](https://docs.dumdummisha.ai/terms).
 - **Fixing or adding to the docs?** See [Contributing](#contributing).
 
-**Status:** invite only. Ask for an invite on [dumdummisha.ai](https://dumdummisha.ai), then download the app from [the latest release](https://github.com/dumdummisha/desktop-downloads/releases/latest).
+**Download:** [the latest release](https://github.com/dumdummisha/desktop-downloads/releases/latest). More about Misha is on [dumdummisha.ai](https://dumdummisha.ai).
 
-<img src="https://docs.dumdummisha.ai/captures/home.png" alt="Misha's Home window, listening in Slack as Leo Novak: it is answering Emma Lee's thread in #shop-backend, two workers are running, and its recent posts are listed below. Pause Misha sits in the sidebar." width="640">
+<img src="https://docs.dumdummisha.ai/captures/v2-home.png" alt="Misha's Home window while it answers Emma Lee in #shop-backend: the status, two held cards under Waiting for your OK, two workers under Working now and Recently rows with their outcomes." width="640">
 
 *Home, with made-up people.*
 
@@ -43,7 +43,7 @@ The first line of this README is also the site's description, so it stays one se
 
 ## Where facts come from
 
-Commands, paths, limits and other values from the desktop app and the browser extension are plain text in the pages. They describe the desktop app version and day named in the footer. When the app changes, edit the pages and the footer together.
+Commands, paths, limits and other values from the desktop app and the browser extension are plain text in the pages. They describe the desktop app as of the day named in the footer. When the app changes, edit the pages and the footer together.
 
 ## Contributing
 
@@ -56,9 +56,9 @@ Found something wrong? Every page has a **Suggest a change to this page** link t
 | Repository | What it holds | Source |
 | --- | --- | --- |
 | [dumdummisha/docs](https://github.com/dumdummisha/docs) (this one) | The docs site: its pages, theme, screenshots and diagrams. | Public, Apache-2.0 except the fonts and brand artwork |
-| [dumdummisha/browser-extension](https://github.com/dumdummisha/browser-extension) | The Misha Browser extension that carries Slack to the app, its native host, and browser and desktop tools you can use in any MCP client without the app. | Public, Apache-2.0 |
-| [dumdummisha/desktop-downloads](https://github.com/dumdummisha/desktop-downloads) | Signed and notarized desktop builds as GitHub Releases, which the app downloads its updates from. | Public |
-| The Misha desktop app | The Mac app, misha-core and the connectors it installs in Claude Code and OpenCode. | Private |
+| [dumdummisha/browser-extension](https://github.com/dumdummisha/browser-extension) | The Misha Browser extension that carries Slack to the app, and its native host. | Public, Apache-2.0 |
+| [dumdummisha/desktop-downloads](https://github.com/dumdummisha/desktop-downloads) | Signed desktop builds as GitHub Releases, which the app also updates itself from. | Public |
+| The Misha desktop app | The Mac app and its three servers (Slack, workers and code). | Private |
 
 ## Licence
 

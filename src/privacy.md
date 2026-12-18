@@ -10,7 +10,7 @@ outline: [2, 3]
 
 <a id="privacy-policy"></a>
 
-**Effective 16 December 2026.** Misha runs on your Mac and works through your own Slack and AI app accounts. It has no Misha server, account or analytics, and nothing in the app or the extension sends data to its publisher. Misha checks GitHub at launch and once a day, and downloads a newer version if there is one. What the clone and the workers read goes to the provider of the AI model your AI app uses, and Slack receives what Misha posts. Misha keeps its records on your Mac, and most stay until you delete them ([what is stored](#storage)). What a model provider does with the data is set by its own policy and your account with it.
+**Effective 16 December 2026.** Misha runs on your Mac and works through your own Slack and AI app accounts. It has no Misha server, account or analytics, and nothing in the app or the extension sends data to its publisher. Misha checks GitHub at launch and once a day, downloads a newer version if there is one, and installs it when Misha quits, or sooner when you choose **Restart to update**, which may first ask you to confirm when work is running or text is unsaved ([Updates](/operate/manage#updates)). What the clone and the workers read goes to the provider of the AI model your AI app uses, and Slack receives what Misha posts. Misha keeps its records on your Mac, and most stay until you delete them ([what is stored](#storage)). What a model provider does with the data is set by its own policy and your account with it.
 
 This page is the privacy policy for the Misha app for macOS, the Misha Browser extension and its native host, this documentation site and the landing page at [dumdummisha.ai](https://dumdummisha.ai). The [terms of use](/terms) govern using them. What Misha can reach and what limits it is on [Security](/security).
 
@@ -22,11 +22,11 @@ Very little. Misha is one app and one small helper for your browser, and it need
 | --- | --- |
 | The app | `Misha.app` is a single app that stays in the folder you put it in. There is no installer, no system service and no administrator password. |
 | Its files | Its records are in `~/.misha/app`. The browser helper's launcher and socket are in `~/.misha/browser-bridge`. Short-lived working files go to macOS's temporary folder. If you turn on session catch-up, its summaries go to `~/.misha-coding`. |
-| Chrome and Brave | Misha writes one small file, `misha.browser_bridge.json`, into the `NativeMessagingHosts` folder of each browser's profile folder that already exists, so the browser can start the helper. It creates no profile and changes no browser setting. Misha doesn't install the extension: you load it yourself on the browser's Extensions page. |
+| Chrome and Brave | Misha writes one small file, `misha.browser_bridge.json`, into the `NativeMessagingHosts` folder of each browser's profile folder that already exists, so the browser can start the helper. It creates no profile and changes no browser setting. Misha doesn't install the extension: you add it yourself from its Chrome Web Store listing. |
 | Opening at login | Off. It turns on only if you tick **Open at login**, and it then uses macOS's own Login Items list, where you can remove it. Closing the window leaves Misha running in the menu bar until you quit it. |
 | macOS permissions | Misha asks for no Accessibility, Screen Recording or Full Disk Access. Alerts are off until you turn them on. |
 | Your AI apps | Misha writes nothing into their configuration. It reads your setup so a worker gets your instruction files and MCP servers. |
-| Updates | At launch and once a day Misha asks GitHub, where its releases are, whether a newer version is out. If one is, it downloads it in the background to `~/Library/Caches/com.michaljarnot.misha.ShipIt`, and a helper inside Misha.app (Squirrel's ShipIt) puts it in place of Misha.app when Misha quits. The check carries none of Misha's data: GitHub sees it as it sees any download, with your IP address. |
+| Updates | At launch and once a day Misha asks GitHub, where its releases are, whether a newer version is out. If one is, it downloads it in the background to `~/Library/Caches/com.michaljarnot.misha.ShipIt`, and a helper inside Misha.app (Squirrel's ShipIt) puts it in place of Misha.app when Misha quits, or sooner when you choose **Restart to update**, which quits Misha and opens the new version (it asks first when work is running or text is unsaved). The check carries none of Misha's data: GitHub sees it as it sees any download, with your IP address. |
 | Account, analytics | None. Misha has no account, and has no analytics or crash reporting. |
 
 ### What the extension can do
@@ -59,7 +59,7 @@ The programs Misha starts, your AI apps and what a worker runs in its shell, mak
 | Slack | What the clone posts, edits, uploads and reacts with, and the reads Misha makes | Your Slack account |
 | Your own services and sites, such as GitHub | What a worker sends them or asks of them. Misha adds none of its own | Your sign-in to each and their terms |
 | The publisher of Dumdum Misha | Nothing from the app or the extension. Only an email you send and what you enter when you book a call | [The websites](#websites) |
-| Vercel, GitHub and Calendly | Web requests to this site and the landing page, a download from GitHub, the app's update checks and update downloads from GitHub (your IP address and the request, as with any download), a call booking | Their own terms |
+| Vercel, GitHub, Google and Calendly | Web requests to this site and the landing page, a download from GitHub, the app's update checks and update downloads from GitHub, adding the extension from Google's Chrome Web Store (your IP address and the request, as with any download), a call booking | Their own terms |
 
 Each recipient's own retention and training rules apply to what it receives. These docs haven't checked them and set none.
 
@@ -134,13 +134,13 @@ Deleting Misha's folder undoes nothing a worker did outside it: files in other f
 
 <a id="assessment"></a><a id="residual-risks"></a><a id="updates-and-audit"></a><a id="outgoing-check"></a>
 
-Misha acts through your accounts and only as far as they allow. The clone writes into the conversation it is asked in, plus a text brief to your self-DM. A permitted request can start a worker, subject to the worker model you chose and, while **Require my approval** is on, which it is for a new account, your OK. That switch holds the clone's Slack writes and worker starts. It doesn't hold reads or what a worker does after you approve its start.
+Misha acts through your accounts and only as far as they allow. The clone writes into the conversation it is asked in, plus a text brief to your self-DM, and, when you ask for it in your self-DM, a message to another conversation or person, which always waits for your OK. A permitted request can start a worker, subject to the worker model you chose and, while **Require my approval** is on, which it is for a new account, your OK. That switch holds the clone's Slack writes and worker starts. It doesn't hold reads or what a worker does after you approve its start.
 
 Misha imposes no sandbox on workers: they run with your sign-ins and a shell. [How Misha works](/understand/how-it-works#clone-turns) sets out what each part may do, and [Security](/security) what limits it.
 
 ## The websites {#websites}
 
-This documentation site and [dumdummisha.ai](https://dumdummisha.ai) are static pages with no sign-in, forms, cookies or analytics scripts. Both are hosted by Vercel, which receives each request (your IP address, the address you asked for and your browser's headers) as any web host does. If you download Misha or its extension from GitHub, GitHub receives your download request under its own terms.
+This documentation site and [dumdummisha.ai](https://dumdummisha.ai) are static pages with no sign-in, forms, cookies or analytics scripts. Both are hosted by Vercel, which receives each request (your IP address, the address you asked for and your browser's headers) as any web host does. If you download Misha from GitHub, GitHub receives your download request under its own terms, and if you add the extension from the Chrome Web Store, Google receives that request under its own.
 
 Emails to [michal@dumdummisha.ai](mailto:michal@dumdummisha.ai) reach the publisher's mailbox with your address and are used to answer you. The landing page's button to book a call opens the publisher's booking page on Calendly: what you enter there goes to Calendly under its own terms and reaches the publisher, to hold the call. This policy sets no deletion period for either.
 

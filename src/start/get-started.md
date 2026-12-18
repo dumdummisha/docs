@@ -19,17 +19,13 @@ Setting up takes four steps in Misha's window: your AI app, your browser, your S
 - Chrome or Brave, with Slack signed in there. Misha reads and writes Slack through an extension in that browser.
 - One of four AI apps, installed and signed in on this Mac: [Claude Code](https://claude.com/product/claude-code), [OpenCode](https://opencode.ai/), [Codex](https://developers.openai.com/codex) or [Antigravity](https://antigravity.google/). Your clone runs on the app you pick. Misha doesn't check that it is installed or signed in during setup; when an answer can't run, Home says why.
 
-## No invite key {#invite}
-
-Misha has no invite key, account or licence check.
-
 ## Download and install {#download}
 
 If you used Misha 0.1, [uninstall it first](#from-misha-0-1).
 
 Download Misha from [the downloads page](https://github.com/dumdummisha/desktop-downloads), then open `Misha.app`. Its window opens on the first step of setup, and a Misha icon appears in the menu bar.
 
-Misha keeps what it owns in `~/.misha/app`: its settings, conversations and the records of its workers. It installs one thing outside that folder, the helper the browser extension uses to reach Misha (the native host). That helper is a launcher in `~/.misha/browser-bridge` and a registration file in each of Chrome's and Brave's `NativeMessagingHosts` folders, for each of them that has a profile on this Mac. Misha writes nothing into Claude Code's or OpenCode's own configuration. [Remove Misha](/operate/manage#remove) lists what deleting it takes with it, and [Privacy](/privacy) says where your data goes.
+Misha keeps what it owns in `~/.misha/app`: its settings, conversations and the records of its workers. It installs one thing outside that folder, the helper the browser extension uses to reach Misha (the native host). That helper is a launcher in `~/.misha/browser-bridge` and a registration file in each of Chrome's and Brave's `NativeMessagingHosts` folders, for each of them that has a profile on this Mac. Misha writes nothing into the configuration of any of the four AI apps. [Remove Misha](/operate/manage#remove) lists what deleting it takes with it, and [Privacy](/privacy) says where your data goes.
 
 While Misha starts, the window says "Starting Misha…". If it can't start, the window says why and offers **Retry**; [Troubleshooting](/operate/troubleshooting) explains each message.
 
@@ -47,18 +43,15 @@ Misha selects a model for the app when it can. If Home later says "Choose a mode
 
 ### 2. Browser {#browser}
 
-The window asks you to add Misha's extension to your browser. Misha has already installed the helper the extension talks to, so what is left is loading the extension in Chrome or Brave. The step moves on by itself when the extension connects.
+The window asks you to add Misha's extension to your browser. Misha has already installed the helper the extension talks to, so what is left is adding the extension to Chrome or Brave. The step moves on by itself when the extension connects.
 
 <figure class="shot"><img class="shot__image" src="/captures/v2-first-run-browser.png" alt="The Browser step, which waits for the extension to connect and shows how to get and load it." width="2200" height="1132" loading="lazy" decoding="async"><figcaption class="shot__caption">The Browser step, which moves on by itself when the extension connects.</figcaption></figure>
 
-#### Load the extension {#hear-slack}
+#### Add the extension {#hear-slack}
 
-**Get the extension** opens the extension's page on GitHub. The step then lists what to do:
+In Chrome or Brave, whichever has Slack signed in, open the [Misha Browser listing in the Chrome Web Store](https://chromewebstore.google.com/detail/nhedacaoeaehebjdjbppfhfcofmmijbn) and add it from there. [Browser permissions](/reference/permissions) lists what the extension asks for. If a Slack tab was already open in that browser, reload it once: until it reloads, it shows as signed in but Misha doesn't hear its messages.
 
-1. Unzip the download.
-2. Open your browser's Extensions page: `chrome://extensions` or `brave://extensions`. **Copy** beside each address copies it for you to paste.
-3. Turn on **Developer mode**.
-4. Click **Load unpacked** and choose the unzipped folder.
+The step's own **Get the extension** button opens the extension's source on GitHub, with steps to load a copy by hand. You don't need them when you add the extension from the store.
 
 If the helper couldn't be installed, the step shows "I couldn't install the helper my extension reaches me through:" and the reason. Fix what the reason names, then quit Misha and open it again; [Troubleshooting](/operate/troubleshooting) has the causes.
 

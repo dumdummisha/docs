@@ -55,7 +55,7 @@ Closing the window only hides it. Misha keeps running, and its face stays in the
 
 Misha updates itself. At launch and once a day it checks [its releases on GitHub](https://github.com/dumdummisha/desktop-downloads) for a newer version, downloads it in the background, and installs it the next time Misha quits. There is nothing to turn on or off.
 
-The menu bar's Misha menu shows where an update stands, such as **Misha is up to date**, and has **Check for updates**. Once a new version is downloaded, the menu says so and offers **Restart to update**, and Home and Settings show "Misha 0.2.1 is ready. It installs when Misha restarts." with a **Restart** button. Restarting quits Misha, installs the new version and opens it. Quitting tries to stop the workers Misha started, so restart when none is running.
+The menu bar's Misha menu shows where an update stands, such as **Misha is up to date**, and has **Check for updates**. Once a new version is downloaded, the menu says so and offers **Restart to update**, and Home and Settings show "Misha *version* is ready. It installs when Misha restarts.", naming the version it downloaded, with a **Restart** button. Restarting quits Misha, installs the new version and opens it. Quitting tries to stop the workers Misha started, so restart when none is running.
 
 If a check or a download fails, the menu says so, and Misha tries again at the next check. Misha installs only a version newer than the one it runs, signed like it, and replaces Misha.app where it is.
 

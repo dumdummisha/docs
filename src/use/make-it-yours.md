@@ -31,7 +31,7 @@ Until you pick a model, Misha selects the one the app's list names as the defaul
 
 **Approval and voice › Require my approval** is one switch, and it starts on. While it is on, the clone asks before it posts, reacts, sends a file or starts work. Each of those waits as a card on Home until you approve it. Approving the start of work doesn't approve each command the worker then runs.
 
-Off, the clone posts, reacts, sends files and starts the work it is allowed to without asking. This applies to the next such action, even in a message the clone is already working on ([When a change counts](#when-a-change-counts)). Anything already waiting when you turn it off still waits for you. [Home](/use/home) covers deciding on a card.
+Off, the clone posts, reacts, sends files and starts the work it is allowed to without asking. A message to another conversation, which you ask for in your self-DM, always waits for you, with the switch on or off. Turning it off applies to the next such action, even in a message the clone is already working on ([When a change counts](#when-a-change-counts)). Anything already waiting when you turn it off still waits for you. [Home](/use/home) covers deciding on a card.
 
 ## Marker and stealth {#marker}
 
@@ -41,7 +41,7 @@ Off, the clone posts, reacts, sends files and starts the work it is allowed to w
 
 The marker has a second job: it calls the clone. A message of yours outside your self-DM can start an answer only when it contains the marker, and someone you ignore with "Only when they use my emoji" can be answered only when their message contains it ([Who I ignore](#ignore)). The marker permits an answer; it doesn't guarantee one.
 
-**Stealth: no marker, no italics** sends the clone's messages outside your self-DM as plain text, with neither. In your self-DM they stay marked. A change counts when the clone next starts an attempt at a message ([When a change counts](#when-a-change-counts)). The messages still go out under your name, and the clone is still told to write as your AI clone and never to claim to be you. What stealth removes is the visible cue: a colleague can no longer see at a glance that a clone wrote a message. [Talking with a clone](/understand/slack) is what a colleague reads about telling them apart.
+**Stealth: no marker, no italics** sends the clone's messages outside your self-DM as plain text, with neither. In your self-DM they stay marked. A change counts when the clone next starts an attempt at a message ([When a change counts](#when-a-change-counts)). The messages still go out under your name, and the clone is still told to write as your AI clone and never to claim to be you, but it doesn't introduce itself as a clone: the marker is what says who writes. What stealth removes is the visible cue: a colleague can no longer see at a glance that a clone wrote a message. [Talking with a clone](/understand/slack) is what a colleague reads about telling them apart.
 
 ## This Mac {#this-mac}
 
@@ -57,9 +57,9 @@ A project's page holds these four fields. **New project** copies them once from 
 
 ### Personality {#personality}
 
-**Personality** is how the clone should sound in this project, in your own words. It shapes tone, wording, running jokes, reply language and formatting. It sits on top of the character the clone already has: it never makes the clone someone else, and it can't change what the clone may do or any rule about access. There is no length limit, and a blank field is allowed.
+**Personality** is how the clone should sound in this project, in your own words. It shapes tone, wording, running jokes and formatting. The clone always replies in English, whatever the personality or notes say. It sits on top of the character the clone already has: it never makes the clone someone else, and it can't change what the clone may do or any rule about access. There is no length limit, and a blank field is allowed.
 
-> Reply in English, in two or three sentences. Link the ticket or file you read. Keep the humour to a minimum.
+> Reply in two or three sentences. Link the ticket or file you read. Keep the humour to a minimum.
 
 ### Routines {#routines}
 

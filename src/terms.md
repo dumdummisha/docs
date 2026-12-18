@@ -18,9 +18,9 @@ Misha is offered by the publisher of Dumdum Misha, named under [Who makes it](/s
 
 Misha does little to your Mac, and it needs no administrator rights.
 
-- **The app** is Misha.app, wherever you put it. It keeps its data in `~/.misha/app`. It updates itself from its GitHub releases and sends no analytics. It opens at login only if you turn that on.
+- **The app** is Misha.app, wherever you put it. It keeps its data in `~/.misha/app`. It updates itself from its GitHub releases: it checks at launch and once a day, downloads a newer version in the background and installs it when it quits, or sooner when you choose **Restart to update**, which may first ask you to confirm when work is running or text is unsaved ([Updates](/operate/manage#updates)). It sends no analytics. It opens at login only if you turn that on.
 - **The browser helper** is a small launcher in `~/.misha/browser-bridge` and one registration file in the `NativeMessagingHosts` folder of Chrome and of Brave, written only for a browser that is already on your Mac. Misha writes it again each time it starts. Like other apps on your Mac, the helper trusts programs running under your account: while the extension is connected, they can use it to read and post in Slack as you.
-- **The extension** is the one you load into Chrome or Brave yourself. It asks for access to `app.slack.com` and `files.slack.com` and to nothing else, and it reads no other tab. In your signed-in Slack tab it watches for new messages and makes the Slack calls the app asks for, as you. Its four browser permissions let it talk to the app, run its own scripts in that tab, keep its connection alive and hold messages until the app has them.
+- **The extension** is the one you add to Chrome or Brave yourself, from the Chrome Web Store. It asks for access to `app.slack.com` and `files.slack.com` and to nothing else, and it reads no other tab. In your signed-in Slack tab it watches for new messages and makes the Slack calls the app asks for, as you. Its four browser permissions let it talk to the app, run its own scripts in that tab, keep its connection alive and hold messages until the app has them.
 
 Misha doesn't change your AI apps' own settings. [Remove Misha](/operate/manage#remove) lists everything to delete.
 

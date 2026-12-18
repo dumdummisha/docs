@@ -19,10 +19,6 @@ Setting up takes four steps in Misha's window: your AI app, your browser, your S
 - Chrome or Brave, with Slack signed in there. Misha reads and writes Slack through an extension in that browser.
 - One of four AI apps, installed and signed in on this Mac: [Claude Code](https://claude.com/product/claude-code), [OpenCode](https://opencode.ai/), [Codex](https://developers.openai.com/codex) or [Antigravity](https://antigravity.google/). Your clone runs on the app you pick. Misha doesn't check that it is installed or signed in during setup; when an answer can't run, Home says why.
 
-## No invite key {#invite}
-
-Misha has no invite key, account or licence check.
-
 ## Download and install {#download}
 
 If you used Misha 0.1, [uninstall it first](#from-misha-0-1).

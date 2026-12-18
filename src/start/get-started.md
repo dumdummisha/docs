@@ -25,7 +25,7 @@ If you used Misha 0.1, [uninstall it first](#from-misha-0-1).
 
 Download Misha from [the downloads page](https://github.com/dumdummisha/desktop-downloads), then open `Misha.app`. Its window opens on the first step of setup, and a Misha icon appears in the menu bar.
 
-Misha keeps what it owns in `~/.misha/app`: its settings, conversations and the records of its workers. It installs one thing outside that folder, the helper the browser extension uses to reach Misha (the native host). That helper is a launcher in `~/.misha/browser-bridge` and a registration file in each of Chrome's and Brave's `NativeMessagingHosts` folders, for each of them that has a profile on this Mac. Misha writes nothing into Claude Code's or OpenCode's own configuration. [Remove Misha](/operate/manage#remove) lists what deleting it takes with it, and [Privacy](/privacy) says where your data goes.
+Misha keeps what it owns in `~/.misha/app`: its settings, conversations and the records of its workers. It installs one thing outside that folder, the helper the browser extension uses to reach Misha (the native host). That helper is a launcher in `~/.misha/browser-bridge` and a registration file in each of Chrome's and Brave's `NativeMessagingHosts` folders, for each of them that has a profile on this Mac. Misha writes nothing into the configuration of any of the four AI apps. [Remove Misha](/operate/manage#remove) lists what deleting it takes with it, and [Privacy](/privacy) says where your data goes.
 
 While Misha starts, the window says "Starting Misha…". If it can't start, the window says why and offers **Retry**; [Troubleshooting](/operate/troubleshooting) explains each message.
 
@@ -49,7 +49,7 @@ The window asks you to add Misha's extension to your browser. Misha has already 
 
 #### Add the extension {#hear-slack}
 
-In Chrome or Brave, whichever has Slack signed in, open the [Misha Browser listing in the Chrome Web Store](https://chromewebstore.google.com/detail/nhedacaoeaehebjdjbppfhfcofmmijbn) and add it from there. [Browser permissions](/reference/permissions) lists what the extension asks for.
+In Chrome or Brave, whichever has Slack signed in, open the [Misha Browser listing in the Chrome Web Store](https://chromewebstore.google.com/detail/nhedacaoeaehebjdjbppfhfcofmmijbn) and add it from there. [Browser permissions](/reference/permissions) lists what the extension asks for. If a Slack tab was already open in that browser, reload it once: until it reloads, it shows as signed in but Misha doesn't hear its messages.
 
 The step's own **Get the extension** button opens the extension's source on GitHub, with steps to load a copy by hand. You don't need them when you add the extension from the store.
 

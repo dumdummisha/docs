@@ -38,7 +38,7 @@ After setup is done, a stop of core shows differently: the top of Home or Settin
 Misha keeps its settings, queue and Recently in `settings.db` in `~/.misha/app`. This Misha reads settings of schema version 2, brings valid version 1 up to it, and applies the table changes it lacks. Any other version it refuses, leaving the file as it was. The start screen then shows one of these after "Core failed:", with your path and the versions:
 
 - "The settings in /Users/leo/.misha/app/settings.db can't be read: its settings are of schema version 3; this Misha reads 2"
-- "The store in /Users/leo/.misha/app/settings.db can't be brought up to date: its tables are of version 8; this Misha knows 7"
+- "The store in /Users/leo/.misha/app/settings.db can't be brought up to date: its tables are of version 9; this Misha knows 8"
 
 Misha doesn't change the file, so Retry gives the same answer. [Ask for help](#asking-for-help) with the whole line. A settings or store error that doesn't say "schema version" or "version" is not this refusal.
 
@@ -51,7 +51,7 @@ Home's status says this when Misha can't talk to the extension in your browser. 
 | "The browser with my extension isn't answering. Open that browser, then check again." | Misha has no connection to the extension. | Open Chrome or Brave, whichever has the extension, then click **Check again**. |
 | "I couldn't install the helper my extension reaches me through: ..." with a reason, such as "Neither Chrome nor Brave keeps a profile here: ..." | Misha installs the helper (the native host) each time it starts, and the install failed for the reason it names. The first-run **Browser** step shows the same line. | Fix what the reason names, then quit Misha and open it again, which installs the helper again. **Check again** only reads the browser's state. |
 | "The browser bridge between ... cannot be used: ..." | Misha, the helper and the extension don't agree. The sentence says which two ends and why (different protocol revisions, a hello that didn't arrive in time or can't be read, or an unexpected message), then gives the step to take. | Do the step the sentence gives, then click **Check again**. [Updates](/operate/manage#updates) says how a new version reaches you. |
-| "My extension is too old for this app." | The extension is older than this Misha needs. | Follow the steps in the line. |
+| "My extension is too old for this app." | The extension is older than this Misha needs. | If you added the extension from the Chrome Web Store, get the newer version from its store listing. The line's steps (download, unzip, reload) are for a copy loaded by hand ([Home](/use/home#status)). |
 
 It worked when the extension sentence leaves Home's status.
 

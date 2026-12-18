@@ -32,7 +32,7 @@ The desktop app and its three servers are private code, so this is the maintaine
 The first list is code in the app. Each rule is checked on the call itself, so a message that asks for something else changes nothing.
 
 - **Who may start a worker.** You, or a person with **Can start work** in that project. When one turn answers several people, all of them need it. A worker model must also be chosen for the AI app; otherwise the start is refused and no worker falls back to the answering model.
-- **Where the clone writes.** Replies, reactions, edits and files go only into the conversation the turn answers, a file only from that conversation's folder, and a brief only to your self-DM. A message to another conversation or person goes only from a turn made of messages you typed in your self-DM, never to a group DM, and Misha checks with Slack where it goes before it holds it. A message that would notify a whole channel or group is refused.
+- **Where the clone writes.** Replies, reactions, edits and files go only into the conversation the turn answers, and a brief, text only, only to your self-DM. The one exception is a turn made of messages you typed in your self-DM: it can send a new message, with or without a file, to another conversation or person, never to a group DM, and Misha checks with Slack where it goes before it holds it. Reactions and edits have no such exception. A file comes only from the folder of the conversation the turn answers, so a file sent elsewhere is one from your self-DM's folder. A message that would notify a whole channel or group is refused.
 - **What the clone reads.** Code reads are open to any turn, as the assessment says. Another conversation's messages and git history only on your own word. Session catch-up only on your own word and while **Read my coding sessions** is on.
 - **Which workers a turn may follow or stop.** Those started from its own project, conversation and thread. On your own turn in your self-DM, any worker Misha started that still works.
 - **Whose turn a call belongs to.** The gate accepts a tool call only for the attempt that is the turn under way, and refuses any argument the tool does not declare.
@@ -84,7 +84,7 @@ Electron's fuses are set as follows:
 
 Because the executable can run as Node, any program that starts it that way runs under Misha's signature. Treat a macOS permission granted to Misha as available to such a program too.
 
-Misha updates itself. At launch and once a day it asks GitHub for the latest release's version, downloads a newer one in the background and installs it when it restarts. It installs only an app signed with the same Developer ID as itself, and never an older version ([Manage](/operate/manage#updates)).
+Misha updates itself. At launch and once a day it asks GitHub for the latest release's version, downloads a newer one in the background and installs it when Misha quits, so the new version runs from the next start, or at once through **Restart to update**. It installs only an app signed with the same Developer ID as itself, and never an older version ([Manage](/operate/manage#updates)).
 
 ## Residual risks {#residual-risks}
 

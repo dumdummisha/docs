@@ -17,7 +17,7 @@ What happens to messages once they reach the Misha app is in the [privacy policy
 The extension works only on `app.slack.com`, the page where you use Slack in the browser. There it does three things:
 
 - **Passes on new messages.** It watches Slack's own live connection and hands each new message the tab receives, in any conversation, to the Misha app. It keeps only the [fixed fields](#slack-transport-limits) the app reads, and it passes on no edits or deletions.
-- **Makes Slack calls for the app.** When the app asks, it runs a call from a [fixed list](#slack-transport-limits) in your tab, with your signed-in session, as you. That is how Misha reads and posts in Slack without a Slack app of its own.
+- **Makes Slack calls for the app.** When the app asks, it runs a call from a [fixed list](#slack-transport-limits) in your tab, with your signed-in session, as you. That is how Misha reads and posts in Slack without a Slack app of its own. So that Slack accepts these calls, the watcher also reads the addresses of Slack's own XHR requests from the page's resource timing and keeps the session fields of Slack's latest call for each workspace, in the page's memory only and never the full address, the call's arguments or a token. Right before each call it reads Slack's own activity-session entry from the page's storage.
 - **Fetches files.** When the app asks for a file you can see in Slack, the extension downloads it from `files.slack.com` and hands it to the app.
 
 It writes nothing to Slack's page, loads no code from the network, and runs only scripts shipped in its own package. It needs Chrome 140 or later, or Brave.
@@ -36,6 +36,8 @@ These come from the manifest of the extension version the Misha app pins, `0.3.0
 | Access to `https://files.slack.com` | Lets it download the files you see in Slack. |
 | <a id="observer-js"></a>Script `observer.js` on `app.slack.com` | Watches Slack's live connection for new messages. |
 | <a id="relay-js"></a>Script `relay.js` on `app.slack.com` | Checks what the watcher sends and passes it to the extension's background worker. |
+
+The two Slack addresses are where the extension runs and what it may read, not a list of everywhere its requests go: a download can follow redirects, and an upload goes to the address Slack names for it ([below](#where-slack-credentials-go)).
 
 The manifest does not ask for `tabs`, `webRequest`, `webRequestBlocking`, `downloads`, `cookies`, `debugger`, `history`, `bookmarks` or access to all sites. The extension cannot read another site's page or see another site's requests.
 
@@ -72,7 +74,7 @@ A message is new when it has no subtype or one of `thread_broadcast` and `file_s
 
 ## Where Slack's credentials go {#where-slack-credentials-go}
 
-Your Slack session token stays in your Slack tab. Only the extension's script inside that page reads it. It adds the token to a call and sends the call only to your workspace's own address on Slack's domain. It never gives the token to the Misha app. A file download goes through the extension's background worker. Downloads start at `files.slack.com` and follow redirects with cookies eligible for each destination. The extension accepts file bytes only from `https://files.slack.com` and sends no session token.
+Your Slack session token stays in your Slack tab. Only the extension's script inside that page reads it. It adds the token to a call and sends the call only to your workspace's own address on Slack's domain. It never gives the token to the Misha app. A file download goes through the extension's background worker. Downloads start at `files.slack.com` and follow redirects with cookies eligible for each destination. The extension accepts file bytes only from `https://files.slack.com` and sends no session token. An upload works the other way round: its bytes go to the upload address Slack's answer names, the extension doesn't check that address's host, and it refuses redirects.
 
 A credential someone wrote into a message or a file comes through like any other content. Scripts already running in your Slack page, such as Slack's own code or another extension's, already hold your session and are outside what this extension protects.
 

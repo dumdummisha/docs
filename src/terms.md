@@ -8,7 +8,7 @@ outline: [2, 3]
 
 # Terms of use
 
-**Effective 16 December 2026.** These terms cover the Misha app for macOS, the Misha Browser extension and its native host, this documentation site and the landing page at [dumdummisha.ai](https://dumdummisha.ai). By installing or using Misha, you agree to them. What happens to your data is in the [privacy policy](/privacy), and what Misha can reach is on [Security](/security).
+**Effective 18 December 2026.** These terms cover the Misha app for macOS, the Misha Browser extension and its native host, this documentation site and the landing page at [dumdummisha.ai](https://dumdummisha.ai). By installing or using Misha, you agree to them. What happens to your data is in the [privacy policy](/privacy), and what Misha can reach is on [Security](/security).
 
 ## Who offers Misha {#publisher}
 

@@ -134,7 +134,7 @@ Deleting Misha's folder undoes nothing a worker did outside it: files in other f
 
 <a id="assessment"></a><a id="residual-risks"></a><a id="updates-and-audit"></a><a id="outgoing-check"></a>
 
-Misha acts through your accounts and only as far as they allow. The clone writes into the conversation it is asked in, plus a text brief to your self-DM. A permitted request can start a worker, subject to the worker model you chose and, while **Require my approval** is on, which it is for a new account, your OK. That switch holds the clone's Slack writes and worker starts. It doesn't hold reads or what a worker does after you approve its start.
+Misha acts through your accounts and only as far as they allow. The clone writes into the conversation it is asked in, plus a text brief to your self-DM, and, when you ask for it in your self-DM, a message to another conversation or person, which always waits for your OK. A permitted request can start a worker, subject to the worker model you chose and, while **Require my approval** is on, which it is for a new account, your OK. That switch holds the clone's Slack writes and worker starts. It doesn't hold reads or what a worker does after you approve its start.
 
 Misha imposes no sandbox on workers: they run with your sign-ins and a shell. [How Misha works](/understand/how-it-works#clone-turns) sets out what each part may do, and [Security](/security) what limits it.
 

@@ -49,13 +49,15 @@ Under **Waiting for your OK**, with the count beside it, each action waiting for
 - a brief the clone sends to you in your self-DM
 - a worker the clone wants to start
 
+A message to another conversation or person, which the clone sends only when you ask for it in your self-DM, waits here too, whether approval is on or off.
+
 While approval is on, Misha adds no automatic `:misha-looking:` reaction to the messages it picks up. With approval off it adds that reaction (`:eyes:` where the workspace lacks it) without asking.
 
-A card shows what would happen, exactly: the title (for example "Reply in #shop-backend, in the thread started 14:05"), who asked and when the call was held, and the evidence below it. A reply, brief or edit shows its text in italics under the marker, or as written when it would go out unmarked. A file shows its file name and the message sent with it, a reaction shows the emoji and which message it is on, and a worker shows the first line of its brief as its name, the rest of the brief and where it would run: the folder, then the worktree, agent, AI app, model and effort when they are specified, and whether it starts a new session. Once you have more than one project, each card names its project.
+A card shows what would happen, exactly: the title (for example "Reply in #shop-backend, in the thread started 14:05"), who asked and when the call was held, and the evidence below it. A reply, brief, message or edit shows its text in italics under the marker, or as written when it would go out unmarked. A message to another conversation, titled for example "Message in #shop-frontend", also says where you asked for it and the Slack ID it goes to. A file shows its file name and the message sent with it, a reaction shows the emoji and which message it is on, and a worker shows the first line of its brief as its name, the rest of the brief and where it would run: the folder, then the worktree, agent, AI app, model and effort when they are specified, and whether it starts a new session. Once you have more than one project, each card names its project.
 
 <figure class="shot"><img class="shot__image" src="/captures/v2-held-card.png" alt="A held reply card titled Reply in #shop-frontend, in the thread started 13:40, with the Shop project label, who asked and when it was held, the reply text in italics under Misha's marker, and the buttons Send reply, Decline and Add a note to my decline." width="1644" height="432" loading="lazy" decoding="async"><figcaption class="shot__caption">A held reply: the text is exactly what would be posted, under the marker.</figcaption></figure>
 
-The first button does the call, and its label says which: **Send reply**, **Send brief**, **Save edit**, **Send file**, **Add reaction** or **Start work**. Approving does it exactly as the card shows. If Misha can't send it as stored, for example because a file's folder changed since, it refuses before sending, the reason appears under the card and you can still decline. A call that fails after you approved it moves to Recently as Failed, with the reason.
+The first button does the call, and its label says which: **Send reply**, **Send brief**, **Send message**, **Save edit**, **Send file**, **Add reaction** or **Start work**. Approving does it exactly as the card shows. If Misha can't send it as stored, for example because a file's folder changed since, it refuses before sending, the reason appears under the card and you can still decline. A call that fails after you approved it moves to Recently as Failed, with the reason.
 
 **Decline** drops the call, and the clone isn't asked to try again. **Add a note to my decline** opens a field; **Decline with note** drops the call and gives the clone your note as a message from you in the same place, so it can try again with it. With approval on, its new attempt is a new card. The note asks for another try; it doesn't edit the draft.
 
@@ -63,7 +65,7 @@ Approving a worker's start approves that start. It does not approve each command
 
 ### Turning approval off, and pausing {#approval-off}
 
-Turning **Require my approval** off in **Settings › Approval and voice** changes new calls only. Cards already on Home stay and still need your answer; while Misha is listening or answering, the status line says so.
+Turning **Require my approval** off in **Settings › Approval and voice** changes new calls only, and a message to another conversation still waits for your OK. Cards already on Home stay and still need your answer; while Misha is listening or answering, the status line says so.
 
 While Misha is paused, **Start work** is disabled and **Add a note to my decline** is disabled. **Send reply** and the other sends, and plain **Decline**, still work. Resume to start a worker or to decline with a note.
 

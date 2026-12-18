@@ -62,7 +62,7 @@ How the choices behave:
 | **Marker** | `:misha:` | Needs at least one character that isn't a space. |
 | **Stealth: no marker, no italics** | Off. | None. |
 
-**Require my approval** holds the clone's posts, edits to a message it sent, reactions it is asked to make, files and starts of work as cards on Home until you decide ([Home](/use/home#approvals)). The automatic looking reaction isn't held: Misha leaves it off while approval is on. Turning approval off lets new actions go out without asking, and what is already waiting still waits. Approving a start of work doesn't approve each command the worker then runs.
+**Require my approval** holds the clone's posts, edits to a message it sent, reactions it is asked to make, files and starts of work as cards on Home until you decide ([Home](/use/home#approvals)). The automatic looking reaction isn't held: Misha leaves it off while approval is on. Turning approval off lets new actions go out without asking, and what is already waiting still waits. A message to another conversation, which you ask for in your self-DM, waits for your OK whether approval is on or off. Approving a start of work doesn't approve each command the worker then runs.
 
 **Marker** starts every message the clone sends outside your conversation with yourself, in every project, and a message of yours that contains it calls the clone outside that conversation. **Stealth** sends the clone's messages outside your self-DM with neither the marker nor the italics. In your self-DM they stay marked.
 
@@ -104,7 +104,7 @@ Names are compared ignoring case and a leading `#`.
 | **Add a person** | None in General. A new project's list starts empty. | The person's exact Slack name, or their Slack username if two people share it. Not blank, and not already on this list. A person can be on several projects' lists. |
 | **Can start work** | Off. | None. |
 
-Names are compared ignoring case and a leading `@`. After you add or remove someone in a named project, the page says where their DMs go now ([Projects](/use/projects#routing)). General shows no such message: its list sets only **Can start work** there.
+Names are compared ignoring case and a leading `@`. After you add or remove someone in a named project, the page says where their DMs go now ([Projects](/use/projects#routing)). General shows no such message: its list doesn't decide where a DM goes. It sets **Can start work** there, and, like every project's list, lets the people on it reach the clone by DM: a DM from someone no project lists gets no turn ([Projects](/use/projects#who-gets-a-turn)).
 
 ### Folders {#folders}
 

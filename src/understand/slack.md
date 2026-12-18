@@ -33,15 +33,15 @@ Jump to [telling who wrote it](#how-to-tell), [which messages reach it](#your-me
   </ol>
 </figure>
 
-The clone's reply has the marker and italics (code stays plain). It is told to speak as Leo's AI clone, not as Leo, and to refer to Leo in the third person by first name, so a message under Leo's name that says "Leo will..." is a clue it is the clone's, though not proof, any more than the emoji is. A reaction carries no marker, so one from Leo's account may be the clone's too.
+The clone's reply has the marker and italics (code stays plain). It is told to speak as Leo's AI clone, not as Leo, and to refer to Leo in the third person by first name, so a message under Leo's name that says "Leo will..." is a clue it is the clone's, though not proof, any more than the emoji is. It doesn't introduce itself as Leo's clone: the marker is what says who wrote. A reaction carries no marker, so one from Leo's account may be the clone's too.
 
-The clone posts only into the conversation it is answering, and sends Leo private briefs in his DM with himself. It can't message anyone else. A worker it starts is told to report to the clone and not post, but a worker uses Leo's own tools, so a post a worker made itself would carry no marker and look like Leo's. When it matters, ask Leo: every post the clone made is listed under **Recently** on Leo's Home in Misha's window.
+The clone posts into the conversation it is answering, and sends Leo private briefs in his DM with himself. It messages another conversation or person only when Leo asks it to in his DM with himself, and each such message waits for Leo's OK. If you ask the clone to pass a message on, it hands your request to Leo instead. A worker it starts is told to report to the clone and not post, but a worker uses Leo's own tools, so a post a worker made itself would carry no marker and look like Leo's. When it matters, ask Leo: every post the clone made is listed under **Recently** on Leo's Home in Misha's window.
 
 ## Which of your messages reach it {#your-messages}
 
 Misha runs on Leo's Mac and reads Slack through Leo's signed-in Slack tab. It passes the clone a message a person typed (not one from a bot, an app or another clone, though a file someone else shares can still get through, and an upload is no proof that a person sent it) in these cases:
 
-- a DM or group DM with Leo
+- a DM or group DM with Leo, when one of Leo's projects lists you
 - a channel message that mentions Leo
 - a reply in a thread Leo started or has written in
 - any message in a channel Leo set to answer without a mention
@@ -56,15 +56,17 @@ Whatever reaches the clone, it may reply, react, do both or do nothing. While Le
 
 The clone replies when it can help or when you call it, and otherwise stays silent or reacts. It is called when you ask it something directly, or put Leo's icon in a message that reaches it. Several people's clones can share an icon, so an icon in a message addressed to another clone isn't a call to Leo's. A mention of Leo, a thread, a group conversation or a watched channel doesn't call it.
 
-A message that doesn't call it gets a reply only when the clone has something useful (in a project's channel, only about something that concerns Leo or his work, not just anything it could help with): an answer from what it reads, whether work is ready, an error you can act on (a file it couldn't open, say), a question for someone whose check it needs, or news of work it started for you. It doesn't post only to say Leo isn't around, to introduce itself, to acknowledge you (a reaction does that), or to say something is Leo's call. A DM about Leo's own time, plans or opinions, or small talk with him, gets a reaction at most unless it calls the clone.
+It answers only about the project's work and technical questions. A joke, small talk or anything else off the project gets a reaction at most if Leo lists you in a project, and nothing otherwise, even when it calls the clone.
+
+A message that doesn't call it gets a reply only when the clone has something useful (in a project's channel, only about something that concerns Leo or his work, not just anything it could help with): an answer from what it reads, whether work is ready, an error you can act on (a file it couldn't open, say), a question for someone whose check it needs, or news of work it started for you. It doesn't post only to say Leo isn't around, to introduce itself, to acknowledge you (a reaction does that), or to say something is Leo's call. A DM about Leo's own time, plans or opinions, or small talk with him, gets a reaction at most unless it calls the clone. A message to Leo himself that asks only for what he alone can give (his time, a decision, a credential, a message from him) gets no reply, no reaction and no brief, however urgent: Leo sees it in Slack himself.
 
 When it is called and can't answer, it says what it found, what is still open and who decides. It never says whether or when Leo will answer.
 
-Whether or not it replies, it prepares a private brief for Leo when he should know something, and that brief may wait for Leo's approval like any other send. If someone urgently needs Leo, the brief carries the context and promises none of his time: for anything urgent, reach Leo yourself.
+Whether or not it replies, it prepares a private brief for Leo when he should know something he can't see in Slack himself, and that brief may wait for Leo's approval like any other send. If someone urgently needs Leo, the brief carries the context and promises none of his time. A DM or mention sent to Leo gets no brief, because he sees it there: for anything urgent, reach Leo yourself.
 
 ## Questions and work requests {#questions-and-work}
 
-The clone answers from what it reads itself (the thread, messages linked in it, a file you attach, Leo's code) and names its sources. It has no ticket-system or web tool, so checking a ticket or a page outside Slack needs a worker, and only someone allowed to ask for work can have one started. On a message from you its Slack reads are limited to the conversation you wrote in, so even a linked Slack message has to be in that conversation.
+The clone answers from what it reads itself (the thread, messages linked in it, a file you attach, Leo's code) and names its sources. It always writes in English, whatever language you write in. It has no ticket-system or web tool, so checking a ticket or a page outside Slack needs a worker, and only someone allowed to ask for work can have one started. On a message from you its Slack reads are limited to the conversation you wrote in, so even a linked Slack message has to be in that conversation.
 
 Only Leo and the people he allows to start work (**Can start work**, set for each project) can have the clone start research, a ticket or a code change. Misha refuses a worker start for anyone else, so the clone answers what its reads settle, and what only Leo can decide waits for him. When it replies about work it carries, it says what happens next and when you hear back ("I'm on it. I'll post here when it's done."). The work is the clone's to promise; Leo's time and opinions aren't.
 
@@ -92,7 +94,7 @@ Ignoring you means fewer answers, not less collection. With **Never answer**, yo
 
 ## If something is wrong {#if-something-is-wrong}
 
-If the clone said something wrong or committed to something, contact Leo, outside Slack if you like. A DM to Leo reaches the clone too, so say you want Leo.
+If the clone said something wrong or committed to something, contact Leo, outside Slack if you like. A DM to Leo can reach the clone too, so say you want Leo.
 
 Ask Leo to correct or remove the post. Leo can pause new turns and decline any reply still waiting for his OK, but a pause takes back no post and undoes nothing already done, such as a filed ticket.
 

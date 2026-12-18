@@ -14,7 +14,7 @@ Misha is your AI clone in Slack. While you're busy it answers colleagues' questi
 ## What it does {#what}
 
 - **Answers in Slack as your clone.** It replies, reacts and sends files from your own Slack account, speaking as your AI clone, not as you.
-- **Keeps your work apart.** You group channels, people and code folders into projects. Each project has its own personality, routines and notes. In a named project's channels, it can answer you and the colleagues you list; DMs, mentions and thread replies outside your projects' channels can still reach it through General ([Projects](/use/projects)).
+- **Keeps your work apart.** You group channels, people and code folders into projects. Each project has its own personality, routines and notes. In a named project's channels, it can answer you and the colleagues you list; mentions and thread replies outside your projects' channels can still reach it through General, and a DM reaches it only from someone a project lists ([Projects](/use/projects)).
 - **Starts workers.** Ask it for a change, a review or an investigation, and it briefs workers on your repositories, then reports back in the thread ([Put Misha to work](/use/workflows)).
 - What is waiting for your OK, what is running and what just finished are on Home in Misha's window. A dot on the menu-bar icon means something needs your OK ([Home](/use/home)).
 

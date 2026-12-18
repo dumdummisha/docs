@@ -36,7 +36,7 @@ Misha takes in what a person typed in Slack, and files another person uploaded. 
 
 Someone else's message reaches it when it is:
 
-- a DM or group DM to you;
+- a DM or group DM to you, from someone one of your projects lists, General included;
 - in a channel, and it mentions you, replies in a thread you started or wrote in, or is in a channel you have set to answer without a mention.
 
 Your own message reaches it when it is written in your DM with yourself, or anywhere with the clone's emoji.
@@ -60,7 +60,7 @@ The clone runs on a configuration of Misha's, with none of your own AI app's set
 What a turn may do depends on who sent the message, as the app identified them, never on what the message says. The gate checks every call to Misha's tools:
 
 - **Every turn** can read the conversation it answers, with its files and images, and read code. It writes only into that conversation (a reply, a reaction, an edit of its own message, a file from the folder Misha gives it) and sends you a text brief in your self-DM. A message that would notify a whole channel or group is refused.
-- **Your own word** (your self-DM, or your message with the clone's emoji) also lets it read other conversations by their id, read git history and, with **Read my coding sessions** on, catch up on your coding sessions.
+- **Your own word** (your self-DM, or your message with the clone's emoji) also lets it read other conversations by their id, read git history and, with **Read my coding sessions** on, catch up on your coding sessions. A turn made only of messages you typed in your self-DM can also send a message to another conversation or person you name, and Misha holds it for your OK on Home even with approval off.
 - **Starting a worker** needs you or a person with **Can start work**. When one turn answers several people, all of them need that permission, and a worker model must be chosen for the AI app under **Your AI** ([Put Misha to work](/use/workflows#gate)).
 - **Checking or stopping a worker** is a separate rule: a turn can follow or stop a live worker started from its own project, conversation and thread, whoever asked, and on your own turn in your self-DM, any live worker Misha started.
 
@@ -74,7 +74,7 @@ Misha's records stay on your Mac, in `~/.misha/app`: your settings and notes, th
 
 ## Approvals {#approvals}
 
-**Require my approval** in Settings is one switch, on for a new account. While it is on, the Slack writes and worker starts the clone makes through the gate (replies, reactions, files, edits, your briefs, worker starts) wait on Home under **Waiting for your OK**, each as a card. While approval is on, Misha adds no looking reaction to the messages it picks up.
+**Require my approval** in Settings is one switch, on for a new account. While it is on, the Slack writes and worker starts the clone makes through the gate (replies, reactions, files, edits, your briefs, worker starts) wait on Home under **Waiting for your OK**, each as a card. A message to another conversation, which only your own words in your self-DM can ask for, waits there whatever the switch says. While approval is on, Misha adds no looking reaction to the messages it picks up.
 
 The app enforces this, not the clone's instructions. What you approve is the stored call: for a message, its text and destination; for a file, the file's name and path and the text sent with it, not a copy of its contents; for a worker, the start. If Misha can't send a call as stored, nothing goes out and the card says so. An approved send waits for Slack when Slack is out of reach, and pausing doesn't cancel it, so it can still go out when Slack returns. If a server never answers, Misha records the outcome as not known and can't say whether it went out. Approving a start approves the start, not each command the worker then runs, and a reply the clone writes after the worker reports needs its own OK. Turning the switch off counts from the next thing Misha starts or sends; cards already waiting still need your decision ([Home](/use/home#approvals), [Make it yours](/use/make-it-yours#approvals)).
 

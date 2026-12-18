@@ -34,7 +34,7 @@ A channel belongs to one project. Adding a channel that another project lists as
 
 General is the default. It always exists and can't be renamed or deleted. Any channel no project lists, and any DM from someone who isn't listed in exactly one other project, uses General.
 
-General doesn't require anyone to be on a list: a person can get a turn there by the same triggers as anywhere else (below), unless General ignores them. Its People list therefore decides nothing about who gets a turn; it only sets who has **Can start work** there. Its Channels list is for channels where you want a different **Answer without a mention** setting than the default.
+In General's channels nobody needs to be on a list: a person can get a turn there by the same triggers as anywhere else (below), unless General ignores them. A DM is different: it gets a turn only when its sender is on some project's People list, General's included. So General's People list sets who has **Can start work** there and lets the people on it reach the clone by DM; it doesn't decide where their DMs go. Its Channels list is for channels where you want a different **Answer without a mention** setting than the default.
 
 ## Where a message goes {#routing}
 
@@ -56,7 +56,7 @@ A short example. You have General, Shop and Support:
 | --- | --- | --- | --- |
 | Emma Lee DMs you | Shop | Yes | General doesn't count, and Shop is the only named project that lists her. |
 | Max Becker DMs you | General | Yes | Two named projects list him. |
-| Leo Novak DMs you | General | Yes | No project lists him. |
+| Leo Novak DMs you | General | No | No project lists him, General included. |
 | Emma Lee mentions you in `#shop-backend` | Shop | Yes | The channel is Shop's, and she is on Shop's list. |
 | Leo Novak mentions you in `#shop-backend` | Shop | No | The channel is Shop's, and he isn't on its list. General doesn't take over. |
 | Leo Novak mentions you in `#watercooler` | General | Yes | No project lists the channel, and General needs no list. |
@@ -66,10 +66,10 @@ A short example. You have General, Shop and Support:
 Routing decides the project. Whether the clone then looks at the message, which Misha calls a turn, depends on who wrote it:
 
 - **You** get a turn for every message in your own DM with yourself. Anywhere else your message gets one only when it contains your marker (`:misha:` unless you changed it). Misha recognises you by your Slack account, so you don't need to list yourself.
-- **Anyone else** gets a turn for a DM. In a channel they get one only when the message mentions you, is in a thread you started or one Misha has seen you or your clone reply in, or is in a channel with **Answer without a mention** on. In a named project's channel they must also be on its People list. Someone else's marker alone starts nothing.
+- **Anyone else** gets a turn for a DM or group DM only when some project lists them, General included. In a channel they get one only when the message mentions you, is in a thread you started or one Misha has seen you or your clone reply in, or is in a channel with **Answer without a mention** on. In a named project's channel they must also be on its People list. Someone else's marker alone starts nothing.
 - **A person you ignore** gets none, or, if you chose "Only when they use my emoji", gets one only when their message contains your marker and would otherwise qualify. Each project has its own ignore list.
 
-A turn doesn't always end in a reply. The clone may react or send nothing, for instance when colleagues talk among themselves in a channel in a way that isn't for you. When a message calls the clone and it can't do what is asked, it says so briefly. It is told to reply to every message you write in your self-DM, though [approval](/use/home) can still hold the send. While Misha is paused no message gets a turn. Pause and resume it with **Pause** and **Resume** in the window or **Pause Misha** and **Resume Misha** in the menu bar ([Manage](/operate/manage#pause)).
+A turn doesn't always end in a reply. The clone may react or send nothing, for instance when colleagues talk among themselves in a channel in a way that isn't for you. It answers colleagues only on the project's work and technical questions: a joke, small talk or anything else off the project gets a reaction at most from someone a project lists, and nothing from anyone else. When a message calls the clone and it can't do what is asked, it says so briefly. It is told to reply to every message you write in your self-DM, though [approval](/use/home) can still hold the send. While Misha is paused no message gets a turn. Pause and resume it with **Pause** and **Resume** in the window or **Pause Misha** and **Resume Misha** in the menu bar ([Manage](/operate/manage#pause)).
 
 ## Work in a project {#work}
 

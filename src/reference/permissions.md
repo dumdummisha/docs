@@ -24,7 +24,7 @@ It writes nothing to Slack's page, loads no code from the network, and runs only
 
 ## Every permission {#summary}
 
-These come from the manifest of the extension version the Misha app pins, `0.3.0` (`src/extension/manifest.json` in the public [browser-extension](https://github.com/dumdummisha/browser-extension) repository, commit [a647e9f](https://github.com/dumdummisha/browser-extension/commit/a647e9faaf9d7917f4e9e9cd695104f491a971d4)). The manifest asks for nothing else.
+These come from the manifest of the extension version the Misha app pins, `0.3.0` (`src/extension/manifest.json` in the public [browser-extension](https://github.com/dumdummisha/browser-extension) repository, commit [39191cf](https://github.com/dumdummisha/browser-extension/tree/39191cf17aa53f7861b9622cda6bcd34add3bab8)). The manifest asks for nothing else. You install the extension from its [Chrome Web Store listing](https://chromewebstore.google.com/detail/nhedacaoeaehebjdjbppfhfcofmmijbn).
 
 | Permission | What it is used for |
 | --- | --- |
@@ -37,7 +37,7 @@ These come from the manifest of the extension version the Misha app pins, `0.3.0
 | <a id="observer-js"></a>Script `observer.js` on `app.slack.com` | Watches Slack's live connection for new messages. |
 | <a id="relay-js"></a>Script `relay.js` on `app.slack.com` | Checks what the watcher sends and passes it to the extension's background worker. |
 
-The manifest does not ask for `tabs`, `webRequest`, `downloads`, `cookies`, `debugger`, `history`, `bookmarks` or access to all sites. The extension cannot read another site's page or see another site's requests.
+The manifest does not ask for `tabs`, `webRequest`, `webRequestBlocking`, `downloads`, `cookies`, `debugger`, `history`, `bookmarks` or access to all sites. The extension cannot read another site's page or see another site's requests.
 
 ## What Misha puts on your Mac for it {#native-host}
 
@@ -50,7 +50,7 @@ The extension reaches the Misha app through a small helper the browser starts, c
 | `~/Library/Application Support/Google/Chrome/NativeMessagingHosts/misha.browser_bridge.json` | Tells Chrome to start the helper for this extension. Written only if Chrome's folder already exists. |
 | `~/Library/Application Support/BraveSoftware/Brave-Browser/NativeMessagingHosts/misha.browser_bridge.json` | The same for Brave, only if Brave's folder already exists. |
 
-The helper is registered under the name `misha.browser_bridge`, and the registration lets only this extension start it. Misha creates no browser profile and changes no browser setting. It does not install the extension: you load it yourself on the browser's Extensions page. The helper only passes messages between the extension and the Misha app on your Mac, and writes none of them to disk.
+The helper is registered under the name `misha.browser_bridge`, and the registration lets only this extension start it. Misha creates no browser profile and changes no browser setting. It does not install the extension: you add it yourself from the [Chrome Web Store listing](https://chromewebstore.google.com/detail/nhedacaoeaehebjdjbppfhfcofmmijbn). The helper only passes messages between the extension and the Misha app on your Mac, and writes none of them to disk.
 
 Programs you run as yourself can connect to the socket and ask for Slack calls, and can read or post without having the tab. Other users of the Mac can't open it, and it is not a network port. To remove the helper and its registration, see [Remove the browser extension and the native host](/operate/manage#remove-extension).
 
@@ -78,4 +78,4 @@ A credential someone wrote into a message or a file comes through like any other
 
 ## Related {#related}
 
-The [privacy policy](/privacy) covers where data goes and what Misha stores, and [Security](/security) covers what the clone and its workers can reach. [How Misha works](/understand/how-it-works#without-a-slack-app) explains why Misha needs no Slack app. The extension's own [security model](https://github.com/dumdummisha/browser-extension/blob/a647e9faaf9d7917f4e9e9cd695104f491a971d4/docs/security.md) has the detail behind this page.
+The [privacy policy](/privacy) covers where data goes and what Misha stores, and [Security](/security) covers what the clone and its workers can reach. [How Misha works](/understand/how-it-works#without-a-slack-app) explains why Misha needs no Slack app. The extension's own [security model](https://github.com/dumdummisha/browser-extension/blob/39191cf17aa53f7861b9622cda6bcd34add3bab8/docs/security.md) has the detail behind this page.

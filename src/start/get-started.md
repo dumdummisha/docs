@@ -43,18 +43,15 @@ Misha selects a model for the app when it can. If Home later says "Choose a mode
 
 ### 2. Browser {#browser}
 
-The window asks you to add Misha's extension to your browser. Misha has already installed the helper the extension talks to, so what is left is loading the extension in Chrome or Brave. The step moves on by itself when the extension connects.
+The window asks you to add Misha's extension to your browser. Misha has already installed the helper the extension talks to, so what is left is adding the extension to Chrome or Brave. The step moves on by itself when the extension connects.
 
 <figure class="shot"><img class="shot__image" src="/captures/v2-first-run-browser.png" alt="The Browser step, which waits for the extension to connect and shows how to get and load it." width="2200" height="1132" loading="lazy" decoding="async"><figcaption class="shot__caption">The Browser step, which moves on by itself when the extension connects.</figcaption></figure>
 
-#### Load the extension {#hear-slack}
+#### Add the extension {#hear-slack}
 
-**Get the extension** opens the extension's page on GitHub. The step then lists what to do:
+In Chrome or Brave, whichever has Slack signed in, open the [Misha Browser listing in the Chrome Web Store](https://chromewebstore.google.com/detail/nhedacaoeaehebjdjbppfhfcofmmijbn) and add it from there. [Browser permissions](/reference/permissions) lists what the extension asks for.
 
-1. Unzip the download.
-2. Open your browser's Extensions page: `chrome://extensions` or `brave://extensions`. **Copy** beside each address copies it for you to paste.
-3. Turn on **Developer mode**.
-4. Click **Load unpacked** and choose the unzipped folder.
+The step's own **Get the extension** button opens the extension's source on GitHub, with steps to load a copy by hand. You don't need them when you add the extension from the store.
 
 If the helper couldn't be installed, the step shows "I couldn't install the helper my extension reaches me through:" and the reason. Fix what the reason names, then quit Misha and open it again; [Troubleshooting](/operate/troubleshooting) has the causes.
 

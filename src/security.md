@@ -84,7 +84,7 @@ Electron's fuses are set as follows:
 
 Because the executable can run as Node, any program that starts it that way runs under Misha's signature. Treat a macOS permission granted to Misha as available to such a program too.
 
-Misha updates itself. At launch and once a day it asks GitHub for the latest release's version, downloads a newer one in the background and installs it when Misha quits, so the new version runs from the next start, or at once through **Restart to update**. It installs only an app signed with the same Developer ID as itself, and never an older version ([Manage](/operate/manage#updates)).
+Misha updates itself. At launch and once a day it asks GitHub for the latest release's version, downloads a newer one in the background and installs it when Misha quits, so the new version runs from the next start, or sooner through **Restart to update**, which may first ask you to confirm when work is running or text is unsaved. It installs only an app signed with the same Developer ID as itself, and never an older version ([Manage](/operate/manage#updates)).
 
 ## Residual risks {#residual-risks}
 

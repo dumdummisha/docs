@@ -11,7 +11,7 @@ next:
 
 # Get started
 
-You can try the first reply entirely in your Slack DM with yourself. Leave approvals on and skip the optional project. You won't need a code repository or a colleague to help you test.
+Send the first question to yourself in Slack. You won't need a code repository or a colleague to help you test.
 
 ## What you need {#requirements}
 
@@ -19,9 +19,11 @@ You can try the first reply entirely in your Slack DM with yourself. Leave appro
 - Slack signed in on the web in Chrome 140 or later, or Brave. The Slack desktop app alone won't work.
 - One AI app installed and signed in on this Mac: [Claude Code](https://claude.com/product/claude-code), [OpenCode](https://opencode.ai/), [Codex](https://developers.openai.com/codex) or [Antigravity](https://antigravity.google/). Check that you can run its command-line tool. Misha lets you finish setup even if you aren't signed in.
 
-Using a work account? Check your company's rules first. Once setup finishes, [mentions and thread replies](/use/projects#general) can reach your AI provider even if you skip the project. Approvals control what Misha sends and starts, not what it reads.
+Once setup finishes, [mentions and thread replies](/use/projects#general) can reach your AI provider even if you skip the project. Approvals control what Misha sends and starts, not what it reads. Check your company's rules before connecting a work account.
 
 ## Download and install {#download}
+
+<a id="invite"></a>
 
 If you used Misha 0.1, [uninstall it first](#from-misha-0-1).
 
@@ -74,7 +76,7 @@ Open your workspace in that browser. **Open Slack** uses your Mac's default brow
 Misha answers for one account. If it sees only one, it selects it automatically. If it sees several, click **Use this account** beside the one you want.
 
 <details>
-<summary>Two workspaces with the same name?</summary>
+<summary>See the Slack screens and tell similar accounts apart</summary>
 
 Compare the Workspace ID with the part after `app.slack.com/client/` in your browser. For the Member ID, open your Slack profile picture, then **Profile › ⋮ › Copy member ID**.
 
@@ -90,12 +92,12 @@ If you'd like to start with one team's channels, give the project a name like Sh
 
 <details>
 <summary>See an example project</summary>
-<figure class="shot"><img class="shot__image" src="/captures/v2-first-run-project.png" alt="Shop with two channels, two people and two folders. Answer without a mention and Can start work are off." width="2200" height="3774" loading="lazy" decoding="async"><figcaption class="shot__caption">One exception to “everything else uses General”: a colleague's DM only reaches Misha if you list them. If Shop is their only named project, the DM goes to Shop.</figcaption></figure>
+<figure class="shot"><img class="shot__image" src="/captures/v2-first-run-project.png" alt="Shop with two channels, two people and two folders. Answer without a mention and Can start work are off." width="2200" height="3774" loading="lazy" decoding="async"><figcaption class="shot__caption">A colleague's DM only reaches Misha if you list them. If Shop is their only named project, the DM goes to Shop.</figcaption></figure>
 </details>
 
 ### Open Home {#welcome}
 
-When Settings says “Setup is done”, click **Go to Home**. If you chose **Stay and explore**, use the Home button instead. The welcome appears only once.
+When Settings says “Setup is done”, click **Go to Home**.
 
 <details>
 <summary>Find the welcome in Settings</summary>
@@ -110,17 +112,23 @@ Open your direct message to yourself in Slack and type:
 
 > I'm testing guest checkout. The order is $35 and I have a $20 gift card. How much should I pay by card?
 
-Slack stays quiet. Switch to Misha and look under **Waiting for your OK** for “Reply in your DM with yourself”. Check the maths ($15), then click **Send reply**. Look back in Slack for `:misha:` followed by the answer in italics.
+Slack stays quiet. Switch to Misha and look under **Waiting for your OK** for “Reply in your DM with yourself”. Check the maths ($15), then click **Send reply**. Look back in Slack for the marked reply in italics. Home draws Misha's face for the default marker. In Slack, how `:misha:` looks depends on your workspace's emoji.
 
-Try **Decline** if you'd rather throw the draft away. Or choose **Add a note to my decline**, type “Just the amount, please” and click **Decline with note**. Your note goes to the clone, and any revised reply needs your OK again.
+If the draft is wrong, choose **Decline** instead. You can [add a note](/use/home#approvals) to explain why. If you'd like another answer, ask again in Slack.
 
 [No draft on Home?](/operate/troubleshooting#not-answered)
+
+Now pick a thread you missed that you can share with your AI provider. Paste its Slack link into your DM with yourself and ask:
+
+> What did we decide here, and what's still waiting on me? Reply just to me.
+
+Open the thread beside the draft. Did Misha spot the decision? Did it mistake a suggestion for something you agreed to?
 
 ## What to leave open {#keep-it-running}
 
 Keep your Mac awake, Misha running and the signed-in Slack tab open. You can close Misha's window. Its face stays in the menu bar, with a dot when a decision needs you.
 
-**Pause Misha** stops new answers. **Quit Misha** closes the app. Neither gives you a backlog to catch up on, so ask again after you resume or reopen it. To start Misha when you log in, turn on [Open at login](/use/home#login).
+Misha won't answer messages sent while it's paused or closed. Ask again after you resume or reopen it. To start Misha when you log in, turn on [Open at login](/use/home#login).
 
 ## If you used Misha 0.1 {#from-misha-0-1}
 

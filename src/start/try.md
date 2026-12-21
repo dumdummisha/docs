@@ -9,28 +9,35 @@ next:
 
 # Try Misha on your Mac
 
-Misha is your AI clone in Slack. It reads the thread, checks your code when it needs to and shows you the reply before it posts.
+When a colleague tags you in Slack, your AI clone can read the thread, check your code and draft an answer while you're busy. You get to read it first.
 
 Misha is free. You use your own Claude Code, OpenCode, Codex or Antigravity account, so your usual AI costs and limits apply.
 
+The pilot is invite-only. You'll need a Mac with Apple silicon and Slack in Chrome or Brave.
+
 <div class="try-actions">
   <a href="mailto:michal@dumdummisha.ai?subject=Misha%20pilot">Ask Michal for an invite</a>
-  <a href="https://github.com/dumdummisha/desktop-downloads/releases/tag/v0.2.1">Download for Mac</a>
+  <a href="/start/get-started">Download and set up</a>
 </div>
-
-The pilot is by invitation. Already in? [Set up the 0.2.1 prerelease](/start/get-started) on a Mac with Apple silicon, with Slack open in Chrome or Brave. There's no key to enter.
 
 ## What would you send? {#what}
 
-Someone asks in Slack, “Can I test the checkout fix yet?” Your clone drafts this reply on [Home](/use/home):
+Priya asks in Slack, “Can I test the checkout fix yet?” Your clone drafts this reply on [Home](/use/home):
 
-<figure class="shot"><img class="shot__image" src="/captures/v2-held-card.png" alt="Example reply awaiting approval: Not yet. It’s in review; I’ll post the staging link here when it’s green. The choices are Send reply, Decline and Add a note to my decline." width="1644" height="432" decoding="async"></figure>
+<figure class="shot try-draft">
+  <img class="shot__image" src="/captures/v2-held-card.png" alt="Example reply awaiting approval: Not yet. It’s in review; I’ll post the staging link here when it’s green. The choices are Send reply, Decline and Add a note to my decline." width="1644" height="432" decoding="async">
+  <figcaption class="try-draft__text">
+    <strong>Reply in #shop-frontend</strong>
+    <p><img class="chat-message__emoji" src="/favicon.svg" alt=":misha:" width="18" height="18"> <em>Not yet. It’s in review; I’ll post the staging link here when it’s green.</em></p>
+    <a href="/captures/v2-held-card.png">See the approval card</a>
+  </figcaption>
+</figure>
 
-Maybe the review is still open, but you know QA can already test on dev. Choose **Add a note to my decline** and write:
+The review is still open, but you know QA can already test on dev. Choose **Add a note to my decline** and write:
 
 > Tell her she can test on dev now. Don’t promise a staging link.
 
-Your note goes to Misha, not the thread. You can read the new draft before it goes out, or click **Decline** and answer her yourself.
+Your note goes to Misha, not the thread. If Misha drafts another reply, you get to read that one too. Or just click **Decline** and answer her yourself.
 
 ## Your name is on the reply {#approvals}
 
@@ -40,20 +47,22 @@ If you ask Misha to fix the bug, it can start a **worker**, a separate session o
 
 ### Can my team tell it's Misha? {#marker}
 
-By default, yes. Misha puts `:misha:` before its replies and writes in italics. [Stealth mode](/use/make-it-yours#marker) removes both outside your DM with yourself. Here's [what your colleagues see](/understand/slack).
+Misha replies in English, with `:misha:` up front and the text in italics. [Stealth mode](/use/make-it-yours#marker) removes both cues outside your DM with yourself. Here's [what your colleagues see](/understand/slack).
 
-## No Slack app to install {#asks}
+## What needs to stay open? {#asks}
 
-[Misha Browser](/reference/permissions) uses the Slack tab you're already signed in to. On a company Mac, IT may need to allow the extension and its helper.
+Keep your Mac awake, Misha running and Slack open in Chrome or Brave. The [Misha Browser extension](/reference/permissions) uses that tab. The Slack desktop app alone won't work.
 
-### Your AI, your tools {#ai-apps}
+<a id="ai-apps"></a>
 
-Misha leaves your AI app's settings alone. Its workers use the skills, commands and tools you've set up there. You can [choose different models](/use/make-it-yours#your-ai) for replies and for work.
+Misha leaves your AI app's settings alone. Its workers use the skills, commands and tools you've set up there.
 
-### Before you connect work Slack {#security}
+## Before you connect work Slack {#security}
 
-Check your company's policy. Your AI provider can receive messages and code **before** you approve a reply. Send your team the [security assessment](/security) or [see where your data goes](/privacy#data-flows).
+There's no Slack app for a workspace admin to approve. IT may still need to allow the extension and its helper. Check your company's policy: your AI provider can receive messages and code **before** you approve a reply. Here's the [assessment for your security team](/security).
 
 ## Who makes it {#publisher}
 
 [Michal Jarnot](mailto:michal@dumdummisha.ai) built Misha and uses it every day with his team. If you're wondering how it would handle a particular Slack request, [book a call with Michal](https://calendly.com/michal-dumdummisha/30min) and walk him through it.
+
+Once you're set up, [ask Misha what you missed in a Slack thread](/start/get-started#first-reply).

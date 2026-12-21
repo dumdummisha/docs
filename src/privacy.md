@@ -16,14 +16,14 @@ Misha runs on your Mac and works through your own Slack and AI app accounts. It 
 
 What the clone and the workers read goes to the provider of the AI model your AI app uses, and Slack receives what Misha posts. Misha keeps its records on your Mac, and most stay until you delete them ([what is stored](#storage)). What a model provider does with the data is set by its own policy and your account with it.
 
+Misha checks GitHub at launch and once a day, downloads a newer version if there is one, and installs it when Misha quits, or sooner when you choose **Restart to update**, which may first ask you to confirm when work is running or text is unsaved ([Updates](/operate/manage#updates)).
+
+This page is the privacy policy for the Misha app for macOS, the Misha Browser extension and its native host, this documentation site and the landing page at [dumdummisha.ai](https://dumdummisha.ai). The [terms of use](/terms) govern using them. What Misha can reach and what limits it is on [Security](/security).
+
 - [Which messages reach the AI provider?](#data-flows)
 - [Who else receives data?](#recipients)
 - [Where are my credentials?](#credentials)
 - [How do I delete my data?](#deletion)
-
-Misha checks GitHub at launch and once a day, downloads a newer version if there is one, and installs it when Misha quits, or sooner when you choose **Restart to update**, which may first ask you to confirm when work is running or text is unsaved ([Updates](/operate/manage#updates)).
-
-This page is the privacy policy for the Misha app for macOS, the Misha Browser extension and its native host, this documentation site and the landing page at [dumdummisha.ai](https://dumdummisha.ai). The [terms of use](/terms) govern using them. What Misha can reach and what limits it is on [Security](/security).
 
 ## What Misha changes on your Mac {#on-your-mac}
 

@@ -7,7 +7,6 @@ const SITE_URL = 'https://docs.dumdummisha.ai'
 const LANDING_URL = 'https://dumdummisha.ai'
 const REPOSITORY_URL = 'https://github.com/dumdummisha/docs'
 const BROWSER_REPOSITORY_URL = 'https://github.com/dumdummisha/browser-extension'
-const DOWNLOADS_REPOSITORY_URL = 'https://github.com/dumdummisha/desktop-downloads'
 
 const HEADING = /^#{1,6}\s/u
 
@@ -65,15 +64,13 @@ const readmeFirstLine = (readme: string): string => {
   return first
 }
 
-// The landing page, the canonical privacy policy and terms of use, the browser extension's source and where
-// availability is published, with the day the pages describe the desktop app.
+// The installation guide links to the documented build, which may be a prerelease.
 const FOOTER_MESSAGE = [
   `<a href="${LANDING_URL}">Dumdum Misha</a>`,
   '<a href="/privacy">Privacy</a>',
   '<a href="/terms">Terms</a>',
   `<a href="${BROWSER_REPOSITORY_URL}">Browser extension source</a>`,
-  `<a href="${DOWNLOADS_REPOSITORY_URL}">Downloads and availability</a>`,
-  'Describes the desktop app as of 2026-12-16',
+  '<a href="/start/get-started#download">Misha 0.2.1 for Mac (prerelease)</a>',
 ].join(' · ')
 
 const description = readmeFirstLine(await readFile(new URL('../README.md', import.meta.url), 'utf8'))

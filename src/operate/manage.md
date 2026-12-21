@@ -22,8 +22,12 @@ Misha cancels the answer in progress, drops waiting messages and tries to stop i
 | What Home says | What to do |
 | --- | --- |
 | “I'm still stopping…” | Wait for the worker to stop. |
-| “I couldn't confirm that … stopped” | Stay paused. Quit and reopen Misha to try again. If the warning returns, [ask for help](/operate/troubleshooting#asking-for-help). Keep the worker records. |
+| “I couldn't confirm that … stopped” | Stay paused. Quit and reopen Misha to retry the stop. If the warning returns, follow [the steps below](#unconfirmed). |
 | “I stopped my workers and won't answer the messages that were waiting.” | Misha confirmed the stops. The shorter “I won't answer the messages that were waiting” alone doesn't confirm them. |
+
+<a id="unconfirmed"></a>
+
+If Misha still can't confirm a stop, treat the worker as running. Keep `~/.misha/app/workers` so Misha can find the run again. Check the repository or service named in the job for changes. If you need to stop a separate build or deployment, cancel it in that service. [Contact Michal](/operate/troubleshooting#asking-for-help) with the warning before removing Misha.
 
 You can still approve a draft or decline a card while paused. Starting work or declining with a note requires you to resume. Anything you already approved can [go out when Slack reconnects](/operate/troubleshooting#waiting-for-slack).
 
@@ -46,7 +50,9 @@ Choose **Quit Misha** in the menu bar or press `Cmd-Q` to exit. Logging out of m
 
 ## Updates {#updates}
 
-Misha checks GitHub when it starts and once a day. You can also choose **Check for updates** in the menu bar. It checks the release marked **Latest**, so [prereleases](/start/get-started#download) don't arrive automatically.
+Misha checks GitHub when it starts and once a day. You can also choose **Check for updates** in the menu bar. Both check the release marked **Latest**.
+
+If you're in the pilot, “Misha is up to date” can still mean there's a newer prerelease. Check [all releases](https://github.com/dumdummisha/desktop-downloads/releases) and read the notes for the build you want. To install a newer 0.2 prerelease, wait for work to finish, quit Misha and replace `Misha.app` with the copy from that release's ZIP. Leave `~/.misha/app` in place.
 
 When a newer version finishes downloading, you can:
 
@@ -66,8 +72,8 @@ Your data stays in `~/.misha/app`. A newer version can upgrade it. [An older bui
 1. Turn off **Open at login**. If Misha still appears under **System Settings › General › Login Items**, remove it there.
 2. Pause Misha and wait for Home to confirm “I stopped my workers…” [If it can't confirm, stop here](#pause). Choose **Quit Misha**. If you haven't finished setup, you can quit directly.
 3. Copy anything you want to keep from `~/.misha/app/work` and `~/.misha/app/workers/worktrees`. In Finder, press `Cmd-Shift-G` to open a folder by path.
-4. Check whether another program needs the [browser helper](#remove-extension). Its launcher points inside `Misha.app`, so deleting the app can break that program's Slack connection.
-5. Move `Misha.app` to the Trash. To erase local settings, history, fetched Slack files and worker checkouts too, move `~/.misha/app` to the Trash.
+4. If you use Misha Browser with another program, check how that program starts the [browser helper](#remove-extension). Misha's launcher points inside `Misha.app`, so deleting the app can break that program's Slack connection.
+5. Move `Misha.app` to the Trash. To remove local settings, history, fetched Slack files and worker checkouts too, trash `~/.misha/app`. The files remain in the Trash until you empty it.
 6. If `~/Library/Caches/com.michaljarnot.misha.ShipIt` exists, trash it to remove any pending update.
 
 ### Remove the browser extension and the native host {#remove-extension}

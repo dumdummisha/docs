@@ -23,13 +23,13 @@ The clone can read the checkout code and point you to the condition that control
 
 Now you're asking what happened to a particular order. The code alone can't tell you. Misha can start a **worker**, a separate session of your AI app, to reproduce the bug or check logs it has access to.
 
-With approvals on, look for **Start work** on [Home](/use/home#approvals). Read the instructions before you click. If they say to fix the bug when you only wanted a diagnosis, decline with a note.
+With approvals on, look for **Start work** on [Home](/use/home#approvals). If the instructions say to fix the bug when you only wanted a diagnosis, decline with a note. If no card appears, [check the worker model](/operate/troubleshooting#worker-model).
 
 ## What happens if you ask for a fix? {#request-to-outcome}
 
 > Fix SHOP-142. Add a test for the $15 balance and send me the pull request. Leave the merge to me.
 
-Misha uses the workflow in your project's [Routines](/use/make-it-yours#routines). With the starting routines and the right tools, here's how this request should go:
+Misha uses the workflow in your project's [Routines](/use/make-it-yours#routines). With approvals on, each worker the clone requests waits for you on Home. With the starting routines and access to the tracker and repository, expect this sequence:
 
 1. A worker checks the evidence for the bug. If it can't see the logs or reproduce the problem, it reports what's missing.
 2. A coordinating worker gets the plan reviewed before anyone changes code. Code work happens in a separate Git checkout called a worktree.
@@ -62,9 +62,9 @@ Before passing a report back to the clone, Misha checks that the conversation st
 
 If a decision is yours, the clone can send you a private brief instead. Reply in that thread to [keep the same project](/use/projects#routing).
 
-## Who can start work? {#gate}
+## What you're approving {#gate}
 
-Misha checks the sender of a request. You can start work. A colleague needs **Can start work** in the [project handling the message](/use/projects#work). When several messages share a turn, every sender must qualify. A colleague without permission can still ask a question the clone can answer itself.
+You and [colleagues with permission](/use/projects#work) can ask for workers. Other colleagues can still ask questions the clone can answer itself.
 
 Each worker the clone starts needs its own OK while approval is on. **That approval covers the start, not the commands that follow.** A coordinating worker can start other workers itself. Those starts don't come back to Home.
 

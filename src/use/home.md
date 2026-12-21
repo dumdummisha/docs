@@ -22,9 +22,9 @@ A dot on Misha's face in the menu bar means you have a decision to make. Click t
 
 <figure class="shot"><img class="shot__image" src="/captures/v2-held-card.png" alt="A reply for #shop-frontend in the Shop project, with the original thread time, who asked, the draft and three buttons." width="1644" height="432" loading="lazy" decoding="async"></figure>
 
-**Send reply** posts the text on the card. **Decline** drops it. To ask for a different answer, choose **Add a note to my decline**, explain what needs changing and click **Decline with note**.
+Choose **Send reply** to post the text on the card or **Decline** to drop it. To explain why, choose **Add a note to my decline**, write your correction and click **Decline with note**.
 
-For example, “QA can test on dev now. Leave out the staging link.” Misha gets your note as feedback on this draft. It doesn't post the note in Slack. With approval on, any new draft gets its own card.
+For example, “QA can test on dev now. Leave out the staging link.” Misha treats your note as feedback on this draft and doesn't post the note in Slack. With approval on, any new draft gets its own card. If you need a new reply and none appears, ask again in Slack.
 
 Cards appear oldest first. Each shows who asked and when. If you have several projects, check the project name too.
 
@@ -64,7 +64,7 @@ If you aren't sure a reply went out, check here before sending it yourself. Home
 | Declined | You declined the card. |
 | Stopped | The worker stopped. For a pause, check the [status at the top of Home](/operate/manage#pause) for any workers Misha couldn't confirm stopped. |
 | No reply | The clone handled the message without posting. |
-| Not answered: paused, no longer routed, Misha restarted | Misha paused, the message no longer qualified or the app restarted. |
+| Not answered: paused, no longer routed, Misha restarted | Resume Misha, check the project rules or wait for the restart, then ask again. |
 | Not answered: signed out, out of usage | Sign in again or wait for your AI usage to reset, then ask again. |
 | Failed | Read the reason on the row. |
 | Outcome not known | Misha lost confirmation. The action may have succeeded. Check Slack before trying again. |
@@ -79,7 +79,7 @@ While Misha answers, you can see who asked, how many messages are waiting and wh
 
 ## Notifications {#notifications}
 
-After the first result appears in Recently, Home offers notifications once. Choose **Turn on** or **No thanks**. You can change your mind in **Settings › This Mac**. If notifications never appear, allow Misha in **System Settings › Notifications** too. Misha can't tell if macOS blocked them.
+After the first result appears in Recently, Home offers notifications once. Choose **Turn on** or **No thanks**, or decide later in **Settings › This Mac**. If notifications never appear, check **System Settings › Notifications** too, since Misha can't tell if macOS blocked them.
 
 Click an alert to open Home. Misha skips alerts while Home is in front and for decisions or failures it found at startup. Decision and failure alerts don't name people or quote messages. A [Slack outage alert](/operate/troubleshooting#alerts) can include workspace names or a folder path. Your Mac controls what shows on the lock screen.
 
@@ -87,7 +87,7 @@ Click an alert to open Home. Misha skips alerts while Home is in front and for d
 
 “Your OK is needed” means the first card arrived on an empty list. More cards can follow without another alert.
 
-If Claude Code signs out and ten messages fail, you get one alert. Misha groups failures by AI app and cause. A successful turn, even one without a reply, resets the alert.
+If Claude Code signs out and ten messages fail, you get one alert. Misha groups failures by AI app and cause until it successfully handles another message, even if it decides to stay quiet.
 
 ## The menu bar {#menu-bar}
 

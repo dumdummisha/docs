@@ -14,11 +14,18 @@ If you need to stop Misha now, [pause it in the menu bar](/operate/manage#pause)
 
 | What's wrong? | Start here |
 | --- | --- |
+| Misha posted the wrong answer | [Correct the post](#wrong-answer) |
 | I asked a question and nothing happened | [Find the message](#not-answered) |
 | Misha won't open | [Check the startup error](#couldnt-start) |
 | I can't get past Browser | [Connect the extension](#extension) |
 | Misha answers but won't start work | [Choose a worker model](#worker-model) |
 | I clicked Send but there's no reply in Slack | [Check Waiting for Slack](#waiting-for-slack) |
+
+## Correct a wrong answer {#wrong-answer}
+
+Pause Misha, then edit or delete the post yourself in Slack if your workspace allows it. If someone may have acted on the answer, post a correction in the same thread.
+
+Before resuming, check for other drafts on Home. If the clone was missing a fact, [add a project note](/use/make-it-yours#notes). If it shouldn't have answered that person, check [Who I ignore](/use/make-it-yours#ignore).
 
 ## Find a missing reply {#not-answered}
 
@@ -41,7 +48,7 @@ Wait while Misha tries again. It makes up to three attempts in total, except whe
 
 ### “I couldn't start.” {#couldnt-start}
 
-Open Misha from the menu bar if you can't see the window. While it says “Starting Misha…”, wait. If startup fails, look at the reason above **Retry**.
+Open Misha from the menu bar if you can't see the window. While it says “Starting Misha…”, wait. If startup fails, look at the reason above **Retry**. “Core” is Misha's background process.
 
 | Reason | What to do |
 | --- | --- |
@@ -124,7 +131,7 @@ Enable notifications in **Settings › This Mac** and allow Misha in macOS **Sys
 
 “Messages sent in that time were not seen” means the extension stayed connected but couldn't see your account's tab throughout the outage. Without that sentence, some messages may still arrive from the [browser queue](/privacy#browser-storage).
 
-Misha only tracks outages after setup while unpaused. Pausing or resuming clears the current outage. If the background process stops, timing waits for it to reconnect. An alert already sent still counts.
+Misha only tracks outages after setup while unpaused. Pausing or resuming clears the current outage. If the background process stops, timing waits for it to reconnect.
 
 ### A change in Settings didn't save {#not-saved}
 

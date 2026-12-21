@@ -10,7 +10,7 @@ outline: [2, 3]
 
 **Effective 18 December 2026.**
 
-Using Misha at work? Check [who may use it](#eligibility), [what you're responsible for](#your-responsibility) and [which other terms apply](#other-services). For the cost of Misha and your AI provider, see [pricing](#cost).
+Using Misha at work? Check [who may use it](#eligibility), [what you're responsible for](#your-responsibility), [which other terms apply](#other-services) and [what it costs](#cost).
 
 These terms cover the Misha app for macOS, the Misha Browser extension and its native host, this documentation site and the landing page at [dumdummisha.ai](https://dumdummisha.ai). By installing or using Misha, you agree to them.
 
@@ -44,9 +44,9 @@ You are responsible for everything your clone and its workers do, as if you had 
 
 Misha works through accounts you hold with other companies, and their terms apply to everything Misha does there. You are responsible for following them: Slack and your workspace's rules (Misha acts through your signed-in web session, not as a Slack app), Anthropic, OpenAI, Google and any other provider your AI apps use, and your employer's or client's policies on AI tools and data.
 
-### Cost {#cost}
-
 The publisher doesn't run these services, and their availability, limits and prices are theirs.
+
+### Cost {#cost}
 
 Misha itself is free, and your AI provider may charge you. The publisher may charge for Misha later, by changing these terms.
 

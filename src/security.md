@@ -17,6 +17,7 @@ The [browser extension and native host](https://github.com/dumdummisha/browser-e
 | Does Misha run a hosted service? | No. The app runs on the Mac. It contacts GitHub for updates. |
 | What leaves the Mac? | Slack receives reads and writes. Model providers receive messages, instructions, code, attachments and tool results. Workers can contact Git remotes, cloud services and other systems. [Data flows](/privacy#data-flows) |
 | Can we approve it as a Slack app? | There's no Slack app or bot user to approve. The extension uses the employee's signed-in tab. Check your workspace policy. [Browser permissions](/reference/permissions) |
+| Who can reach the clone? | [Project rules](/use/projects#who-gets-a-turn) determine which messages qualify. In General, even an unlisted colleague can reach it with a channel mention. Misha identifies colleagues by Slack names, which can change. |
 | Can we review replies first? | Yes, for the clone's posts through Misha. Approval starts on. It doesn't cover reads, including data already sent to a model, or a worker's use of its own tools. |
 | Do project folders confine access? | No. The clone's code reads aren't restricted to linked repositories. Workers can read and write as the Mac user. |
 | Does Pause stop everything? | It stops new turns and attempts to stop workers. Check Home for unconfirmed stops. Approved sends can still go out. [Pause behaviour](/operate/manage#pause) |
@@ -51,13 +52,13 @@ Files must come from the current conversation's folder, including when the owner
 
 Every requester in a turn must be the owner or match a person with **Can start work** in the project. A worker model must be set. A turn can check or stop live workers from its project, conversation and thread. In the owner's DM with themselves, the owner's own request can reach all live workers Misha started.
 
-The owner's identity comes from the Slack account ID. **Colleagues are matched by name.** Misha compares Slack handles, real names and display names without regard to case. A different account can adopt a listed display name and gain that person's access, including the ability to request work.
+Misha identifies the owner by Slack account ID. For colleagues it compares Slack handles, real names and display names without regard to case. A different account can adopt a listed display name and gain that person's access, including the ability to request work. A name change can also stop an ignore rule from matching.
 
 ## Workers {#workers}
 
 A worker is a separate AI session with the user's sign-ins, instructions, skills, agents, commands, hooks, plugins and MCP servers. An approved worker can run commands without asking again. A coordinating worker can start other workers without individual cards on Home.
 
-The implementer, reviewer, researcher and orchestrator profiles all request shell and edit tools. The `lite` profile requests no built-in tools. The AI app can expose more than a profile requests.
+The implementer, reviewer, researcher and orchestrator profiles all request shell and edit tools. An orchestrator can also start a `lite` worker, which requests no built-in tools. The AI app can expose more than a profile requests.
 
 | AI app | How worker permission requests are handled |
 | --- | --- |
@@ -94,7 +95,7 @@ Only the top frame of Misha's own page can call app commands. The app restricts 
 
 ## Signing and notarization {#signing}
 
-The [0.2.1 release notes](https://github.com/dumdummisha/desktop-downloads/releases/tag/v0.2.1) state that Apple notarized that download. The build requires a Developer ID signature (Michal Jarnot, team `869HU54VRB`) and uses the hardened runtime. Notarization is a separate release step. A default local build has no stapled ticket and fails the macOS notarization check.
+Apple notarized the [0.2.1 prerelease](https://github.com/dumdummisha/desktop-downloads/releases/tag/v0.2.1). The build requires a Developer ID signature (Michal Jarnot, team `869HU54VRB`) and uses the hardened runtime. Notarization is a separate release step.
 
 The app's one entitlement permits just-in-time compilation. Electron's Node inspector switches, `NODE_OPTIONS` and extra `file:` privileges are off. Running the executable as Node stays enabled for the local servers, relay and native host installer. Another program can run it that way under Misha's signature too. Consider any macOS grants to Misha available to such a program.
 
@@ -104,7 +105,9 @@ The app's one entitlement permits just-in-time compilation. Electron's Node insp
 
 - The clone can give a wrong answer under an employee's name. A marker can be copied, and [stealth mode](/use/make-it-yours#marker) removes it outside the owner's DM with themselves.
 - A Slack message, web page or attachment can influence a model. A worker may act on it with the user's permissions.
-- A Slack display name can match a colleague who has permission to start work. Keep [approval](/use/home#approvals) on to inspect each start the clone requests.
+- An [approval card](/use/home#approvals) shows the requester's Slack profile name, not a verified account ID. If the request looks unusual, confirm it with the person before starting work.
 - One model session spans a project's DMs and channels. Instructions to keep them separate don't guarantee confidentiality.
 - Local programs running as the same user can read records and reach the browser helper. Removing the app alone doesn't [erase those records](/privacy#deletion).
 - Changes to Slack's web client can break message capture or posting. There's no guaranteed recovery time.
+
+For security questions, email [michal@dumdummisha.ai](mailto:michal@dumdummisha.ai). Leave out private Slack messages and credentials.

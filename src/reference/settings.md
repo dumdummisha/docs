@@ -47,7 +47,7 @@ Approval doesn't cover reads or commands a worker runs after it starts. Turning 
 
 | Setting | Starts at | Effect |
 | --- | --- | --- |
-| Open at login | macOS login item state | Opens Misha when you log in. The switch waits for macOS to report the state. You may need to allow it in **System Settings › General › Login Items**. |
+| Open at login | Off on a new setup | Opens Misha when you log in. The switch reflects the login item state macOS reports. You may need to allow it in **System Settings › General › Login Items**. |
 | Notify me when a decision needs your OK or I couldn't answer | Off | Enables [decision, failure and Slack connection alerts](/use/home#notifications). Home offers this once after the first result in Recently. |
 | Read my coding sessions | Off | Lets the clone summarise Claude Code and OpenCode sessions on this Mac on your own requests. [Providers and summary cache](/privacy#session-catch-up) |
 
@@ -88,7 +88,7 @@ Click the title, edit it and choose **Save name** or **Cancel**. Misha trims spa
 - For an authorised code change in a linked repository, have a coordinating worker analyse the request, get the plan reviewed before coding and keep reviewing the pull request until a reviewer approves the final revision.
 - For a bug report, have a researcher check runtime evidence without changing anything. Fix confirmed problems through that workflow and answer misunderstandings directly.
 - Leave pull requests open unless **May merge** allows the merge and checks pass. If merging deploys to development, establish the destination and access, then verify the result. Report missing access. Leave merges that deploy to staging or production, and all releases, to the owner.
-- Review dependency updates one at a time, including Dependabot, Renovate and security updates. Flag potential breakage for the owner before merging.
+- Review dependency updates one at a time, including Dependabot, Renovate and security updates. Merge only where allowed and after checks pass. If an update could break something the code relies on, leave the decision to the owner.
 - Give each review its own reviewer, using another provider's model when available in the same app. If the reviewer hits a usage limit, tell the requester and brief the owner about the reset time if known. Wait for a request to resume after the reset instead of switching models.
 - For another person's repository, file a short ticket linked to the work and assign it to a known owner. Report the link or missing access. Get the other person's approval before changing their code.
 

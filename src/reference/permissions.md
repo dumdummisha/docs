@@ -18,7 +18,7 @@ The extension watches Slack's live connection and passes [selected fields](#slac
 
 For reads and posts, the extension runs a [fixed set of Slack calls](#slack-transport-limits) in your tab. It reads Slack's own request addresses from the page's resource timing and keeps session fields from the latest request per workspace in memory while the page is open. It doesn't keep the full request URL, arguments or token from those addresses.
 
-Before each call it reads Slack's current activity session from page storage. It doesn't change the page's storage or start a new activity session. All scripts come with the extension.
+Before each call it checks page storage for the ID Slack uses to group requests during a period of activity. It reuses that ID if present, without starting or extending the session or changing the page's storage. All scripts come with the extension.
 
 ## Every permission {#summary}
 
@@ -54,7 +54,7 @@ The browser registration for `misha.browser_bridge` names only this extension. M
 
 The socket is local to your Mac account. Other programs running as you can connect to it and read or post through your signed-in Slack tab. [Remove the helper and its registration](/operate/manage#remove-extension)
 
-## No macOS permissions {#macos-grants}
+## Accessibility, Screen Recording and Full Disk Access {#macos-grants}
 
 The extension and the helper need no macOS permission. The Misha app asks for no Accessibility, Screen Recording or Full Disk Access: it doesn't move your mouse, press keys or capture your screen, and the extension takes no screenshots.
 

@@ -181,12 +181,43 @@
   font-weight: 600;
 }
 
-.vp-doc :is(p, li, td, th, h2, h3) {
+.vp-doc :is(p, li, code, h2, h3) {
   overflow-wrap: anywhere;
 }
 
 .vp-doc td {
   vertical-align: top;
+}
+
+.try-draft__text {
+  display: none;
+}
+
+/* At the theme's phone breakpoint the lettering in the full approval card becomes too small to read. */
+@media (max-width: 639px) {
+  .vp-doc .try-actions a {
+    width: 100%;
+    text-align: center;
+  }
+
+  .try-draft .shot__image {
+    display: none;
+  }
+
+  .try-draft__text {
+    display: block;
+    padding: 16px;
+    background: var(--dm-status-wait-tint);
+  }
+
+  .try-draft__text p {
+    padding: 12px;
+    background: var(--dm-surface-200);
+  }
+
+  .vp-doc :is(td, th) {
+    padding: 8px;
+  }
 }
 
 .shot {

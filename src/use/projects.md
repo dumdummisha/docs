@@ -23,13 +23,13 @@ Open **Settings › New project**, give it a name and choose **Save name**.
 2. Add **People** by Slack name. Only you and the people on this list can get an answer in the project's channels. Someone left off the list won't get an answer there through General either.
 3. Add the **Folders** with the team's code. These point Misha to the right repositories. They don't restrict which files it can read.
 
-Each project also has its own [voice, workflows, ignore list and notes](/use/make-it-yours#project). Check those before you use it. A new project copies them once from General, **including General's notes**. Changes you make later stay in that project. Its conversations start empty, and it doesn't inherit channels, people or folders.
+Check the project's [voice, workflows, ignore list and notes](/use/make-it-yours#project) before using it. Misha copies these once from General, including any notes you've saved there. Later edits stay in the project where you make them. Conversations start empty.
 
 ## What happens outside Shop? {#general}
 
 Every setup has a project called General. It covers channels you haven't assigned anywhere else, even if you skipped the project step during setup.
 
-In General's channels, anyone you haven't ignored can reach the clone by mentioning you or replying in a qualifying thread. Adding people to General **doesn't** close those channels to everyone else. To limit a channel to a list of people, put it in a separate project.
+In General's channels, anyone you haven't ignored can reach the clone by mentioning you or replying in a thread you're in. Adding people to General doesn't close those channels to everyone else. To limit a channel to a list of people, put it in a separate project.
 
 General's People list lets someone reach Misha by DM and lets you give them permission to start work in General. Its Channels list lets you switch on **Answer without a mention** for specific channels.
 
@@ -49,7 +49,7 @@ For example, Max can ask for work in Shop but lose that ability in a DM if you a
 
 Your DM with yourself uses General. One exception: if Misha sent you a private brief, your replies in that thread go back to the project that sent it. If you've since deleted that project, they go to General.
 
-## Which messages get a look? {#who-gets-a-turn}
+## Messages that reach the clone {#who-gets-a-turn}
 
 Misha calls each pass over a message or group of messages a *turn*. The clone can reply, react or say nothing.
 
@@ -63,7 +63,7 @@ The clone is meant to answer colleagues' project and technical questions. [Talki
 
 You can. For anyone else, turn on **Can start work** beside their name in the project that will handle the message. If Misha groups several people's messages together, everyone in the group needs permission.
 
-Misha recognises you by your Slack account ID. For colleagues it matches a handle, display name or real name, ignoring case and a leading `@`. A colleague can change their display name to match someone on your list. Consider that before granting access or [turning off approvals](/security#residual-risks).
+Misha recognises you by your Slack account ID. For colleagues, it matches a handle, display name or real name, ignoring case and a leading `@`. Someone who changes their display name to match a listed colleague can [gain that colleague's access](/security#residual-risks), including permission to start work.
 
 For code changes, workers are told to use a separate Git worktree. **May merge** tells them which repositories they may merge in. It's an instruction, not a permission check. In your DM with yourself the clone can consult folders across projects, and the merge instructions include every folder with **May merge** on. [Follow a request through a worker](/use/workflows)
 

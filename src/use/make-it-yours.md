@@ -34,7 +34,7 @@ You can edit or forget a note later. Notes survive a fresh conversation. The clo
 
 ### Personality {#personality}
 
-Under **How I sound here**, describe the kind of reply you'd like to read.
+The [starting personality](/reference/settings#personality) allows a dry joke when someone teases the clone. Under **How I sound here**, describe the kind of reply you'd like to read.
 
 > Give QA the steps to reproduce it. Save the jokes for when the bug is fixed.
 
@@ -56,15 +56,13 @@ The example needs a worker with access to your tracker. Writing a routine doesn'
 
 Add a Slack name and choose **Never answer** or **Only when they use my emoji**. The second option still requires a message that would normally [reach the clone](/use/projects#who-gets-a-turn). If more than one entry matches, **Never answer** wins.
 
-Misha checks Slack names, which can change. If a display name stops matching, update the entry. Misha may still have the previous name. Removing someone from this list only removes the restriction.
+If a display name changes, update the entry. Misha may still know the person by their old name, so use their Slack username if it hasn't changed. Removing someone from this list only removes the restriction.
 
 ### Our conversation {#conversation}
 
 **Start a fresh conversation** when you want the clone to stop using earlier exchanges in this project. It starts over in the selected AI app. Your notes stay, as do the app's [old transcripts](/privacy#other-records).
 
-## Settings for everyone {#your-ai}
-
-The three tiles at the top of Settings apply to every project.
+## Settings for every project {#your-ai}
 
 **Your AI** lets you choose Claude Code, OpenCode, Codex or Antigravity. Pick a model and effort separately for **Answering** and **Workers**. For example, you can have one model answer Slack questions and another review code, as long as your app offers both.
 
@@ -72,9 +70,7 @@ Switching apps doesn't move the conversation. Switch back and each project picks
 
 ### Approval and voice {#approvals}
 
-Leave **Require my approval** on to see drafts and worker requests on [Home](/use/home#approvals). It starts on. A worker you start can run commands without asking again.
-
-Turn it off and the next reply, edit, file, reaction or permitted worker start can go ahead automatically. Existing cards still wait. If you ask Misha in your DM with yourself to message someone else, you'll always get a card for that send.
+Leave **Require my approval** on to see drafts and worker requests on [Home](/use/home#approvals). It's on by default. Before switching it off, check [which messages still need your OK](/use/home#approval-off).
 
 ### Marker and stealth {#marker}
 

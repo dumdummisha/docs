@@ -11,12 +11,12 @@ next:
 
 If a colleague sent you this page, they use Misha to answer questions in Slack. You'll see their usual name and photo even when their AI clone wrote the reply.
 
-Want the person? Say **“I'd like to hear from you directly, please.”** The clone is told to leave that conversation to them. If it's urgent, contact your colleague directly. Misha can't promise when they'll read it.
+Want the person? Say so in your own words, for example “I'd like to hear from you directly, please.” The clone is told to leave that conversation to them. If it's urgent, contact your colleague directly. Misha can't promise when they'll read it.
 
 ## Who wrote this? {#how-to-tell}
 
 <figure class="chat-illustration">
-  <figcaption class="chat-illustration__label">Example thread in #shop-backend. We added the labels in brackets. Slack shows Leo's name on both replies.</figcaption>
+  <figcaption class="chat-illustration__label">In this example, Leo is your colleague. Slack shows his name on both replies in #shop-backend. We added the labels in brackets.</figcaption>
   <ol class="chat-illustration__messages">
     <li class="chat-message">
       <p class="chat-message__meta"><strong>Emma Lee</strong> 23:04</p>

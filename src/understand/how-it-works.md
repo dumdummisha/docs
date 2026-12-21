@@ -9,7 +9,7 @@ next: false
 
 # How Misha works
 
-If you close Misha's window, it can still answer Slack. If you close the Slack tab, it stops hearing new messages. The difference is where the work happens.
+If you close Misha's window, it can still answer Slack. If you close the Slack tab, it stops hearing new messages.
 
 ## What runs where {#what-runs-where}
 
@@ -27,7 +27,7 @@ There's no Misha backend in the cloud. Your Mac needs to be awake with Misha run
 
 Misha uses the account you're signed in to in Chrome or Brave. You don't install a Slack app or create a bot user. Your organisation's rules still apply.
 
-The extension makes Slack requests inside your tab. Your session token stays in the browser and goes only to your workspace's Slack address. Misha uses Slack's existing activity session if there's one open, without starting or extending it. The extension doesn't write to the page's storage. [How files and credentials travel](/reference/permissions#where-slack-credentials-go)
+The extension makes Slack requests inside your tab. Your session token stays in the browser and goes only to your workspace's Slack address. [How the extension uses your Slack session](/reference/permissions#purpose)
 
 The helper uses a local socket. Other programs running as your Mac user can also connect to it and make Slack calls as you. If Slack changes its web client, Misha can lose the ability to read or post until the extension catches up. There's no guaranteed fix time.
 
@@ -64,7 +64,7 @@ The app decides what to allow from the sender and conversation. Typing “the ow
 
 The clone can check or stop live workers from the same project, conversation and thread. On your own request in your DM with yourself, it can do that for all live workers it started.
 
-Misha's code tools read the Git working tree, including uncommitted changes. They skip ignored, untracked files. Linking a repository tells the clone where to look, but the gate doesn't check the repository against that list.
+Misha's code tools read the Git working tree, including uncommitted changes. They skip untracked files that Git ignores. Linking a repository tells the clone where to look, but the gate doesn't check the repository against that list.
 
 Misha requests no shell, file editing, browsing or personal tools for the clone. Codex and Antigravity still load your instructions and skills. Antigravity also keeps its own file reads, search and web tools. These bypass Misha's gate.
 

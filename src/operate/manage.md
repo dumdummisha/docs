@@ -1,6 +1,6 @@
 ---
 title: Control and maintain Misha
-description: "Pause Misha, know what closing the window and quitting do, how it updates itself, and remove it: the app, the browser extension and its native host, and what removal can't erase."
+description: "Pause replies, check that workers stopped, install an update or remove Misha without losing unfinished work."
 prev: false
 next:
   text: Troubleshooting
@@ -9,88 +9,83 @@ next:
 
 # Control and maintain Misha
 
-Misha answers while it runs. This page covers stopping it, what each way of stopping does to the clone and its workers, getting a new version and removing it. Approving what goes out is on [Home](/use/home), and what to do about a problem Misha shows is in [Troubleshooting](/operate/troubleshooting).
+Closing the window leaves Misha running. To stop new answers, click Misha's face in the menu bar and choose **Pause Misha**.
 
 ## Pause Misha {#pause}
 
-Pause is the brake: it stops the clone and tries to stop its workers until you resume. Click **Pause** in the header of Home or Settings, or choose **Pause Misha** in the menu bar's Misha menu. Both change to **Resume** and **Resume Misha** while paused. Nothing in Slack pauses Misha; a message in your self-DM saying "pause" is an ordinary message to the clone.
+You can also click **Pause** at the top of Home or Settings. Typing “pause” in Slack won't do it.
 
-While Misha is paused:
+Misha cancels the answer in progress, drops waiting messages and tries to stop its workers, including any workers they started. It leaves your own AI sessions alone.
 
-- The clone cancels the answer it is writing, and every message that was waiting ends as not answered ([Recently](/use/home#recently) says "Not answered: paused"). No message gets a turn, yours in your self-DM included.
-- No worker starts on the clone's work, and Misha tries to stop the running ones, including the workers they started. It tries only for workers Misha started for the clone: the Claude Code, OpenCode, Codex and Antigravity sessions you run yourself, and their workers, keep running.
-- Misha keeps no backlog. A message written while it is paused is dropped, and after you resume it answers new messages only, so ask again where one matters.
-- A stopped worker isn't restarted, and its report reaches nobody, so whoever asked hears nothing unless you tell them. What the worker had already changed stays as it is.
-- Cards still waiting for your OK stay on Home. **Send reply** and the other sends and plain **Decline** still work; **Start work** and **Add a note to my decline** are disabled until you resume ([Home](/use/home#approval-off)). Pausing doesn't cancel a call you already approved: one under **Waiting for Slack** may still go out: Misha checks it again when Slack can be reached and doesn't send it if the check fails ([what it waits for](/operate/troubleshooting#waiting-for-slack)). A call already on its way to Slack may still arrive.
-- The pause survives quitting: Misha opens paused, and tries again to stop any worker an earlier run left.
+**Check the top of Home before you walk away.** An empty **Working now** list isn't confirmation.
 
-Pause is all or nothing. To stop one worker, ask the clone in your self-DM. Who gets an answer from the clone, and when, is set per project: see [Projects](/use/projects).
+| What Home says | What to do |
+| --- | --- |
+| “I'm still stopping…” | Wait for the worker to stop. |
+| “I couldn't confirm that … stopped” | Stay paused. Quit and reopen Misha to retry the stop. If the warning returns, follow [the steps below](#unconfirmed). |
+| “I stopped my workers and won't answer the messages that were waiting.” | Misha confirmed the stops. The shorter “I won't answer the messages that were waiting” alone doesn't confirm them. |
 
-Home's top card says "I'm paused." and how the stop is going:
+<a id="unconfirmed"></a>
 
-| The line under it says | What it means | What to do |
+If Misha still can't confirm a stop, treat the worker as running. Keep `~/.misha/app/workers` so Misha can find the run again. Check the repository or service named in the job for changes. If you need to stop a separate build or deployment, cancel it in that service. [Contact Michal](/operate/troubleshooting#asking-for-help) with the warning before removing Misha.
+
+You can still approve a draft or decline a card while paused. Starting work or declining with a note requires you to resume. Anything you already approved can [go out when Slack reconnects](/operate/troubleshooting#waiting-for-slack).
+
+Pausing doesn't reverse a merge, cancel a build or recall a message. Stopped workers don't restart or send a report. If someone is expecting an update, tell them yourself.
+
+Click **Resume** or **Resume Misha** to answer new messages. Misha remembers a pause across restarts and won't answer messages from the pause later. To stop just one worker instead, [ask in your DM with yourself](/use/workflows#follow-and-take-over).
+
+### Close, quit or disconnect? {#pause-close-quit}
+
+| Action | New Slack messages | Running workers |
 | --- | --- | --- |
-| "I'm still stopping *the worker's name*." | Misha asked the worker to stop and is waiting for it to end. | Wait. |
-| "I couldn't confirm that *the worker's name* stopped; it may still be running." | The stop didn't confirm, so the worker may still be running. | Stay paused, then quit and open Misha again: every start tries again to stop the workers an earlier run left. If the top card still can't confirm, [ask for help](/operate/troubleshooting#asking-for-help). |
-| "I stopped my workers and won't answer the messages that were waiting." | Misha confirmed that every worker on the clone's work has stopped. | Nothing. |
+| Close Misha's window | Misha keeps answering | Keep running |
+| Pause Misha | Skipped | Misha tries to stop them |
+| Quit Misha | No answers until you reopen it | Misha tries to stop them and checks again next launch |
+| Close the browser or Slack tab | Misha can't hear them | Keep running |
 
-Each line ends with "A message already sent to Slack may still arrive. When you resume, I'll answer new messages only." Wait for the top card to say "I stopped my workers…". An empty **Working now** doesn't confirm it, and "I won't answer the messages that were waiting" alone, shown before Home has read the stops, is not a confirmation either. Don't delete Misha's worker records on the strength of an empty list.
+To bring the window back, choose **Open Misha** in the menu bar, click the Dock icon or open a Misha notification. [Open at login](/use/home#login) starts Misha with the window hidden unless you still need to finish setup.
 
-Pause can't undo what has left your Mac: a posted message, merged pull request, edited ticket or deploy stays, and a build or CI run may still finish. To correct something in public, write there yourself.
-
-### Pause, close, quit or disconnect {#pause-close-quit}
-
-| You | The clone | Workers Misha started | Slack messages |
-| --- | --- | --- | --- |
-| Pause | Answers nothing | Misha tries to stop them (check Home's top card) | Received, dropped, never answered later |
-| Close the window | Keeps answering from the menu bar | Keep running | Taken in as usual |
-| Quit Misha | Stops | Misha tries to stop them as it quits; the next start tries again for any left | Not taken in, and not answered when Misha returns |
-| Close Slack or the browser | Hears nothing | Keep running | Not heard; see [Troubleshooting](/operate/troubleshooting#slack-unheard) |
-
-Closing the window only hides it. Misha keeps running, and its face stays in the menu bar. **Open Misha** in the menu, a click on one of its notifications, its Dock icon or opening Misha again brings the window back. When macOS opens Misha at login, the window stays hidden and only the menu bar icon shows, unless first run isn't finished: Misha can't answer before that, so it opens the window.
-
-**Quit Misha** in the menu bar's Misha menu (or Cmd-Q, or logging out of macOS) stops it. Misha tries to stop the workers it started before it exits, which isn't a guarantee, and quitting and opening Misha again is how you retry a stop that didn't confirm. To keep Misha out of the way without stopping it, close the window; to stop it from answering, pause.
+Choose **Quit Misha** in the menu bar or press `Cmd-Q` to exit. Logging out of macOS quits Misha too.
 
 ## Updates {#updates}
 
-Misha updates itself. At launch and once a day it checks [its releases on GitHub](https://github.com/dumdummisha/desktop-downloads) for a newer version, downloads it in the background, and installs it the next time Misha quits. There is nothing to turn on or off.
+Misha checks GitHub when it starts and once a day. You can also choose **Check for updates** in the menu bar. Both check the release marked **Latest**.
 
-The menu bar's Misha menu shows where an update stands, such as **Misha is up to date**, and has **Check for updates**. Once a new version is downloaded, the menu says so and offers **Restart to update**, and Home and Settings show "Misha *version* is ready. It installs when Misha restarts.", naming the version it downloaded, with a **Restart** button. Restarting quits Misha, installs the new version and opens it. Quitting tries to stop the workers Misha started, so restart when none is running.
+The updater skips prereleases. You can compare versions on the [releases page](https://github.com/dumdummisha/desktop-downloads/releases).
 
-If a check or a download fails, the menu says so, and Misha tries again at the next check. Misha installs only a version newer than the one it runs, signed like it, and replaces Misha.app where it is.
+When a newer version finishes downloading, you can:
 
-Your data in `~/.misha/app` stays, and a newer Misha may migrate it. An older build refuses a data format it can't read and shows "I couldn't start" with the reason ([Data saved by a newer Misha](/operate/troubleshooting#newer-data)).
+- Keep working. Misha installs the update when you quit.
+- Choose **Restart to update** in the menu, or **Restart** on Home or Settings. Misha asks first if restarting would discard unsaved changes or interrupt work.
 
-Each start also installs Misha's native host again, naming the app where it now is, so moving Misha.app needs no extra step. If Home then says "My extension is too old for this app.", see [Troubleshooting](/operate/troubleshooting#extension).
+The menu shows the result of the check. If a check or download fails, Misha tries again at the next check. It replaces the app in place and requires a newer version with [the same signing identity](/security#signing).
+
+Your data stays in `~/.misha/app`. A newer version can upgrade it. [An older build may refuse to open it](/operate/troubleshooting#newer-data). Each launch registers the browser helper again, even if you've moved the app. If the extension no longer connects, [check its version](/operate/troubleshooting#extension).
 
 ## Remove Misha {#remove}
 
-Removing Misha is three separate jobs. Do the first alone to stop using it; do the others only if you also want the browser setup gone.
+**Save unfinished work before you delete the data folder.** Workers can leave changes in their own checkouts that you've never pushed or copied into your repository.
 
 ### Remove the app
 
-A worker's unpushed or uncommitted changes can sit in Misha's folders, not in your repository: its work folder `~/.misha/app/work` and its worktrees in `~/.misha/app/workers/worktrees`. Trashing `~/.misha/app` deletes them, so quit Misha and copy out what you want before you trash anything.
-
-1. If **Open at login** is ticked in the menu bar's Misha menu, untick it. If Misha is still listed afterwards, remove it in System Settings › General › Login Items.
-2. Stop Misha. Once setup is finished, choose **Pause Misha** unless Misha is already paused, wait for the top card on Home to say "I stopped my workers…", then choose **Quit Misha**. Stopping is a try: if the card says a worker may still be running, don't go on. While setup is unfinished the menu has no **Pause Misha**; choose **Quit Misha** directly.
-3. Copy out the changes you want from `~/.misha/app/work` and `~/.misha/app/workers/worktrees`.
-4. Programs that share Misha's browser helper can lose Slack access once the app is gone: read [the next section](#remove-extension) first. Then move Misha.app to the Trash.
-5. Move `~/.misha/app` to the Trash. It holds your settings and notes, the record of what Misha did (Recently), Slack files it fetched, its work folder, the clone's folder and its records and worktrees of workers. Trashing the app alone doesn't erase them. If you turned on session catch-up, its summary cache in `~/.misha-coding` stays too ([what it holds](/privacy#session-catch-up)).
-6. If `~/Library/Caches/com.michaljarnot.misha.ShipIt` exists, move it to the Trash too. It holds an update Misha downloaded and hadn't installed yet.
+1. Turn off **Open at login**. If Misha still appears under **System Settings › General › Login Items**, remove it there.
+2. Pause Misha and wait for Home to confirm “I stopped my workers…” [If it can't confirm, stop here](#pause). Choose **Quit Misha**. If you haven't finished setup, you can quit directly.
+3. Copy anything you want to keep from `~/.misha/app/work` and `~/.misha/app/workers/worktrees`. In Finder, press `Cmd-Shift-G` to open a folder by path.
+4. If you use Misha Browser with another program, check how that program starts the [browser helper](#remove-extension). Misha's launcher points inside `Misha.app`, so deleting the app can break that program's Slack connection.
+5. Move `Misha.app` to the Trash. To remove local settings, history, fetched Slack files and worker checkouts too, trash `~/.misha/app`. The files remain in the Trash until you empty it.
+6. If `~/Library/Caches/com.michaljarnot.misha.ShipIt` exists, trash it to remove any pending update.
 
 ### Remove the browser extension and the native host {#remove-extension}
 
-Misha's helper for the browser is the native host. It serves every program that uses the extension, and its launcher points at the executable inside Misha.app. Once the app is gone, those programs can lose their Slack access even if you leave the extension and the registration installed, so decide about them before you trash the app. Misha installs the host again each time it starts, so remove it after Misha is gone.
+If you're done with the helper, remove it **after** the app. Otherwise Misha registers it again the next time it starts.
 
-1. Remove the extension on the browser's Extensions page (`chrome://extensions` or `brave://extensions`). If you copied the unpacked extension folder somewhere, delete that copy yourself.
-2. Move `~/.misha/browser-bridge` to the Trash. It holds the launcher.
-3. Delete `misha.browser_bridge.json` from `NativeMessagingHosts` in each browser's profile folder under `~/Library/Application Support`: `Google/Chrome` and `BraveSoftware/Brave-Browser`. Only a browser that has a profile on this Mac has one.
+1. Remove Misha Browser at `chrome://extensions` or `brave://extensions`. Delete any unpacked copies you made.
+2. Move `~/.misha/browser-bridge` to the Trash.
+3. Remove `misha.browser_bridge.json` from each browser's `NativeMessagingHosts` folder. [See the exact paths](/reference/permissions#native-host).
 
 ### What removal can't erase
 
-- **Your AI apps' sessions.** Claude Code, OpenCode, Codex and Antigravity keep the clone's and workers' conversations in their own data, under your accounts. Delete them there.
-- **Slack's copies.** What the clone posted, edited and reacted to stays in Slack; delete it there.
-- **What workers made outside Misha's folders.** Pushed branches, pull requests, ticket edits and files stay where they were made.
-- **A terminal workers store.** If you run `workers-mcp` yourself, it keeps its own records, by default in `~/.misha/workers`, which removing Misha doesn't touch.
+Slack posts, AI app transcripts, pushed branches, tickets and files outside Misha's folders stay where they are. If you run `workers-mcp` separately, its records in `~/.misha/workers` stay too.
 
-[Privacy](/privacy) says where your data goes and what each party keeps.
+Session summaries live separately in `~/.misha-coding`. [See how to delete your data](/privacy#deletion), including the shared summary cache.

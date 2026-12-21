@@ -4,14 +4,14 @@ The quickest fix is the **Suggest a change to this page** link on every page. It
 
 ## Keep it public-safe
 
-Everything here is public. Examples use made-up people only (Leo Novak, the owner; Emma Lee and Max Becker, colleagues) in a made-up Shop workspace and `#shop-backend`. Leave out email addresses, internal ids, private URLs, personal file paths and anything copied from private source code. Check what you commit before each push, because a pushed commit cannot be taken back.
+Everything here is public. Examples use made-up people only (Leo Novak, the owner; Emma Wong and Max Becker, colleagues) in a made-up Shop workspace and `#shop-backend`. Leave out email addresses, internal ids, private URLs, personal file paths and anything copied from private source code. Check what you commit before each push, because a pushed commit cannot be taken back.
 
 ## Add a screenshot
 
 Screenshots are PNG files in `src/public/captures/`. A screenshot goes into a page as a figure, so it gets the site's screenshot styling, its size and lazy loading:
 
 ```html
-<figure class="shot"><img class="shot__image" src="/captures/v2-home.png" alt="What the screenshot shows" width="2200" height="3296" loading="lazy" decoding="async"><figcaption class="shot__caption">The caption under it.</figcaption></figure>
+<figure class="shot"><img class="shot__image" src="/captures/v2-home.png" alt="What the screenshot shows" width="2200" height="3500" loading="lazy" decoding="async"><figcaption class="shot__caption">The caption under it.</figcaption></figure>
 ```
 
 Give `width` and `height` the PNG's pixel size, so the page doesn't move while the image loads.

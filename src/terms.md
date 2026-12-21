@@ -1,6 +1,6 @@
 ---
 title: Terms of use
-description: "The Dumdum Misha terms of use: who offers Misha, what Misha changes on your Mac, what you are responsible for when your clone acts as you, other services' terms, AI mistakes, no warranty, liability and ending use."
+description: "Terms for using Misha at work or on your own Mac, including your responsibility for Slack posts and worker actions."
 prev: false
 next: false
 outline: [2, 3]
@@ -8,7 +8,13 @@ outline: [2, 3]
 
 # Terms of use
 
-**Effective 18 December 2026.** These terms cover the Misha app for macOS, the Misha Browser extension and its native host, this documentation site and the landing page at [dumdummisha.ai](https://dumdummisha.ai). By installing or using Misha, you agree to them. What happens to your data is in the [privacy policy](/privacy), and what Misha can reach is on [Security](/security).
+**Effective 18 December 2026.**
+
+Using Misha at work? Check [who may use it](#eligibility), [what you're responsible for](#your-responsibility), [which other terms apply](#other-services) and [what it costs](#cost).
+
+These terms cover the Misha app for macOS, the Misha Browser extension and its native host, this documentation site and the landing page at [dumdummisha.ai](https://dumdummisha.ai). By installing or using Misha, you agree to them.
+
+What happens to your data is in the [privacy policy](/privacy), and what Misha can reach is on [Security](/security).
 
 ## Who offers Misha {#publisher}
 
@@ -38,7 +44,13 @@ You are responsible for everything your clone and its workers do, as if you had 
 
 Misha works through accounts you hold with other companies, and their terms apply to everything Misha does there. You are responsible for following them: Slack and your workspace's rules (Misha acts through your signed-in web session, not as a Slack app), Anthropic, OpenAI, Google and any other provider your AI apps use, and your employer's or client's policies on AI tools and data.
 
-The publisher doesn't run these services, and their availability, limits and prices are theirs. Misha itself is free, and your AI provider may charge you. The publisher may charge for Misha later, by changing these terms.
+The publisher doesn't run these services, and their availability, limits and prices are theirs.
+
+### Cost {#cost}
+
+Misha itself is free, and your AI provider may charge you. The publisher may charge for Misha later, by changing these terms.
+
+### Trademarks
 
 Dumdum Misha is not affiliated with or endorsed by Slack, Anthropic, OpenAI, Google or the makers of OpenCode. Their names and the other product names on this site are their owners' trademarks.
 
@@ -53,7 +65,11 @@ Don't use Misha to:
 
 ## Licences {#licences}
 
-You may install and use the Misha app for yourself, personally and for your own work, including work for an employer. You may not redistribute, sell or resell it, or reverse engineer or decompile it, except where the law gives you that right regardless of these terms. The Misha Browser extension and this site's code and prose are open source under the Apache License 2.0, which governs them. The Dumdum Misha name, mascot and app icon are brand artwork and are not licensed for reuse. Electron's and Chromium's licence files are in `Misha.app/Contents/Resources`.
+You may install and use the Misha app for yourself, personally and for your own work, including work for an employer. You may not redistribute, sell or resell it, or reverse engineer or decompile it, except where the law gives you that right regardless of these terms.
+
+The Misha Browser extension and this site's code and prose are open source under the Apache License 2.0, which governs them. The Dumdum Misha name, mascot and app icon are brand artwork and are not licensed for reuse.
+
+Electron's and Chromium's licence files are in `Misha.app/Contents/Resources`.
 
 ## The AI can be wrong {#ai-mistakes}
 

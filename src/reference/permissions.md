@@ -1,6 +1,6 @@
 ---
 title: Browser permissions
-description: "The few permissions the Misha Browser extension asks for, what each is used for, what it does in your Slack tab, and what Misha puts on your Mac for it."
+description: "Check the four permissions and two Slack addresses Misha Browser requests, how it uses your Slack session and what it stores."
 prev: false
 next: false
 outline: [2, 3]
@@ -8,23 +8,21 @@ outline: [2, 3]
 
 # Browser permissions
 
-The Misha Browser extension does one job: it connects your signed-in Slack tab to the Misha app on your Mac. It asks for four browser permissions and access to two Slack addresses. It reads no other site, tab or request, and it needs no macOS permission.
+Misha Browser can read and post in Slack as you. It asks for access to `app.slack.com` for conversations and `files.slack.com` for attachments. It can't read your other sites or browsing history.
 
-What happens to messages once they reach the Misha app is in the [privacy policy](/privacy). This page covers the extension and the small helper Misha registers for it.
+The extension sees new messages arriving in your Slack tab **before** the Mac app checks your [project rules](/use/projects). An ignore list doesn't filter what reaches the browser.
 
 ## What it does in your Slack tab {#purpose}
 
-The extension works only on `app.slack.com`, the page where you use Slack in the browser. There it does three things:
+The extension watches Slack's live connection and passes [selected fields](#slack-transport-limits) from new messages to Misha. It skips edits and deletions. When Misha requests a file you can access, the extension downloads it and passes it to the app.
 
-- **Passes on new messages.** It watches Slack's own live connection and hands each new message the tab receives, in any conversation, to the Misha app. It keeps only the [fixed fields](#slack-transport-limits) the app reads, and it passes on no edits or deletions.
-- **Makes Slack calls for the app.** When the app asks, it runs a call from a [fixed list](#slack-transport-limits) in your tab, with your signed-in session, as you. That is how Misha reads and posts in Slack without a Slack app of its own. So that Slack accepts these calls, the watcher also reads the addresses of Slack's own XHR requests from the page's resource timing and keeps the session fields of Slack's latest call for each workspace, never the full address, the call's arguments or a token. The watcher keeps those fields while the page is open, and the extension includes them in Misha's Slack calls, because Slack answers a call made from the page only when it carries them. Right before each call, the extension reads Slack's own activity-session entry from the page's storage.
-- **Fetches files.** When the app asks for a file you can see in Slack, the extension downloads it from `files.slack.com` and hands it to the app.
+For reads and posts, the extension runs a [fixed set of Slack calls](#slack-transport-limits) in your tab. It reads Slack's own request addresses from the page's resource timing and keeps session fields from the latest request per workspace in memory while the page is open. It doesn't keep the full request URL, arguments or token from those addresses.
 
-It writes nothing to Slack's page, loads no code from the network, and runs only scripts shipped in its own package. It needs Chrome 140 or later, or Brave.
+Before each call it checks page storage for the ID Slack uses to group requests during a period of activity. It reuses that ID if present, without starting or extending the session or changing the page's storage. All scripts come with the extension.
 
 ## Every permission {#summary}
 
-These come from the manifest of the extension version the Misha app pins, `0.3.0` (`src/extension/manifest.json` in the public [browser-extension](https://github.com/dumdummisha/browser-extension) repository, commit [39191cf](https://github.com/dumdummisha/browser-extension/tree/39191cf17aa53f7861b9622cda6bcd34add3bab8)). The manifest asks for nothing else. You install the extension from its [Chrome Web Store listing](https://chromewebstore.google.com/detail/nhedacaoeaehebjdjbppfhfcofmmijbn).
+Install [Misha Browser from the Chrome Web Store](https://chromewebstore.google.com/detail/misha-browser/nhedacaoeaehebjdjbppfhfcofmmijbn) in Chrome 140 or later, or Brave. You can compare the prompts with the [0.3.0 manifest](https://github.com/dumdummisha/browser-extension/blob/39191cf17aa53f7861b9622cda6bcd34add3bab8/src/extension/manifest.json).
 
 | Permission | What it is used for |
 | --- | --- |
@@ -37,13 +35,13 @@ These come from the manifest of the extension version the Misha app pins, `0.3.0
 | <a id="observer-js"></a>Script `observer.js` on `app.slack.com` | Watches Slack's live connection for new messages. |
 | <a id="relay-js"></a>Script `relay.js` on `app.slack.com` | Checks what the watcher sends and passes it to the extension's background worker. |
 
-The two Slack addresses are where the extension runs and what it may read, not a list of everywhere its requests go: a download can follow redirects, and an upload goes to the address Slack names for it ([below](#where-slack-credentials-go)).
+The host permissions don't list every possible destination for file transfers. [Downloads can redirect and Slack supplies the upload URL](#where-slack-credentials-go).
 
 The manifest does not ask for `tabs`, `webRequest`, `webRequestBlocking`, `downloads`, `cookies`, `debugger`, `history`, `bookmarks` or access to all sites. The extension cannot read another site's page or see another site's requests.
 
-## What Misha puts on your Mac for it {#native-host}
+## Files on your Mac {#native-host}
 
-The extension reaches the Misha app through a small helper the browser starts, called a native host. The Misha app installs the helper itself each time it starts. Installing it touches your user folders only, so it asks for no administrator password.
+Chrome or Brave starts a helper called the native host. Misha registers it under your Mac account each time the app opens. It doesn't need an administrator password.
 
 | Where | What |
 | --- | --- |
@@ -52,19 +50,19 @@ The extension reaches the Misha app through a small helper the browser starts, c
 | `~/Library/Application Support/Google/Chrome/NativeMessagingHosts/misha.browser_bridge.json` | Tells Chrome to start the helper for this extension. Written only if Chrome's folder already exists. |
 | `~/Library/Application Support/BraveSoftware/Brave-Browser/NativeMessagingHosts/misha.browser_bridge.json` | The same for Brave, only if Brave's folder already exists. |
 
-The helper is registered under the name `misha.browser_bridge`, and the registration lets only this extension start it. Misha creates no browser profile and changes no browser setting. It does not install the extension: you add it yourself from the [Chrome Web Store listing](https://chromewebstore.google.com/detail/nhedacaoeaehebjdjbppfhfcofmmijbn). The helper only passes messages between the extension and the Misha app on your Mac, and writes none of them to disk.
+The browser registration for `misha.browser_bridge` names only this extension. Misha doesn't create browser profiles, change browser settings or install the extension for you. The helper doesn't save messages to disk.
 
-Programs you run as yourself can connect to the socket and ask for Slack calls, and can read or post without having the tab. Other users of the Mac can't open it, and it is not a network port. To remove the helper and its registration, see [Remove the browser extension and the native host](/operate/manage#remove-extension).
+The socket is local to your Mac account. Other programs running as you can connect to it and read or post through your signed-in Slack tab. [Remove the helper and its registration](/operate/manage#remove-extension)
 
-## No macOS permissions {#macos-grants}
+## Accessibility, Screen Recording and Full Disk Access {#macos-grants}
 
 The extension and the helper need no macOS permission. The Misha app asks for no Accessibility, Screen Recording or Full Disk Access: it doesn't move your mouse, press keys or capture your screen, and the extension takes no screenshots.
 
 ## What it keeps and what it can pass on {#slack-transport-limits}
 
-Messages saved in the browser queue survive a restart and stay there until the app acknowledges them. The queue holds at most 2,000 messages and has no age limit. When it is full, a new message is not stored and is counted as lost. The extension writes nothing else of yours to disk. The [privacy policy](/privacy#browser-storage) says more about what is stored and where.
+The browser stores up to 2,000 new messages until the app acknowledges them. They survive a browser restart and don't expire. When the queue is full, the extension counts new arrivals as lost. If it can't write to disk, it can hold another 2,000 in memory. Those don't survive a restart. [Browser storage](/privacy#browser-storage)
 
-These are the Slack Web API calls the extension makes when the app asks, and the message fields it keeps. It makes no other call, and the lists come from the extension's code.
+The extension limits Slack Web API calls and incoming fields to these lists:
 
 - **Reads:** `auth.test`, `chat.getPermalink`, `conversations.history`, `conversations.info`, `conversations.list`, `conversations.open`, `conversations.replies`, `emoji.list`, `search.messages`, `users.info`, `users.list`.
 - **Writes:** `chat.postMessage`, `chat.update`, `reactions.add`, `reactions.remove`, and for a file upload `files.getUploadURLExternal` and `files.completeUploadExternal`.
@@ -74,7 +72,11 @@ A message is new when it has no subtype or one of `thread_broadcast` and `file_s
 
 ## Where Slack's credentials go {#where-slack-credentials-go}
 
-Your Slack session token stays in your Slack tab. Only the extension's script inside that page reads it. It adds the token to a call and sends the call only to your workspace's own address on Slack's domain. It never gives the token to the Misha app. A file download goes through the extension's background worker. Downloads start at `files.slack.com` and follow redirects with cookies eligible for each destination. The extension accepts file bytes only from `https://files.slack.com` and sends no session token. An upload works the other way round: its bytes go to the upload address Slack's answer names, the extension doesn't check that address's host, and it refuses redirects.
+The script in your tab uses your session token only for calls to your workspace's HTTPS address on Slack's domain. It never gives that token to the Mac app.
+
+Downloads start at `files.slack.com`. The browser follows redirects with the cookies each destination is entitled to receive. The extension accepts file contents only if the final response comes from `https://files.slack.com`. It doesn't attach the Slack session token.
+
+Uploads go to the URL Slack returns. The extension doesn't check the host of that URL, but it refuses redirects for the upload itself.
 
 A credential someone wrote into a message or a file comes through like any other content. Scripts already running in your Slack page, such as Slack's own code or another extension's, already hold your session and are outside what this extension protects.
 

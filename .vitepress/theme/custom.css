@@ -150,6 +150,76 @@
   outline-offset: 3px;
 }
 
+.try-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.vp-doc .try-actions a {
+  padding: 10px 16px;
+  border: 2px solid var(--dm-ink);
+  color: var(--dm-ink);
+  background-color: var(--dm-surface-200);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.vp-doc .try-actions a:first-child {
+  background-color: var(--dm-misha);
+}
+
+.vp-doc .try-actions a:hover {
+  background-color: var(--dm-misha-tint);
+  text-decoration: underline;
+}
+
+.vp-doc summary {
+  cursor: pointer;
+  color: var(--dm-link);
+  font-weight: 600;
+}
+
+.vp-doc :is(p, li, code, h2, h3) {
+  overflow-wrap: anywhere;
+}
+
+.vp-doc td {
+  vertical-align: top;
+}
+
+.try-draft__text {
+  display: none;
+}
+
+/* At the theme's phone breakpoint the lettering in the full approval card becomes too small to read. */
+@media (max-width: 639px) {
+  .vp-doc .try-actions a {
+    width: 100%;
+    text-align: center;
+  }
+
+  .try-draft .shot__image {
+    display: none;
+  }
+
+  .try-draft__text {
+    display: block;
+    padding: 16px;
+    background: var(--dm-status-wait-tint);
+  }
+
+  .try-draft__text p {
+    padding: 12px;
+    background: var(--dm-surface-200);
+  }
+
+  .vp-doc :is(td, th) {
+    padding: 8px;
+  }
+}
+
 .shot {
   margin: 24px 0;
 }

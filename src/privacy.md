@@ -1,6 +1,6 @@
 ---
 title: Privacy
-description: "The Dumdum Misha privacy policy: what Misha changes on your Mac, where data goes, what it keeps and for how long, and how to delete it."
+description: "See what goes to Slack and your AI provider, what stays on your Mac and how to delete Misha's records."
 prev: false
 next: false
 outline: [2, 3]
@@ -10,9 +10,20 @@ outline: [2, 3]
 
 <a id="privacy-policy"></a>
 
-**Effective 18 December 2026.** Misha runs on your Mac and works through your own Slack and AI app accounts. It has no Misha server, account or analytics, and nothing in the app or the extension sends data to its publisher. Misha checks GitHub at launch and once a day, downloads a newer version if there is one, and installs it when Misha quits, or sooner when you choose **Restart to update**, which may first ask you to confirm when work is running or text is unsaved ([Updates](/operate/manage#updates)). What the clone and the workers read goes to the provider of the AI model your AI app uses, and Slack receives what Misha posts. Misha keeps its records on your Mac, and most stay until you delete them ([what is stored](#storage)). What a model provider does with the data is set by its own policy and your account with it.
+**Effective 18 December 2026.**
+
+Misha runs on your Mac and works through your own Slack and AI app accounts. It has no Misha server, account or analytics, and nothing in the app or the extension sends data to its publisher.
+
+What the clone and the workers read goes to the provider of the AI model your AI app uses, and Slack receives what Misha posts. Misha keeps its records on your Mac, and most stay until you delete them ([what is stored](#storage)). What a model provider does with the data is set by its own policy and your account with it.
+
+Misha checks GitHub at launch and once a day, downloads a newer version if there is one, and installs it when Misha quits, or sooner when you choose **Restart to update**, which may first ask you to confirm when work is running or text is unsaved ([Updates](/operate/manage#updates)).
 
 This page is the privacy policy for the Misha app for macOS, the Misha Browser extension and its native host, this documentation site and the landing page at [dumdummisha.ai](https://dumdummisha.ai). The [terms of use](/terms) govern using them. What Misha can reach and what limits it is on [Security](/security).
+
+- [Which messages reach the AI provider?](#data-flows)
+- [Who else receives data?](#recipients)
+- [Where are my credentials?](#credentials)
+- [How do I delete my data?](#deletion)
 
 ## What Misha changes on your Mac {#on-your-mac}
 
@@ -67,7 +78,9 @@ Each recipient's own retention and training rules apply to what it receives. The
 
 Catch-up lets the clone summarise your own Claude Code and OpenCode sessions on this Mac. It is off until you turn on **Read my coding sessions** in Settings, under **This Mac**, and it works only on your own messages.
 
-A model writes the summary of each session that is new or changed: Anthropic's Claude Haiku through your Claude Code, or OpenAI's GPT-6 Astra through your OpenCode. The text of a Claude Code session can therefore go to OpenAI, and the text of an OpenCode session to Anthropic. Only your messages and the assistant's replies are sent, not tool calls or results, with known secret shapes filtered out. That filter is not a guarantee, and Misha runs no general secret scan. The summaries then go to the clone and its model provider.
+A model writes the summary of each session that is new or changed: Anthropic's Claude Haiku through your Claude Code, or OpenAI's GPT-6 Astra through your OpenCode. The text of a Claude Code session can therefore go to OpenAI, and the text of an OpenCode session to Anthropic.
+
+Only your messages and the assistant's replies are sent, not tool calls or results, with known secret shapes filtered out. That filter is not a guarantee, and Misha runs no general secret scan. The summaries then go to the clone and its model provider.
 
 Summaries are cached in `~/.misha-coding/sessions/summaries.db`, outside Misha's data folder. Turning the switch off blocks new catch-up calls but doesn't delete the cache, and neither does removing Misha. Temporary copies made while a summary is written are removed when it ends, and a killed process can leave one in macOS's temporary folder.
 
@@ -134,7 +147,9 @@ Deleting Misha's folder undoes nothing a worker did outside it: files in other f
 
 <a id="assessment"></a><a id="residual-risks"></a><a id="updates-and-audit"></a><a id="outgoing-check"></a>
 
-Misha acts through your accounts and only as far as they allow. The clone writes into the conversation it is asked in, plus a text brief to your self-DM, and, when you ask for it in your self-DM, a message to another conversation or person, which always waits for your OK. A permitted request can start a worker, subject to the worker model you chose and, while **Require my approval** is on, which it is for a new account, your OK. That switch holds the clone's Slack writes and worker starts. It doesn't hold reads or what a worker does after you approve its start.
+Misha acts through your accounts and only as far as they allow. The clone writes into the conversation it is asked in, plus a text brief to your self-DM, and, when you ask for it in your self-DM, a message to another conversation or person, which always waits for your OK.
+
+A permitted request can start a worker, subject to the worker model you chose and, while **Require my approval** is on, which it is for a new account, your OK. That switch holds the clone's Slack writes and worker starts. It doesn't hold reads or what a worker does after you approve its start.
 
 Misha imposes no sandbox on workers: they run with your sign-ins and a shell. [How Misha works](/understand/how-it-works#clone-turns) sets out what each part may do, and [Security](/security) what limits it.
 

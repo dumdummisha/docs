@@ -12,9 +12,11 @@ Misha is a Mac app that answers routine Slack questions through your own Slack a
 - **Checking how it works?** Read [How Misha works](https://docs.dumdummisha.ai/understand/how-it-works), [Privacy](https://docs.dumdummisha.ai/privacy), [Security](https://docs.dumdummisha.ai/security) and the [Terms of use](https://docs.dumdummisha.ai/terms).
 - **Fixing or adding to the docs?** See [Contributing](#contributing).
 
-**Download:** [the latest release](https://github.com/dumdummisha/desktop-downloads/releases/latest). More about Misha is on [dumdummisha.ai](https://dumdummisha.ai).
+**Download:** [Get the Mac build these docs describe](https://docs.dumdummisha.ai/start/get-started#download). More about Misha is on [dumdummisha.ai](https://dumdummisha.ai).
 
-<img src="https://docs.dumdummisha.ai/captures/v2-home.png" alt="Misha's Home window while it answers Emma Lee in #shop-backend: the status, two held cards under Waiting for your OK, two workers under Working now and Recently rows with their outcomes." width="640">
+**Chrome or Brave:** [Install Misha Browser](https://chromewebstore.google.com/detail/misha-browser/nhedacaoeaehebjdjbppfhfcofmmijbn), then reload Slack.
+
+<img src="https://docs.dumdummisha.ai/captures/v2-home.png" alt="Misha's Home window while it answers Emma Wong in #shop-backend: the status, two held cards under Waiting for your OK, two workers under Working now and Recently rows with their outcomes." width="640">
 
 *Home, with made-up people.*
 
@@ -43,7 +45,7 @@ The first line of this README is also the site's description, so it stays one se
 
 ## Where facts come from
 
-Commands, paths, limits and other values from the desktop app and the browser extension are plain text in the pages. They describe the desktop app as of the day named in the footer. When the app changes, edit the pages and the footer together.
+Commands, paths, limits and other values from the desktop app and the browser extension are plain text in the pages. When updating the documented version, check the release links in Get started and Security and update the footer too. GitHub's Latest link skips prereleases.
 
 ## Contributing
 

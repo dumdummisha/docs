@@ -1,51 +1,59 @@
 ---
 title: Try it
-description: "Misha is a Mac app that answers in Slack as your AI clone while you're busy, runs on the AI app you already use, needs no Slack app, holds its posts and worker starts for your OK and starts workers for the work."
+description: "Try Misha on your Mac. See a Slack reply before it goes out, tell Misha what to change and decide whether to send it."
 prev: false
 next:
   text: Get started
   link: /start/get-started
 ---
 
-**[Download Misha for Mac](https://github.com/dumdummisha/desktop-downloads/releases/latest)**
+# Try Misha on your Mac
 
-Misha is your AI clone in Slack. While you're busy it answers colleagues' questions from your Slack account, speaking as your clone. It reads the threads, messages and code behind a question and hands real work to workers (separate AI sessions that each do one task). It runs on your Mac, on the AI app you already use.
+Misha is your AI clone in Slack. It reads the thread, checks your code when it needs to and shows you the reply before it posts.
 
-## What it does {#what}
+Misha is free. You use your own Claude Code, OpenCode, Codex or Antigravity account, so your usual AI costs and limits apply.
 
-- **Answers in Slack as your clone.** It replies, reacts and sends files from your own Slack account, speaking as your AI clone, not as you.
-- **Keeps your work apart.** You group channels, people and code folders into projects. Each project has its own personality, routines and notes. In a named project's channels, it can answer you and the colleagues you list; mentions and thread replies outside your projects' channels can still reach it through General, and a DM reaches it only from someone a project lists ([Projects](/use/projects)).
-- **Starts workers.** Ask it for a change, a review or an investigation, and it briefs workers on your repositories, then reports back in the thread ([Put Misha to work](/use/workflows)).
-- What is waiting for your OK, what is running and what just finished are on Home in Misha's window. A dot on the menu-bar icon means something needs your OK ([Home](/use/home)).
+<div class="try-actions">
+  <a href="mailto:michal@dumdummisha.ai?subject=Misha%20pilot">Ask Michal for an invite</a>
+  <a href="https://github.com/dumdummisha/desktop-downloads/releases/tag/v0.2.1">Download for Mac</a>
+</div>
 
-## What it asks of you {#asks}
+The pilot is by invitation. Already in? [Set up the 0.2.1 prerelease](/start/get-started) on a Mac with Apple silicon, with Slack open in Chrome or Brave. There's no key to enter.
 
-- A Mac, and one of the four AI apps below, signed in.
-- Slack open in Chrome or Brave, signed in to your account. Misha reads and writes Slack through a small extension in that browser, with your own session, so there is no Slack app to approve ([how that works](/understand/how-it-works#without-a-slack-app)). Your organisation's policies on tools and personal agents still apply, and a managed Mac may need IT to allow the extension and its native host.
-- Four setup steps: your AI, the browser, your Slack account and, if you want, a first project ([Get started](/start/get-started)).
+## What would you send? {#what}
 
-## It holds its posts and worker starts for your OK {#approvals}
+Someone asks in Slack, “Can I test the checkout fix yet?” Your clone drafts this reply on [Home](/use/home):
 
-Misha starts with **Require my approval** on. Every post, edit, reaction and file upload the clone would make in Slack, and every worker it would start, waits as a card on Home until you approve or decline it. You turn the switch off when you trust how it works ([Home](/use/home), [Make it yours](/use/make-it-yours)).
+<figure class="shot"><img class="shot__image" src="/captures/v2-held-card.png" alt="Example reply awaiting approval: Not yet. It’s in review; I’ll post the staging link here when it’s green. The choices are Send reply, Decline and Add a note to my decline." width="1644" height="432" decoding="async"></figure>
 
-Approving a start doesn't approve what the worker then does: its later commands don't come back to Home for approval. While approval is on, Misha adds no "looking" reaction to the messages it picks up; with it off, that reaction goes out without asking.
+Maybe the review is still open, but you know QA can already test on dev. Choose **Add a note to my decline** and write:
 
-**Pause**, from the window or the menu bar, stops the clone's new turns and worker starts and tries to stop the workers it started. Home tells you if one can't be confirmed stopped. A message already sent isn't recalled, and you can still approve a held reply. Your own AI sessions keep working.
+> Tell her she can test on dev now. Don’t promise a staging link.
 
-## Marked by default, or stealth mode {#marker}
+Your note goes to Misha, not the thread. You can read the new draft before it goes out, or click **Decline** and answer her yourself.
 
-By default, what your clone posts starts with an icon you choose and is set in italics, so colleagues can tell it from what you type. Stealth mode drops the marker outside your own self-DM, so the clone's replies look like yours. [Talking with a clone](/understand/slack) is the page to send colleagues either way.
+## Your name is on the reply {#approvals}
 
-## Four AI apps, one behaviour {#ai-apps}
+Misha posts from your Slack account and can be wrong. That's why **Require my approval** starts on. You see each reply, edit, reaction and file before Misha sends it. You can [pause Misha](/operate/manage#pause) from the menu bar.
 
-Choose Claude Code, OpenCode, Codex or Antigravity as your AI. Misha behaves the same on each: the same approval, the same limits on what the clone may do, the same projects. You also choose the model and effort the clone answers with, and, separately, the model and effort its workers run on; a request or a routine can name another model of that app for one worker. For parts of a request that don't depend on each other, the clone can start separate workers, which can run at the same time.
+If you ask Misha to fix the bug, it can start a **worker**, a separate session of your AI app. You approve the job once. The worker can then run commands with your tools and sign-ins without asking again. [See how a fix gets reviewed](/use/workflows).
 
-Misha adds nothing to your AI app's own configuration. Workers start with your whole setup (instruction files, skills, hooks, MCP servers and the rest), as a session you start yourself does. Settings can't be changed from Slack or a terminal. They change in Misha's window, and **Open at login** also in the menu bar ([Settings](/reference/settings)).
+### Can my team tell it's Misha? {#marker}
+
+By default, yes. Misha puts `:misha:` before its replies and writes in italics. [Stealth mode](/use/make-it-yours#marker) removes both outside your DM with yourself. Here's [what your colleagues see](/understand/slack).
+
+## No Slack app to install {#asks}
+
+[Misha Browser](/reference/permissions) uses the Slack tab you're already signed in to. On a company Mac, IT may need to allow the extension and its helper.
+
+### Your AI, your tools {#ai-apps}
+
+Misha leaves your AI app's settings alone. Its workers use the skills, commands and tools you've set up there. You can [choose different models](/use/make-it-yours#your-ai) for replies and for work.
+
+### Before you connect work Slack {#security}
+
+Check your company's policy. Your AI provider can receive messages and code **before** you approve a reply. Send your team the [security assessment](/security) or [see where your data goes](/privacy#data-flows).
 
 ## Who makes it {#publisher}
 
-Misha is built and published by Michal Jarnot. You reach him at [michal@dumdummisha.ai](mailto:michal@dumdummisha.ai) or through [dumdummisha.ai](https://dumdummisha.ai).
-
-## For your security team {#security}
-
-Forward [the security page](/security).
+[Michal Jarnot](mailto:michal@dumdummisha.ai) built Misha and uses it every day with his team. If you're wondering how it would handle a particular Slack request, [book a call with Michal](https://calendly.com/michal-dumdummisha/30min) and walk him through it.

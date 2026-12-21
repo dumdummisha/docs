@@ -150,6 +150,45 @@
   outline-offset: 3px;
 }
 
+.try-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.vp-doc .try-actions a {
+  padding: 10px 16px;
+  border: 2px solid var(--dm-ink);
+  color: var(--dm-ink);
+  background-color: var(--dm-surface-200);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.vp-doc .try-actions a:first-child {
+  background-color: var(--dm-misha);
+}
+
+.vp-doc .try-actions a:hover {
+  background-color: var(--dm-misha-tint);
+  text-decoration: underline;
+}
+
+.vp-doc summary {
+  cursor: pointer;
+  color: var(--dm-link);
+  font-weight: 600;
+}
+
+.vp-doc :is(p, li, td, th, h2, h3) {
+  overflow-wrap: anywhere;
+}
+
+.vp-doc td {
+  vertical-align: top;
+}
+
 .shot {
   margin: 24px 0;
 }

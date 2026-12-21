@@ -8,7 +8,7 @@ outline: [2, 3]
 
 # Terms of use
 
-**Effective 18 December 2026.**
+**Effective 21 December 2026.**
 
 Using Misha at work? Check [who may use it](#eligibility), [what you're responsible for](#your-responsibility), [which other terms apply](#other-services) and [what it costs](#cost).
 

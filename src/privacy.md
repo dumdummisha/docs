@@ -10,7 +10,7 @@ outline: [2, 3]
 
 <a id="privacy-policy"></a>
 
-**Effective 18 December 2026.**
+**Effective 21 December 2026.**
 
 Misha runs on your Mac and works through your own Slack and AI app accounts. It has no Misha server, account or analytics, and nothing in the app or the extension sends data to its publisher.
 

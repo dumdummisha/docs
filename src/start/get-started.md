@@ -92,7 +92,7 @@ If you'd like to start with one team's channels, give the project a name like Sh
 
 <details>
 <summary>See an example project</summary>
-<figure class="shot"><img class="shot__image" src="/captures/v2-first-run-project.png" alt="Shop with two channels, two people and two folders. Answer without a mention and Can start work are off." width="2200" height="3774" loading="lazy" decoding="async"><figcaption class="shot__caption">A colleague's DM only reaches Misha if you list them. If Shop is their only named project, the DM goes to Shop.</figcaption></figure>
+<figure class="shot"><img class="shot__image" src="/captures/v2-first-run-project.png" alt="Shop with two channels, Emma Wong and Max Becker, and two folders. Answer without a mention and Can start work are off." width="2200" height="3826" loading="lazy" decoding="async"><figcaption class="shot__caption">A colleague's DM only reaches Misha if you list them. If Shop is their only named project, the DM goes to Shop.</figcaption></figure>
 </details>
 
 ### Open Home {#welcome}

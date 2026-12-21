@@ -15,12 +15,12 @@ A dot on Misha's face in the menu bar means you have a decision to make. Click t
 
 <details>
 <summary>See the whole window</summary>
-<figure class="shot"><img class="shot__image" src="/captures/v2-home.png" alt="Example Home window. Misha is answering Emma Lee in #shop-backend. A worker start and a reply need approval, two workers are running and Recently shows earlier results." width="2200" height="3296" loading="lazy" decoding="async"></figure>
+<figure class="shot"><img class="shot__image" src="/captures/v2-home.png" alt="Example Home window. Misha is answering Emma Wong in #shop-backend. A worker start and a reply need approval, two workers are running and Recently shows earlier results." width="2200" height="3500" loading="lazy" decoding="async"></figure>
 </details>
 
 ## Waiting for your OK {#approvals}
 
-<figure class="shot"><img class="shot__image" src="/captures/v2-held-card.png" alt="A reply for #shop-frontend in the Shop project, with the original thread time, who asked, the draft and three buttons." width="1644" height="432" loading="lazy" decoding="async"></figure>
+<figure class="shot"><img class="shot__image" src="/captures/v2-held-card.png" alt="A draft reply to Emma Wong in #shop-frontend, with the thread time and three buttons." width="1640" height="432" loading="lazy" decoding="async"></figure>
 
 Choose **Send reply** to post the text on the card or **Decline** to drop it. To explain why, choose **Add a note to my decline**, write your correction and click **Decline with note**.
 

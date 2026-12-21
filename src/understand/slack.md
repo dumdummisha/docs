@@ -19,7 +19,7 @@ Want the person? Say so in your own words, for example “I'd like to hear from 
   <figcaption class="chat-illustration__label">In this example, Leo is your colleague. Slack shows his name on both replies in #shop-backend. We added the labels in brackets.</figcaption>
   <ol class="chat-illustration__messages">
     <li class="chat-message">
-      <p class="chat-message__meta"><strong>Emma Lee</strong> 23:04</p>
+      <p class="chat-message__meta"><strong>Emma Wong</strong> 23:04</p>
       <p>@Leo Novak does the refund call retry when the payment provider times out?</p>
     </li>
     <li class="chat-message">

@@ -22,10 +22,10 @@ The pilot is invite-only. You'll need a Mac with Apple silicon and Slack in Chro
 
 ## What would you send? {#what}
 
-Priya asks in Slack, “Can I test the checkout fix yet?” Your clone drafts this reply on [Home](/use/home):
+Start with a task you'd already feel comfortable handing to AI. Say Emma Wong asks in Slack, “Can I test the checkout fix yet?” Your clone drafts this reply on [Home](/use/home):
 
 <figure class="shot try-draft">
-  <img class="shot__image" src="/captures/v2-held-card.png" alt="Example reply awaiting approval: Not yet. It’s in review; I’ll post the staging link here when it’s green. The choices are Send reply, Decline and Add a note to my decline." width="1644" height="432" decoding="async">
+  <img class="shot__image" src="/captures/v2-held-card.png" alt="Example reply awaiting approval: Not yet. It’s in review; I’ll post the staging link here when it’s green. The choices are Send reply, Decline and Add a note to my decline." width="1640" height="432" decoding="async">
   <figcaption class="try-draft__text">
     <strong>Reply in #shop-frontend</strong>
     <p><img class="chat-message__emoji" src="/favicon.svg" alt=":misha:" width="18" height="18"> <em>Not yet. It’s in review; I’ll post the staging link here when it’s green.</em></p>
@@ -41,9 +41,13 @@ Your note goes to Misha, not the thread. If Misha drafts another reply, you get 
 
 ## Your name is on the reply {#approvals}
 
-Misha posts from your Slack account and can be wrong. That's why **Require my approval** starts on. You see each reply, edit, reaction and file before Misha sends it. You can [pause Misha](/operate/manage#pause) from the menu bar.
+Misha posts from your Slack account and can be wrong. That's why **Require my approval** starts on. You see each reply, edit, reaction and file before Misha sends it.
 
-If you ask Misha to fix the bug, it can start a **worker**, a separate session of your AI app. You approve the job once. The worker can then run commands with your tools and sign-ins without asking again. [See how a fix gets reviewed](/use/workflows).
+If a task needs a **worker** (a separate session of your AI app), you approve the job before it starts. The worker can then run commands with your tools and sign-ins without asking again. [See how work gets reviewed](/use/workflows).
+
+Once you're comfortable with your setup and workflows, you can [turn off approvals](/use/home#approval-off) in **Settings › Approval and voice**. If you ask Misha in your own DM to message someone else, it still checks with you first.
+
+You can [pause Misha](/operate/manage#pause) from the menu bar.
 
 ### Can my team tell it's Misha? {#marker}
 

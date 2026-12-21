@@ -1,6 +1,6 @@
 ---
 title: Projects
-description: "General and your projects: which project a Slack message belongs to, who your clone answers there, and what a project keeps apart."
+description: "Choose who Misha answers in a channel, where DMs go and which colleagues can ask it to start work."
 prev:
   text: Home
   link: /use/home
@@ -11,82 +11,72 @@ next:
 
 # Projects
 
-A project is one team or area of your work: the Slack channels it covers, the colleagues who may ask your clone for things there, the code folders, and the way your clone sounds and behaves for it. Misha always has one project called General, and you can add as many others as you like.
+Say Emma should be able to ask about checkout in `#shop-backend`, but you'd like to be the one who asks for code changes. Create a project called Shop, add that channel and Emma, and leave **Can start work** off for her.
 
-Projects keep colleagues apart. In the channels of a named project (any project but General) your clone answers only you and the people you list for that project. Someone who asks about the project's work without being on its list gets no answer.
+Now Emma can mention you there and get an answer from the code you link. If she asks for a fix, Misha won't start a worker for her.
 
-## What a project holds {#holds}
+## Set up a team {#holds}
 
-You set all of this on the project's page in Settings.
+Open **Settings › New project**, give it a name and choose **Save name**.
 
-| Part | What it does |
+1. Add the team's **Channels**. Each channel belongs to one project. If another project already has it, Misha asks before moving it.
+2. Add **People** by Slack name. Only you and the people on this list can get an answer in the project's channels. Someone left off the list won't get an answer there through General either.
+3. Add the **Folders** with the team's code. These point Misha to the right repositories. They don't restrict which files it can read.
+
+Each project also has its own [voice, workflows, ignore list and notes](/use/make-it-yours#project). Check those before you use it. A new project copies them once from General, **including General's notes**. Changes you make later stay in that project. Its conversations start empty, and it doesn't inherit channels, people or folders.
+
+## What happens outside Shop? {#general}
+
+Every setup has a project called General. It covers channels you haven't assigned anywhere else, even if you skipped the project step during setup.
+
+In General's channels, anyone you haven't ignored can reach the clone by mentioning you or replying in a qualifying thread. Adding people to General **doesn't** close those channels to everyone else. To limit a channel to a list of people, put it in a separate project.
+
+General's People list lets someone reach Misha by DM and lets you give them permission to start work in General. Its Channels list lets you switch on **Answer without a mention** for specific channels.
+
+## Where DMs go {#routing}
+
+A colleague's DM or group DM reaches Misha only if at least one project lists the sender. To pick the project, count how many lists they're on **apart from General**.
+
+| Where you listed the sender | Where Misha handles their DM |
 | --- | --- |
-| Channels | The channels that belong to the project. Each has an **Answer without a mention** switch (off by default). Off: the clone looks at a message from a listed colleague only when it mentions you or is in a thread you started or have replied in. On: it looks at every message there from them. It still decides for itself whether anything is for you, and the switch doesn't bypass the People or ignore lists. |
-| People | The colleagues the clone answers in the project's channels, and whose DMs go to the project when no other named project lists them. Each has a **Can start work** switch (off by default). |
-| Folders | Code folders the clone can read and start workers in for this project. Each has a **May merge** switch. |
-| Personality, Routines | How the clone writes in this project, and what it does on its own when a message matches. |
-| Who I ignore | People the clone never answers, or answers only when they use your marker. |
-| What I remember | Notes the clone keeps between conversations. |
+| Shop | Shop |
+| Shop and General | Shop |
+| Shop and Support | General |
+| General alone | General |
+| Nowhere | Misha skips the message |
 
-A channel belongs to one project. Adding a channel that another project lists asks whether to move it, and you can change its **Answer without a mention** switch before you do. A person can be on several projects' lists, which matters for DMs (below). A project's name can't repeat another's or be General's.
+For example, Max can ask for work in Shop but lose that ability in a DM if you add him to Support too. The DM now goes to General. Misha checks **Can start work** there.
 
-## General {#general}
+Your DM with yourself uses General. One exception: if Misha sent you a private brief, your replies in that thread go back to the project that sent it. If you've since deleted that project, they go to General.
 
-General is the default. It always exists and can't be renamed or deleted. Any channel no project lists, and any DM from someone who isn't listed in exactly one other project, uses General.
+## Which messages get a look? {#who-gets-a-turn}
 
-In General's channels nobody needs to be on a list: a person can get a turn there by the same triggers as anywhere else (below), unless General ignores them. A DM is different: it gets a turn only when its sender is on some project's People list, General's included. So General's People list sets who has **Can start work** there and lets the people on it reach the clone by DM; it doesn't decide where their DMs go. Its Channels list is for channels where you want a different **Answer without a mention** setting than the default.
+Misha calls each pass over a message or group of messages a *turn*. The clone can reply, react or say nothing.
 
-## Where a message goes {#routing}
+- In your DM with yourself, type normally. Anywhere else, include your marker (`:misha:` by default) in your own message to call your clone.
+- In a channel, colleagues can mention you, reply in a thread you started or reply where Misha has seen you or your clone participate. Their use of your marker alone isn't enough.
+- Turn on **Answer without a mention** for a channel and Misha considers every eligible message there. It still checks the People and [ignore](/use/make-it-yours#ignore) lists, and it's told to stay out of conversations that don't concern you.
 
-Each message goes to one project.
+The clone is meant to answer colleagues' project and technical questions. [Talking with a clone](/understand/slack#when-it-answers) explains why it may leave a message alone. [Pause](/operate/manage#pause) stops turns across all projects.
 
-- **A message in a channel** goes to the project that lists the channel, or to General when none does.
-- **A DM or group DM** goes to the one project other than General that lists its sender. If no such project lists them, or several do, it goes to General. Being on General's list changes nothing here, so a person on General's list and on one named project's list still goes to the named project.
-- **Your DM with yourself** goes to General, except a thread that starts with a brief the clone sent you: your answers there go to the project whose turn sent the brief, or to General once that project is gone.
+## Who can start work? {#work}
 
-A person is matched by their Slack name: the handle, the display name or the real name, ignoring upper and lower case and a leading `@`. Slack lets anyone change their own display name, so the list identifies a name, not an account. [Security](/security) covers the consequence.
+You can. For anyone else, turn on **Can start work** beside their name in the project that will handle the message. If Misha groups several people's messages together, everyone in the group needs permission.
 
-A short example. You have General, Shop and Support:
+Misha recognises you by your Slack account ID. For colleagues it matches a handle, display name or real name, ignoring case and a leading `@`. A colleague can change their display name to match someone on your list. Consider that before granting access or [turning off approvals](/security#residual-risks).
 
-- Shop lists the channel `#shop-backend`, and Emma Lee and Max Becker.
-- Support lists the channel `#support`, and Max Becker.
-- General lists Emma Lee, with Can start work.
+For code changes, workers are told to use a separate Git worktree. **May merge** tells them which repositories they may merge in. It's an instruction, not a permission check. In your DM with yourself the clone can consult folders across projects, and the merge instructions include every folder with **May merge** on. [Follow a request through a worker](/use/workflows)
 
-| Message | Project | Turn? | Why |
-| --- | --- | --- | --- |
-| Emma Lee DMs you | Shop | Yes | General doesn't count, and Shop is the only named project that lists her. |
-| Max Becker DMs you | General | Yes | Two named projects list him. |
-| Leo Novak DMs you | General | No | No project lists him, General included. |
-| Emma Lee mentions you in `#shop-backend` | Shop | Yes | The channel is Shop's, and she is on Shop's list. |
-| Leo Novak mentions you in `#shop-backend` | Shop | No | The channel is Shop's, and he isn't on its list. General doesn't take over. |
-| Leo Novak mentions you in `#watercooler` | General | Yes | No project lists the channel, and General needs no list. |
+## When messages arrive together {#queue}
 
-## Who gets a turn {#who-gets-a-turn}
+The clone takes one turn at a time across all projects. It starts with the oldest waiting message and can answer other waiting messages in the same project and conversation together. Separate threads get separate turns. So do two people in the same group DM whose messages belong to different projects. Workers can run in parallel while the clone answers.
 
-Routing decides the project. Whether the clone then looks at the message, which Misha calls a turn, depends on who wrote it:
+## Change or delete a project {#manage}
 
-- **You** get a turn for every message in your own DM with yourself. Anywhere else your message gets one only when it contains your marker (`:misha:` unless you changed it). Misha recognises you by your Slack account, so you don't need to list yourself.
-- **Anyone else** gets a turn for a DM or group DM only when some project lists them, General included. In a channel they get one only when the message mentions you, is in a thread you started or one Misha has seen you or your clone reply in, or is in a channel with **Answer without a mention** on. In a named project's channel they must also be on its People list. Someone else's marker alone starts nothing.
-- **A person you ignore** gets none, or, if you chose "Only when they use my emoji", gets one only when their message contains your marker and would otherwise qualify. Each project has its own ignore list.
+Open the project in **Settings** to edit it. You can move a channel, list someone in several projects or unlink a folder without deleting its files. [Settings](/reference/settings#projects) lists the controls.
 
-A turn doesn't always end in a reply. The clone may react or send nothing, for instance when colleagues talk among themselves in a channel in a way that isn't for you. It answers colleagues only on the project's work and technical questions: a joke, small talk or anything else off the project gets a reaction at most from someone a project lists, and nothing from anyone else. When a message calls the clone about the project's work and it can't do what is asked, it says so briefly; calling it doesn't earn an off-project message a reply. It is told to reply to every message you write in your self-DM, though [approval](/use/home) can still hold the send. While Misha is paused no message gets a turn. Pause and resume it with **Pause** and **Resume** in the window or **Pause Misha** and **Resume Misha** in the menu bar ([Manage](/operate/manage#pause)).
+**Start a fresh conversation** if the clone keeps bringing up old work. In each AI app, the clone shares one conversation across a project's channels and DMs. Starting fresh resets that context for this project in the selected app. It keeps notes, settings, Recently and the transcripts in the AI app.
 
-## Work in a project {#work}
+**Delete project** removes its lists, folder links, instructions, notes and conversation links. Its channels go back to General, where more people may now reach the clone. DMs follow the [remaining lists](#routing). Your files, Slack messages, AI app transcripts and Recently stay.
 
-Whether a request may start a worker depends on who made it. The clone starts work for you, and for a person only when their **Can start work** switch is on in the project the message went to. When one turn answers several people at once, all of them need it. [Put Misha to work](/use/workflows) covers what asking for work looks like and [Home](/use/home) where you approve the start.
-
-For work on a project's code, the clone's instructions have the worker use its own worktree of one of the project's folders; work with no repository gets a work folder instead. **May merge** adds a line to the worker's brief saying it may merge its own pull request. It is an instruction to the worker, not a lock on merging. In your self-DM the clone may read every project's folders, and workers may merge in any folder that has May merge on.
-
-## One turn at a time {#queue}
-
-The clone answers one turn at a time across all projects. Messages that arrive while it is busy wait in order, and the messages waiting in one conversation (a DM's main conversation, or one thread) that belong to the same project are answered together in one turn. Two colleagues who write in the same group DM can belong to different projects, and then they get separate turns. Workers aren't held up by this: they run in parallel.
-
-## Create, change and delete {#manage}
-
-**Create** a project from Settings, under Projects, with **New project**. First run's last step lets you create one or skip it. A new project starts with a one-time copy of General's personality, routines, ignore list and notes, so General's notes are visible to its clone from the start. Later changes to either don't follow, and its people, channels and folders aren't copied from General, and its conversations start empty. A project made in first run also gets the people, channels and folders you entered there. **Change** its lists and texts on its page.
-
-**Start fresh** is a button on a project's page, named "Start a fresh Shop conversation in Claude Code" with your project and AI app. Your clone keeps one running conversation per project on each AI app, so it remembers what it said across the project's channels and DMs. Start fresh begins a new one on the chosen app and forgets what you and the clone said in that project there. The notes, settings, Recently and other projects stay.
-
-**Delete** a project with the button at the bottom of its page. Its channels then use General, Misha removes its folder links, personality, routines, ignore list and notes and forgets its conversations (it doesn't delete the AI app's own session records), and DMs go to the single project that still lists their sender, or to General. Your Slack messages, the folders on disk and Recently stay. Misha refuses while the project has held decisions, pending or running workers, or queued or running replies, and says which; decide them on Home, let the work finish, then delete it. General can't be deleted.
-
-[Make it yours](/use/make-it-yours) covers a project's personality, routines, ignore list and notes, and [Settings](/reference/settings) every field.
+If [deletion is blocked](/operate/troubleshooting#project-delete), decide any waiting cards and let replies, approved sends and workers finish. You can't rename or delete General.

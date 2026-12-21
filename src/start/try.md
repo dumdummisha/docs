@@ -55,7 +55,7 @@ Misha replies in English, with `:misha:` up front and the text in italics. [Stea
 
 ## What needs to stay open? {#asks}
 
-Keep your Mac awake, Misha running and Slack open in Chrome or Brave. The [Misha Browser extension](/reference/permissions) uses that tab. The Slack desktop app alone won't work.
+Keep your Mac awake, Misha running and Slack open in Chrome or Brave. [Add Misha Browser from the Chrome Web Store](https://chromewebstore.google.com/detail/misha-browser/nhedacaoeaehebjdjbppfhfcofmmijbn) in the browser you use for Slack. The Slack desktop app alone won't work.
 
 <a id="ai-apps"></a>
 
@@ -63,7 +63,7 @@ Misha leaves your AI app's settings alone. Its workers use the skills, commands 
 
 ## Before you connect work Slack {#security}
 
-There's no Slack app for a workspace admin to approve. IT may still need to allow the extension and its helper. Check your company's policy: your AI provider can receive messages and code **before** you approve a reply. Here's the [assessment for your security team](/security).
+There's no Slack app for a workspace admin to approve. IT may still need to allow [the extension and its helper](/reference/permissions). Check your company's policy: your AI provider can receive messages and code **before** you approve a reply. Here's the [assessment for your security team](/security).
 
 ## Who makes it {#publisher}
 

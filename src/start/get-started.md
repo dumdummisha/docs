@@ -15,7 +15,7 @@ Send the first question to yourself in Slack. You won't need a code repository o
 
 ## What you need {#requirements}
 
-- A Mac with Apple silicon and an [invitation to the pilot](/start/try).
+- A Mac with Apple silicon.
 - Slack signed in on the web in Chrome 140 or later, or Brave. The Slack desktop app alone won't work.
 - One AI app installed and signed in on this Mac: [Claude Code](https://claude.com/product/claude-code), [OpenCode](https://opencode.ai/), [Codex](https://developers.openai.com/codex) or [Antigravity](https://antigravity.google/). Check that you can run its command-line tool. Misha lets you finish setup even if you aren't signed in.
 
@@ -57,13 +57,17 @@ Choose the app you just signed in to, for example **Use Claude Code**, then clic
 
 <a id="hear-slack"></a>
 
-In the browser you use for Slack, add [Misha Browser from the Chrome Web Store](https://chromewebstore.google.com/detail/nhedacaoeaehebjdjbppfhfcofmmijbn). The **Get the extension** button in this build opens the source on GitHub. You can skip the manual instructions there.
+1. Open [Misha Browser in the Chrome Web Store](https://chromewebstore.google.com/detail/misha-browser/nhedacaoeaehebjdjbppfhfcofmmijbn) in the Chrome or Brave profile where you use Slack. The extension is unlisted, so use the link instead of searching for it.
+2. Choose **Add to Chrome** or **Add to Brave** and confirm the [permissions](/reference/permissions).
+3. **Reload any Slack tabs you already had open.** Otherwise Misha can see your account but miss new messages.
 
-**Reload any Slack tabs you already had open.** Otherwise Misha can see your account but miss new messages. The Browser step closes automatically when the extension connects.
+Misha moves on to Slack as soon as the extension connects.
+
+On **0.2.1**, the app and release notes still show manual installation steps. Use the store link above instead. If you already loaded an unpacked copy, [switch to the store version](/operate/troubleshooting#extension).
 
 <details>
 <summary>Stuck on Browser?</summary>
-<figure class="shot"><img class="shot__image" src="/captures/v2-first-run-browser.png" alt="The Browser step waiting for Misha Browser to connect." width="2200" height="1132" loading="lazy" decoding="async"></figure>
+<figure class="shot"><img class="shot__image" src="/captures/v2-first-run-browser.png" alt="The Browser step with Open Chrome Web Store and Copy link." width="2200" height="964" loading="lazy" decoding="async"><figcaption class="shot__caption">In the updated setup screen, use Copy link if Slack isn't in your default browser.</figcaption></figure>
 
 If the window says it couldn't install the helper, fix the [helper problem](/operate/troubleshooting#extension), then quit and reopen Misha.
 

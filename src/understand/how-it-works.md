@@ -15,7 +15,7 @@ If you close Misha's window, it can still answer Slack. If you close the Slack t
 
 [![Slack connects to the browser extension, which talks to Misha through a helper on your Mac. The clone and workers use your AI provider. Workers can also reach the services you're signed in to.](/diagrams/what-runs-where.svg)](/diagrams/what-runs-where.svg)
 
-The **browser extension** passes new Slack messages to a helper on your Mac. Misha installs this helper, called the native host, each time it starts.
+The [Misha Browser extension](https://chromewebstore.google.com/detail/misha-browser/nhedacaoeaehebjdjbppfhfcofmmijbn) passes new Slack messages to a helper on your Mac. Misha installs this helper, called the native host, each time it starts.
 
 The **Mac app** decides which [project](/use/projects#routing) gets a message and whether to pass it on. Its background process, called core, stores settings and history. It runs three local servers for Slack, code and workers. A check in front of those servers, the *gate*, decides which tools the clone can use for this request.
 

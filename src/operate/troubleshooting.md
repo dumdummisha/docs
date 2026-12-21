@@ -68,13 +68,13 @@ Misha 0.2.1 reads settings schema 2, upgrades valid schema 1 settings and applie
 
 ### “I can't reach my extension.” {#extension}
 
-Start Chrome or Brave with [Misha Browser](https://chromewebstore.google.com/detail/nhedacaoeaehebjdjbppfhfcofmmijbn) enabled and click **Check again** on Home. If the message stays, read the line below it.
+Open the Chrome or Brave profile you use for Slack. If Misha Browser is missing, [install it from the Chrome Web Store](https://chromewebstore.google.com/detail/misha-browser/nhedacaoeaehebjdjbppfhfcofmmijbn). The extension is unlisted, so it won't appear in search. Reload Slack and click **Check again** on Home.
+
+If you installed a copy manually for Misha 0.2, remove that copy at `chrome://extensions` or `brave://extensions` before installing the store version. Reload your Slack tabs afterwards.
 
 - **“I couldn't install the helper…”** If neither browser has a profile, open one and create a profile first. Fix the problem named in the error, then quit and reopen Misha. A restart installs the helper again. **Check again** only checks the connection.
 - **“The browser bridge between … cannot be used”** means the app, helper or extension couldn't communicate. Follow the instruction in the message, then click **Check again**.
-- **“My extension is too old for this app.”** For a store install, open `chrome://extensions` or `brave://extensions`, turn on **Developer mode** and click **Update**. Restart the browser if the old version stays active. For an unpacked copy, follow [Install from source](https://github.com/dumdummisha/browser-extension) and reload the extension on that page.
-
-Reload your Slack tab after adding or updating the extension.
+- **“My extension is too old for this app.”** Chrome and Brave update store extensions automatically. To check now, open `chrome://extensions` or `brave://extensions`, turn on **Developer mode** and click **Update**. Restart the browser if the old version stays active.
 
 ### “I'm connecting to Slack.” {#connecting}
 

@@ -14,6 +14,8 @@ Misha is a Mac app that answers routine Slack questions through your own Slack a
 
 **Download:** [Get the Mac build these docs describe](https://docs.dumdummisha.ai/start/get-started#download). More about Misha is on [dumdummisha.ai](https://dumdummisha.ai).
 
+**Chrome or Brave:** [Install Misha Browser](https://chromewebstore.google.com/detail/misha-browser/nhedacaoeaehebjdjbppfhfcofmmijbn), then reload Slack.
+
 <img src="https://docs.dumdummisha.ai/captures/v2-home.png" alt="Misha's Home window while it answers Emma Wong in #shop-backend: the status, two held cards under Waiting for your OK, two workers under Working now and Recently rows with their outcomes." width="640">
 
 *Home, with made-up people.*

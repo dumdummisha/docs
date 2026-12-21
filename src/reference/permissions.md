@@ -22,7 +22,7 @@ Before each call it checks page storage for the ID Slack uses to group requests 
 
 ## Every permission {#summary}
 
-Install [Misha Browser from the Chrome Web Store](https://chromewebstore.google.com/detail/nhedacaoeaehebjdjbppfhfcofmmijbn) in Chrome 140 or later, or Brave. You can compare the prompts with the [0.3.0 manifest](https://github.com/dumdummisha/browser-extension/blob/39191cf17aa53f7861b9622cda6bcd34add3bab8/src/extension/manifest.json).
+Install [Misha Browser from the Chrome Web Store](https://chromewebstore.google.com/detail/misha-browser/nhedacaoeaehebjdjbppfhfcofmmijbn) in Chrome 140 or later, or Brave. You can compare the prompts with the [0.3.0 manifest](https://github.com/dumdummisha/browser-extension/blob/39191cf17aa53f7861b9622cda6bcd34add3bab8/src/extension/manifest.json).
 
 | Permission | What it is used for |
 | --- | --- |

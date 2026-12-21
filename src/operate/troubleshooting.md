@@ -64,7 +64,7 @@ If the background process stops after setup, the same **Retry** option appears o
 
 If the error mentions a *schema version* or *tables of version*, keep `~/.misha/app/settings.db`. It holds your settings, queue and history. **Retry** won't change the file format.
 
-Misha 0.2.1 reads settings schema 2, upgrades valid schema 1 settings and applies missing table updates. It refuses incompatible versions without overwriting the file. [Send the full error](#asking-for-help), including both version numbers, with private paths removed.
+Misha 0.3.0 reads settings schema 2, upgrades valid schema 1 settings and applies missing table updates. It refuses incompatible versions without overwriting the file. [Send the full error](#asking-for-help), including both version numbers, with private paths removed.
 
 ### “I can't reach my extension.” {#extension}
 

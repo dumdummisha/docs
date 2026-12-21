@@ -70,7 +70,7 @@ const FOOTER_MESSAGE = [
   '<a href="/privacy">Privacy</a>',
   '<a href="/terms">Terms</a>',
   `<a href="${BROWSER_REPOSITORY_URL}">Browser extension source</a>`,
-  '<a href="/start/get-started#download">Misha 0.2.1 for Mac (prerelease)</a>',
+  '<a href="/start/get-started#download">Misha 0.3.0 for Mac</a>',
 ].join(' · ')
 
 const description = readmeFirstLine(await readFile(new URL('../README.md', import.meta.url), 'utf8'))

@@ -27,7 +27,7 @@ Once setup finishes, [mentions and thread replies](/use/projects#general) can re
 
 If you used Misha 0.1, [uninstall it first](#from-misha-0-1).
 
-1. Open the [Misha 0.2.1 prerelease](https://github.com/dumdummisha/desktop-downloads/releases/tag/v0.2.1). Under **Assets**, download `Misha-0.2.1-darwin-arm64.zip`. GitHub's **Latest** link skips prereleases.
+1. Open the [Misha 0.3.0 release](https://github.com/dumdummisha/desktop-downloads/releases/tag/v0.3.0). Under **Assets**, download `Misha-0.3.0-darwin-arm64.zip`. The JSON file is for automatic updates.
 2. Unzip it, move `Misha.app` to Applications and open it. This version doesn't ask for an invite key.
 3. Look for Misha's face in the menu bar and **Your AI** in the window. If you see “I couldn't start”, [check the reason](/operate/troubleshooting#couldnt-start).
 
@@ -63,7 +63,7 @@ Choose the app you just signed in to, for example **Use Claude Code**, then clic
 
 Misha moves on to Slack as soon as the extension connects.
 
-On **0.2.1**, the app and release notes still show manual installation steps. Use the store link above instead. If you already loaded an unpacked copy, [switch to the store version](/operate/troubleshooting#extension).
+If you already loaded an unpacked copy, [switch to the store version](/operate/troubleshooting#extension).
 
 <details>
 <summary>Stuck on Browser?</summary>
@@ -136,13 +136,13 @@ Misha won't answer messages sent while it's paused or closed. Ask again after yo
 
 ## If you used Misha 0.1 {#from-misha-0-1}
 
-Version 0.2 doesn't import 0.1's data. You'll set it up from scratch.
+Misha 0.3 doesn't import 0.1's data. You'll set it up from scratch.
 
 1. In 0.1 choose **Uninstall Misha…** from the menu bar or at the bottom of Settings.
 2. Tick **Keep Misha's database** if you want to keep the old file. The uninstaller deletes it by default.
 3. Check the list of files left behind. These can include files you edited in Claude Code or OpenCode. If the uninstaller removes the shared browser helper, other programs that use it lose Slack access until you open the new Misha.
 
-Run only one copy. Version 0.2 uses your AI app's own tools instead of bundled connectors. It has no Extensions page or uninstall button. See [updates](/operate/manage#updates) and [removal](/operate/manage#remove).
+Run only one copy. Misha uses your AI app's own tools instead of bundled connectors. It has no Extensions page or uninstall button. See [updates](/operate/manage#updates) and [removal](/operate/manage#remove).
 
 ## Next {#next}
 

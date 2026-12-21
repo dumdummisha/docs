@@ -52,7 +52,7 @@ Choose **Quit Misha** in the menu bar or press `Cmd-Q` to exit. Logging out of m
 
 Misha checks GitHub when it starts and once a day. You can also choose **Check for updates** in the menu bar. Both check the release marked **Latest**.
 
-If you're in the pilot, “Misha is up to date” can still mean there's a newer prerelease. Check [all releases](https://github.com/dumdummisha/desktop-downloads/releases) and read the notes for the build you want. To install a newer 0.2 prerelease, wait for work to finish, quit Misha and replace `Misha.app` with the copy from that release's ZIP. Leave `~/.misha/app` in place.
+The updater skips prereleases. You can compare versions on the [releases page](https://github.com/dumdummisha/desktop-downloads/releases).
 
 When a newer version finishes downloading, you can:
 

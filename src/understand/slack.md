@@ -53,7 +53,7 @@ Putting Leo's emoji in a message doesn't bypass those rules. Messages from bots,
 
 Ask the clone directly about the project's work or a technical question. If it can't help, it should say what's missing. In a busy thread it may just react or stay quiet, especially if someone already answered. It writes in English even if you ask in another language.
 
-Leo may also be reviewing the draft. By default, replies and reactions wait for his approval. With approval off, you might see `:misha-looking:` or `:eyes:` while Misha reads. Slack can refuse to add or remove that reaction, so it isn't a reliable receipt.
+Leo may also be reviewing the draft. By default, replies and reactions wait for his approval. With approval off, you might see `:misha-looking:` or `:eyes:` in channels and group DMs. Misha skips that automatic reaction in your one-to-one DM with Leo. Slack can refuse to add or remove a reaction, so it isn't a reliable receipt.
 
 ## Can I ask it to fix something? {#questions-and-work}
 

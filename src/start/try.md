@@ -13,7 +13,7 @@ When a colleague tags you in Slack, your AI clone can read the thread, check you
 
 Misha is free. You use your own Claude Code, OpenCode, Codex or Antigravity account, so your usual AI costs and limits apply.
 
-The pilot is invite-only. You'll need a Mac with Apple silicon and Slack in Chrome or Brave.
+You'll need a Mac with Apple silicon and Slack in Chrome or Brave. You can download Misha directly or ask Michal about joining the pilot.
 
 <div class="try-actions">
   <a href="mailto:michal@dumdummisha.ai?subject=Misha%20pilot">Ask Michal for an invite</a>

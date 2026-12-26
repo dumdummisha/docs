@@ -70,7 +70,7 @@ You can edit these traits and add your own. Misha gives your saved wording prior
 
 New setups have no saved workflows. **Use this example** opens an editable draft. The diagram describes the original example and disappears if you change either field. **Start blank** opens an empty draft.
 
-Enter the kind of request in **When** and your instructions in **What to do**. Both are required for new workflows. With only General, the workflow belongs to General. With several projects, choose one or all. All includes future projects.
+Enter the kind of request in **When** and your instructions in **What to do**. Both are required for new workflows. With only General, a new workflow belongs to General alone. After you add a project, edit the workflow and choose **All projects** under **Use in** to share it with current and future projects.
 
 Misha uses [workflows](/use/workflows) as guidance. They don't grant access or enforce review, merge or deployment restrictions.
 

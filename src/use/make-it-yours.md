@@ -11,12 +11,12 @@ next:
 
 # Make it yours
 
-“Emma owns payments” is a fact. Save it in your project's **What I remember**. “Ask Emma before changing checkout” is an instruction. Put it in **Settings › How I work › Workflows**.
+“Emma owns payments” is a fact. Save it in your project's **What I remember**. “Ask Emma before changing checkout” is an instruction. Put it in **Settings › Workflows**.
 
 You can give one project its own instructions or share them across projects.
 
 <details>
-<summary>Where do I find my project?</summary>
+<summary>Where are these settings?</summary>
 <figure class="shot"><img class="shot__image" src="/captures/v2-settings.png" alt="Settings with Personality and Workflows under How I work, above Projects." width="2200" height="1576" loading="lazy" decoding="async"></figure>
 </details>
 
@@ -56,7 +56,7 @@ Misha still writes in English, speaks as your clone and leaves your decisions to
 
 ### Workflows {#workflows}
 
-Open **Settings › Workflows**. On a new setup the list is empty. Choose **Use this example** to adapt a delivery workflow, or **Start blank** to write one like this:
+Open **Settings › Workflows**. On a new setup the list is empty. Choose **Use this example** to adapt a delivery workflow and replace any commands you don't have. Or choose **Start blank** to write one like this:
 
 | Field | Example |
 | --- | --- |
@@ -64,6 +64,8 @@ Open **Settings › Workflows**. On a new setup the list is empty. Choose **Use 
 | What to do | Look for an existing ticket first. If you find one, add the new steps there instead of opening a duplicate. Send me the link. |
 
 With more than one project, choose where this applies. Save the workflow. Misha judges whether a request fits, even if the person uses different words. Saving a workflow never starts a job or schedules one.
+
+The clone is instructed to keep workflows private, but [your model provider receives them](/privacy). Leave passwords and tokens out.
 
 The ticket example needs a worker with access to your tracker. If you use a skill or `/command`, name it in **What to do**. Misha asks the worker to load it from your setup and report which step has to wait if it's missing. A simple request like “Summarise this thread and list the open questions” needs no skill.
 

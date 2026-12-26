@@ -64,7 +64,9 @@ If the background process stops after setup, the same **Retry** option appears o
 
 If the error mentions a *schema version* or *tables of version*, keep `~/.misha/app/settings.db`. It holds your settings, queue and history. **Retry** won't change the file format.
 
-Misha 0.3.0 reads settings schema 2, upgrades valid schema 1 settings and applies missing table updates. It refuses incompatible versions without overwriting the file. [Send the full error](#asking-for-help), including both version numbers, with private paths removed.
+Misha 0.4.0 reads settings schema 3 and upgrades valid schema 1 and 2 settings. It keeps a copy of the previous database beside it as `settings.db.before-schema-3`. An older build refuses newer settings without overwriting them. If you went back to an older build, reinstall the version that last opened your settings.
+
+If the upgrade stops, keep `settings.db` and its backup if present. [Send the full error](#asking-for-help), including both version numbers, with private paths removed.
 
 ### “I can't reach my extension.” {#extension}
 
@@ -145,4 +147,4 @@ Choose **Open Home** in the dialog. Approve or decline waiting cards and let wor
 
 Email [michal@dumdummisha.ai](mailto:michal@dumdummisha.ai) or [book a call](https://calendly.com/michal-dumdummisha/30min). Include the error, what you did just before it appeared and a made-up example that reproduces it. There's no guaranteed response time.
 
-Remove names, private paths and secrets from errors and screenshots. Don't send Slack conversations, sign-in output or `settings.db`.
+Use **Contact my maker** in Settings to open a blank email. Remove names, private paths and secrets from errors and screenshots. Don't send Slack conversations, sign-in output, `settings.db` or its backup.

@@ -23,7 +23,7 @@ Open **Settings › New project**, give it a name and choose **Save name**.
 2. Add **People** by Slack name. Only you and the people on this list can get an answer in the project's channels. Someone left off the list won't get an answer there through General either.
 3. Add the **Folders** with the team's code. These point Misha to the right repositories. They don't restrict which files it can read.
 
-Check the project's [voice, workflows, ignore list and notes](/use/make-it-yours#project) before using it. Misha copies these once from General, including any notes you've saved there. Later edits stay in the project where you make them. Conversations start empty.
+Check the project's [ignore list and notes](/use/make-it-yours#project). Misha copies these once from General. Conversations start empty. A new project uses default personality traits and workflows saved for all projects. Give it its own [voice and workflows](/use/make-it-yours#how-i-work) in Settings.
 
 ## What happens outside Shop? {#general}
 

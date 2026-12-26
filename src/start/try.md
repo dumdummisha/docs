@@ -45,7 +45,7 @@ Misha posts from your Slack account and can be wrong. That's why **Require my ap
 
 If a task needs a **worker** (a separate session of your AI app), you approve the job before it starts. The worker can then run commands with your tools and sign-ins without asking again. [See how work gets reviewed](/use/workflows).
 
-Once you're comfortable with your setup and workflows, you can [turn off approvals](/use/home#approval-off) in **Settings › Approval and voice**. If you ask Misha in your own DM to message someone else, it still checks with you first.
+Once you're comfortable with your setup and workflows, you can [turn off approvals](/use/home#approval-off) in **Settings › Approval and marking**. If you ask Misha in your own DM to message someone else, it still checks with you first.
 
 You can [pause Misha](/operate/manage#pause) from the menu bar.
 

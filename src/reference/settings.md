@@ -12,6 +12,8 @@ Open **Settings** in Misha's window. Switches and selections save immediately. F
 
 Slack messages and terminal commands can't change these settings. The menu bar also offers **Open at login** and [Pause Misha](/operate/manage#pause).
 
+**Contact my maker** opens a blank email addressed to Michal. Misha doesn't include Slack messages or send the email.
+
 ## For every project
 
 ### Your AI {#your-ai}
@@ -25,7 +27,7 @@ Choose one **AI app** during setup. **Answering** controls the clone's replies. 
 | Codex | App default | App default |
 | Antigravity | App default | Newest versioned Opus, high effort if supported |
 
-Misha uses each role's own model list. If there's no matching default and you haven't saved a choice, pick one. **Workers** won't borrow the answering model. Even an existing [Start work card](/operate/troubleshooting#worker-model) needs a saved worker model. Once set, your request or a routine can name a different model in that app for one job.
+Misha uses each role's own model list. If there's no matching default and you haven't saved a choice, pick one. **Workers** won't borrow the answering model. Even an existing [Start work card](/operate/troubleshooting#worker-model) needs a saved worker model. Once set, your request or a workflow can name a different model in that app for one job.
 
 **Model** is called **Base model** on Antigravity. Pick from the list your app supplies. If the list is unavailable, you can keep your saved choice or clear its effort, but you can't select a new model.
 
@@ -33,7 +35,7 @@ Misha uses each role's own model list. If there's no matching default and you ha
 
 Changing models keeps the current effort if the new model supports it. Otherwise Misha uses the new model's default. Leave effort blank to use the listed default. If there isn't one, Misha sends no effort and each continuing conversation keeps its previous level.
 
-### Approval and voice {#approvals}
+### Approval and marking {#approvals}
 
 | Setting | Starts at | Effect |
 | --- | --- | --- |
@@ -51,9 +53,34 @@ Approval doesn't cover reads or commands a worker runs after it starts. Turning 
 | Notify me when a decision needs your OK or I couldn't answer | Off | Enables [decision, failure and Slack connection alerts](/use/home#notifications). Home offers this once after the first result in Recently. |
 | Read my coding sessions | Off | Lets the clone summarise Claude Code and OpenCode sessions on this Mac on your own requests. [Providers and summary cache](/privacy#session-catch-up) |
 
+## How I work
+
+### Personality {#personality}
+
+| Trait | Starting instructions |
+| --- | --- |
+| Tone | Warm and direct. Lead with the answer. |
+| Humor | A dry joke when it fits, never at someone’s expense. |
+| Celebrations | A little cheer for big wins. Keep everyday updates simple. |
+| Writing style | Short replies and bullets for longer updates. |
+
+You can edit these traits and add your own. Misha gives your saved wording priority over the starting instructions. A project uses one version of each trait: its assigned version if it has one, otherwise the default. A custom trait with no default applies only to the projects you select. Editing a shared version changes it for every project that uses it. [Example wording](/use/make-it-yours#personality)
+
+### Workflows {#workflows}
+
+New setups have no saved workflows. **Use this example** opens an editable draft. The diagram describes the original example and disappears if you change either field. **Start blank** opens an empty draft.
+
+Enter the kind of request in **When** and your instructions in **What to do**. Both are required for new workflows. With only General, the workflow belongs to General. With several projects, choose one or all. All includes future projects.
+
+Misha uses [workflows](/use/workflows) as guidance. They don't grant access or enforce review, merge or deployment restrictions.
+
+### Updating to 0.4.0
+
+Misha starts fresh AI conversations once. Your notes stay. Each project's previous Personality text appears under **Earlier voice**. Its saved Routines text becomes one workflow for that project. You can leave **When** empty on that workflow to keep the instructions in effect for every request. Empty fields don't create entries.
+
 ## Projects
 
-**New project** creates “New project”, then “New project 2” and so on. It copies General's personality, routines, ignore list and notes once. Channels, people and folders start empty. [How projects handle Slack messages](/use/projects)
+**New project** creates “New project”, then “New project 2” and so on. It copies General's ignore list and notes once. It uses default traits and all-project workflows. Channels, people and folders start empty. [How projects handle Slack messages](/use/projects)
 
 ### Project name {#name}
 
@@ -77,23 +104,6 @@ Click the title, edit it and choose **Save name** or **Cancel**. Misha trims spa
 
 **May merge** starts off. It tells workers where they may merge pull requests. It doesn't restrict Git or file access.
 
-### How I sound here {#personality}
-
-**Personality** accepts text of any length, including an empty field. Choose **Save personality**. General initially allows a short, dry joke about the situation or the clone itself when someone is teasing it. It asks for patient replies when someone needs help. [Example wording](/use/make-it-yours#personality)
-
-### Routines {#routines}
-
-**What I do on my own** accepts text of any length. Edit or clear it and click **Save routines**. General starts with these instructions:
-
-- For an authorised code change in a linked repository, have a coordinating worker analyse the request, get the plan reviewed before coding and keep reviewing the pull request until a reviewer approves the final revision.
-- For a bug report, have a researcher check runtime evidence without changing anything. Fix confirmed problems through that workflow and answer misunderstandings directly.
-- Leave pull requests open unless **May merge** allows the merge and checks pass. If merging deploys to development, establish the destination and access, then verify the result. Report missing access. Leave merges that deploy to staging or production, and all releases, to the owner.
-- Review dependency updates one at a time, including Dependabot, Renovate and security updates. Merge only where allowed and after checks pass. If an update could break something the code relies on, leave the decision to the owner.
-- Give each review its own reviewer, using another provider's model when available in the same app. If the reviewer hits a usage limit, tell the requester and brief the owner about the reset time if known. Wait for a request to resume after the reset instead of switching models.
-- For another person's repository, file a short ticket linked to the work and assign it to a known owner. Report the link or missing access. Get the other person's approval before changing their code.
-
-Routines describe a [workflow](/use/workflows). They don't grant access or enforce review, merge or deployment restrictions.
-
 ### Who I ignore {#ignore}
 
 **Add a person** uses the same [name rules](#people) as People. General starts empty. **When I answer** defaults to **Never answer**. The alternative, **Only when they use my emoji**, requires your marker as well as an otherwise eligible message. **Remove** lifts only that restriction.
@@ -115,7 +125,7 @@ Routines describe a [workflow](/use/workflows). They don't grant access or enfor
 | Setting | First affected action |
 | --- | --- |
 | Channels, People, Answer without a mention, Who I ignore, Marker as a trigger | The next incoming message. Misha also rechecks queued messages when their turn starts. |
-| App, models, effort, personality, routines, notes, Can start work, folders, May merge, outgoing marker and stealth | The next attempt, including a retry. A worker start already waiting keeps its original brief and model choices. |
+| App, models, effort, personality, workflows, notes, Can start work, folders, May merge, outgoing marker and stealth | The next attempt, including a retry. A worker start already waiting keeps its original brief and model choices. |
 | Require my approval | The next Slack write or worker start, even in the middle of a turn. |
 | Read my coding sessions | The next request to read sessions. |
 | Start a fresh conversation | The next attempt in that project. |

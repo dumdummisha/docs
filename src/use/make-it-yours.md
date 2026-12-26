@@ -11,18 +11,18 @@ next:
 
 # Make it yours
 
-“Emma owns payments” is something Misha should remember. “Ask Emma before changing checkout” is something it should do. Put the first in **What I remember** and the second in **Routines**.
+“Emma owns payments” is a fact. Save it in your project's **What I remember**. “Ask Emma before changing checkout” is an instruction. Put it in **Settings › How I work › Workflows**.
 
-Both belong to a project. Open **Settings** and choose the project where that advice applies.
+You can give one project its own instructions or share them across projects.
 
 <details>
 <summary>Where do I find my project?</summary>
-<figure class="shot"><img class="shot__image" src="/captures/v2-settings.png" alt="Settings with General, Shop, Mobile and New project below the three tiles for every project." width="2200" height="1532" loading="lazy" decoding="async"></figure>
+<figure class="shot"><img class="shot__image" src="/captures/v2-settings.png" alt="Settings with Personality and Workflows under How I work, above Projects." width="2200" height="1576" loading="lazy" decoding="async"></figure>
 </details>
 
 ## What to tell Misha about your team {#project}
 
-A new project starts with a copy of General's personality, routines, ignore list and notes. Edit them here without changing General. [Projects](/use/projects) covers channels, people and code folders.
+A new project copies General's ignore list and notes once. Edit them here without changing General. [Projects](/use/projects) covers channels, people and code folders.
 
 ### What I remember {#notes}
 
@@ -31,26 +31,6 @@ Choose **Add a note** for a fact you'd otherwise have to repeat:
 > When we say “the shop”, we mean the website. The mobile app has its own checkout.
 
 You can edit or forget a note later. Notes survive a fresh conversation. The clone is instructed to keep them private, but your model provider receives them. Leave passwords and tokens out.
-
-### Personality {#personality}
-
-The [starting personality](/reference/settings#personality) allows a dry joke when someone teases the clone. Under **How I sound here**, describe the kind of reply you'd like to read.
-
-> Give QA the steps to reproduce it. Save the jokes for when the bug is fixed.
-
-Click **Save personality**. You can change tone, wording and formatting. The clone still has instructions to write in English, speak as your clone and leave your decisions to you.
-
-### Routines {#routines}
-
-Write a workflow in **What I do on my own**. Say when to use it, what to do and where to stop. For example:
-
-> When someone reports a checkout bug, look for an existing ticket first. If you find one, add the new steps there instead of opening a duplicate. Send me the link.
-
-Check the [starting routines](/reference/settings#routines) before you edit them. You can add to them, replace them or clear the field. Choose **Save routines**.
-
-Routines apply when Misha handles a matching message. They don't run on a schedule. Your request for this particular job comes first, then the project's routines, then the clone's usual instructions. A Slack message can't rewrite the field.
-
-The example needs a worker with access to your tracker. Writing a routine doesn't give anyone permission to start work or grant access to a service. If you name a skill or `/command`, Misha tells the worker to use it and report back if it's missing. [Try a workflow](/use/workflows)
 
 ### Who I ignore {#ignore}
 
@@ -62,13 +42,40 @@ If a display name changes, update the entry. Misha may still know the person by 
 
 **Start a fresh conversation** when you want the clone to stop using earlier exchanges in this project. It starts over in the selected AI app. Your notes stay, as do the app's [old transcripts](/privacy#other-records).
 
+## How I work
+
+### Personality {#personality}
+
+Open **Settings › Personality** and choose a trait. For example, if the team likes jokes but wants bug reports kept serious, edit **Humor**:
+
+> Save the jokes for when the bug is fixed.
+
+Edit the default if that goes for all your teams. If only Shop wants this, choose **Add a version for some projects** and select Shop. You can share that version with Mobile later. Editing it then changes both projects. Each keeps its own choices for the [other traits](/reference/settings#personality).
+
+Misha still writes in English, speaks as your clone and leaves your decisions to you.
+
+### Workflows {#workflows}
+
+Open **Settings › Workflows**. On a new setup the list is empty. Choose **Use this example** to adapt a delivery workflow, or **Start blank** to write one like this:
+
+| Field | Example |
+| --- | --- |
+| When | Someone reports a checkout bug. |
+| What to do | Look for an existing ticket first. If you find one, add the new steps there instead of opening a duplicate. Send me the link. |
+
+With more than one project, choose where this applies. Save the workflow. Misha judges whether a request fits, even if the person uses different words. Saving a workflow never starts a job or schedules one.
+
+The ticket example needs a worker with access to your tracker. If you use a skill or `/command`, name it in **What to do**. Misha asks the worker to load it from your setup and report which step has to wait if it's missing. A simple request like “Summarise this thread and list the open questions” needs no skill.
+
+Your own request comes first, then workflows for that project, then workflows for all projects. None can give someone permission to start work or grant access to a service. [Try a workflow](/use/workflows)
+
 ## Settings for every project {#your-ai}
 
 **Your AI** lets you choose Claude Code, OpenCode, Codex or Antigravity. Pick a model and effort separately for **Answering** and **Workers**. For example, you can have one model answer Slack questions and another review code, as long as your app offers both.
 
 Switching apps doesn't move the conversation. Switch back and each project picks up where it left off in that app. [Model defaults and effort levels](/reference/settings#your-ai)
 
-### Approval and voice {#approvals}
+### Approval and marking {#approvals}
 
 Leave **Require my approval** on to see drafts and worker requests on [Home](/use/home#approvals). It's on by default. Before switching it off, check [which messages still need your OK](/use/home#approval-off).
 

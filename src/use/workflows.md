@@ -29,16 +29,16 @@ With approvals on, look for **Start work** on [Home](/use/home#approvals). If th
 
 > Fix SHOP-142. Add a test for the $15 balance and send me the pull request. Leave the merge to me.
 
-Misha uses the workflow in your project's [Routines](/use/make-it-yours#routines). With approvals on, each worker the clone requests waits for you on Home. With the starting routines and access to the tracker and repository, expect this sequence:
+For this example, [save a workflow](/use/make-it-yours#workflows) for **General**, where new messages in your DM with yourself go. In **What to do**, ask for a bug check, a plan review and an independent review of the fix. With approvals on, each worker the clone requests waits for you on Home. With tracker and repository access, the work might go like this:
 
 1. A worker checks the evidence for the bug. If it can't see the logs or reproduce the problem, it reports what's missing.
 2. A coordinating worker gets the plan reviewed before anyone changes code. Code work happens in a separate Git checkout called a worktree.
-3. An implementer fixes checkout and adds the test. A separate reviewer checks the pull request, including any fixes made after review. The default instructions ask for a different provider's model when your AI app offers one.
+3. An implementer fixes checkout and adds the test. A separate reviewer checks the pull request, including any fixes made after review.
 4. You asked to handle the merge. The pull request stays open. Look for the link in your DM and check the test before you merge.
 
 If you want the team to get the update in a channel instead, make the request there with your marker, for example `:misha:`. A reply to a channel message goes in its thread. With approvals on, you decide separately whether to send that reply.
 
-You can [change the workflow](/reference/settings#routines). For example, the starting instructions allow a merge after checks pass where you've enabled **May merge**, and ask the worker to verify a development deployment if it has access. Staging, production and releases stay with you. Review and deployment rules are instructions, not checks the app enforces.
+You can [change the workflow](/reference/settings#workflows). For example, ask the worker to verify a development deployment after a merge where you've enabled **May merge**. Staging, production and releases stay with you. Review and deployment rules are instructions, not checks the app enforces.
 
 <details>
 <summary>Follow a message through the app</summary>
@@ -68,7 +68,7 @@ You and [colleagues with permission](/use/projects#work) can ask for workers. Ot
 
 Each worker the clone starts needs its own OK while approval is on. **That approval covers the start, not the commands that follow.** A coordinating worker can start other workers itself. Those starts don't come back to Home.
 
-Workers use the AI app you picked and the [Workers model and effort](/reference/settings#your-ai), unless you or a routine name another model in that app. They load your instructions, skills, commands, hooks, plugins and connected tools. For example, the clone can read an attachment in Slack, but a worker that needs the original must have its own Slack access.
+Workers use the AI app you picked and the [Workers model and effort](/reference/settings#your-ai), unless you or a workflow name another model in that app. They load your instructions, skills, commands, hooks, plugins and connected tools. For example, the clone can read an attachment in Slack, but a worker that needs the original must have its own Slack access.
 
 Workers are told to report back to the clone, keep read-only tasks read-only and ask before changing someone else's work. They still have shell access and your sign-ins. If a worker posts through its own Slack tool, Misha won't hold or mark the post. [See exactly what Misha enforces](/security#enforced).
 

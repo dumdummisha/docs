@@ -27,7 +27,7 @@ Once setup finishes, [mentions and thread replies](/use/projects#general) can re
 
 If you used Misha 0.1, [uninstall it first](#from-misha-0-1).
 
-1. Open the [Misha 0.3.0 release](https://github.com/dumdummisha/desktop-downloads/releases/tag/v0.3.0). Under **Assets**, download `Misha-0.3.0-darwin-arm64.zip`. The JSON file is for automatic updates.
+1. Open the [Misha 0.4.0 release](https://github.com/dumdummisha/desktop-downloads/releases/tag/v0.4.0). Under **Assets**, download `Misha-0.4.0-darwin-arm64.zip`. The JSON file is for automatic updates.
 2. Unzip it, move `Misha.app` to Applications and open it. This version doesn't ask for an invite key.
 3. Look for Misha's face in the menu bar and **Your AI** in the window. If you see “I couldn't start”, [check the reason](/operate/troubleshooting#couldnt-start).
 
@@ -105,7 +105,7 @@ When Settings says “Setup is done”, click **Go to Home**.
 
 <details>
 <summary>Find the welcome in Settings</summary>
-<figure class="shot"><img class="shot__image" src="/captures/v2-settings-welcome.png" alt="Settings immediately after setup, with Go to Home and Stay and explore." width="2200" height="1864" loading="lazy" decoding="async"></figure>
+<figure class="shot"><img class="shot__image" src="/captures/v2-settings-welcome.png" alt="Settings immediately after setup, with Go to Home and Stay and explore." width="2200" height="1908" loading="lazy" decoding="async"></figure>
 </details>
 
 ## Send yourself a question {#first-reply}

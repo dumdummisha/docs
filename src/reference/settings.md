@@ -55,6 +55,10 @@ Approval doesn't cover reads or commands a worker runs after it starts. Turning 
 
 ## How I work
 
+Select a workflow or a trait version to preview it. Choose **Edit** to see the Markdown source. **Cancel** discards your edits and returns to the saved preview.
+
+You can use Markdown in **What to do** and in the wording of a trait. The preview formats headings, lists, bold and italic text, inline code and code blocks. It shows link addresses as text you can copy. It doesn't load images or run HTML. **When** is plain text.
+
 ### Personality {#personality}
 
 | Trait | Starting instructions |
@@ -74,9 +78,11 @@ Enter the kind of request in **When** and your instructions in **What to do**. B
 
 Misha uses [workflows](/use/workflows) as guidance. They don't grant access or enforce review, merge or deployment restrictions.
 
-### Updating to 0.4.0
+### Updating from an earlier version
 
-Misha starts fresh AI conversations once. Your notes stay. Each project's previous Personality text appears under **Earlier voice**. Its saved Routines text becomes one workflow for that project. You can leave **When** empty on that workflow to keep the instructions in effect for every request. Empty fields don't create entries.
+Updating from 0.4.0 to 0.4.1 keeps your conversations and saved instructions.
+
+If you're upgrading from 0.2 or 0.3, Misha starts fresh AI conversations once. Your notes stay. Each project's previous Personality text appears under **Earlier voice**. Its saved Routines text becomes one workflow for that project. You can leave **When** empty on that workflow to keep the instructions in effect for every request. Empty fields don't create entries.
 
 ## Projects
 

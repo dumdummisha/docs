@@ -60,7 +60,9 @@ Misha still writes in English, speaks as your clone and leaves your decisions to
 
 ### Workflows {#workflows}
 
-Open **Settings › Workflows**. On a new setup the list is empty. Choose **Use this example** to adapt a delivery workflow and replace any commands you don't have. Or choose **Start blank** to write one like this:
+Open **Settings › Workflows**. On a new setup the list is empty. Choose **Use this example** to adapt a backend workflow for bug reports, code changes and release questions. It needs no custom skills or commands. A worker still needs access to the code to change it.
+
+Or choose **Start blank** to write your own workflow, like this one for a team that uses a ticket tracker:
 
 | Field | Example |
 | --- | --- |

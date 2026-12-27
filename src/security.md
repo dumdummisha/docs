@@ -95,7 +95,7 @@ Only the top frame of Misha's own page can call app commands. The app restricts 
 
 ## Signing and notarization {#signing}
 
-Apple notarized [Misha 0.4.1](https://github.com/dumdummisha/desktop-downloads/releases/tag/v0.4.1). The build requires a Developer ID signature (Michal Jarnot, team `869HU54VRB`) and uses the hardened runtime. [Check your download](https://github.com/dumdummisha/desktop-downloads#check-your-download) before opening it.
+Apple notarized [Misha 0.4.2](https://github.com/dumdummisha/desktop-downloads/releases/tag/v0.4.2). The build requires a Developer ID signature (Michal Jarnot, team `869HU54VRB`) and uses the hardened runtime. [Check your download](https://github.com/dumdummisha/desktop-downloads#check-your-download) before opening it.
 
 The app's one entitlement permits just-in-time compilation. Electron's Node inspector switches, `NODE_OPTIONS` and extra `file:` privileges are off. Running the executable as Node stays enabled for the local servers, relay and native host installer. Another program can run it that way under Misha's signature too. Consider any macOS grants to Misha available to such a program.
 

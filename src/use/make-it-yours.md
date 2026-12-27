@@ -46,7 +46,7 @@ If a display name changes, update the entry. Misha may still know the person by 
 
 Open a saved workflow or a version of a personality trait to read the full instructions and see which projects use them. Choose **Edit** to change the text. When you save, Misha shows the formatted preview again.
 
-Plain text works too. For longer instructions, try a Markdown heading like `## Before replying`. Start each list item with `- ` and put `**` around words you want in bold. Your AI app receives the text you save, including the Markdown.
+Write in plain text or Markdown. For longer instructions, try a heading like `## Before replying`. Start each list item with a dash and a space, and put `**` around words you want in bold. Your AI app receives the text you save, including the Markdown.
 
 ### Personality {#personality}
 

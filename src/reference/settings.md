@@ -78,9 +78,9 @@ Enter the kind of request in **When** and your instructions in **What to do**. B
 
 Misha uses [workflows](/use/workflows) as guidance. They don't grant access or enforce review, merge or deployment restrictions.
 
-### Updating from an earlier version {#updating-to-0-4-0}
+### Updating from an earlier version
 
-Updating from 0.4.0 to 0.4.1 keeps your conversations and saved instructions. Opening a preview doesn't change the text.
+Updating from 0.4.0 to 0.4.1 keeps your conversations and saved instructions.
 
 If you're upgrading from 0.2 or 0.3, Misha starts fresh AI conversations once. Your notes stay. Each project's previous Personality text appears under **Earlier voice**. Its saved Routines text becomes one workflow for that project. You can leave **When** empty on that workflow to keep the instructions in effect for every request. Empty fields don't create entries.
 

@@ -80,7 +80,7 @@ Misha uses [workflows](/use/workflows) as guidance. They don't grant access or e
 
 ### Updating from an earlier version
 
-Updating from 0.4.0 to 0.4.1 keeps your conversations and saved instructions.
+Updating from 0.4.0 or 0.4.1 to 0.4.2 keeps your conversations and saved instructions.
 
 If you're upgrading from 0.2 or 0.3, Misha starts fresh AI conversations once. Your notes stay. Each project's previous Personality text appears under **Earlier voice**. Its saved Routines text becomes one workflow for that project. You can leave **When** empty on that workflow to keep the instructions in effect for every request. Empty fields don't create entries.
 

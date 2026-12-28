@@ -46,7 +46,7 @@ There are two other destinations:
 
 Files must come from the current conversation's folder, including when the owner sends a file elsewhere. Home holds the proposed path and accompanying text. Misha checks the path again at send time and reads the contents then. The approval doesn't bind a copy of the bytes.
 
-**Require my approval** holds the clone's Slack writes and worker starts. While it's on, Misha skips the automatic looking reaction. Turning it off doesn't release existing cards. If Slack is unreachable, an approved send can [wait for reconnection](/operate/troubleshooting#waiting-for-slack).
+**Require my approval** holds the clone's Slack writes and worker starts. While it's on, Misha skips its automatic looking and asleep reactions. Turning it off doesn't release existing cards. If Slack is unreachable, an approved send can [wait for reconnection](/operate/troubleshooting#waiting-for-slack).
 
 ### Starting and stopping work
 

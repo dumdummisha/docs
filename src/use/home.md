@@ -45,7 +45,11 @@ If Misha refuses an action before it starts, the card shows why and you can stil
 
 [Require my approval](/use/make-it-yours#approvals) starts on. Turn it off and the clone can send new replies, edits, reactions and files and start permitted work automatically. Two things still need your OK: cards already waiting and messages you ask it to send to another conversation, including files.
 
-With approval off, Misha tries to add `:misha-looking:` (or `:eyes:`) while it reads a message, except in one-to-one DMs with colleagues. With approval on it skips that reaction everywhere.
+With approval off, Misha tries to add `:misha-looking:` (or `:eyes:`) while it reads a message, except in one-to-one DMs with colleagues.
+
+If the clone couldn't answer because the AI app was signed out or out of usage, or every try failed, Misha leaves `:misha-asleep:` (or `:zzz:`) on the message, so the person who wrote it can see that in Slack. It marks DMs, mentions, your own messages to the clone and the request a worker's report belonged to. Replies it only follows in a thread and messages in a channel it answers without a mention get no mark.
+
+With approval on it skips both reactions everywhere.
 
 While [paused](/operate/manage#pause), you can send a draft or decline a card. You can't start work or add a decline note. Pausing won't cancel an approved send.
 

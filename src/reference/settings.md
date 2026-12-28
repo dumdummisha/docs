@@ -39,7 +39,7 @@ Changing models keeps the current effort if the new model supports it. Otherwise
 
 | Setting | Starts at | Effect |
 | --- | --- | --- |
-| Require my approval | On | Holds the clone's Slack posts, edits, reactions, files and worker starts on [Home](/use/home#approvals). Skips the automatic looking reaction. |
+| Require my approval | On | Holds the clone's Slack posts, edits, reactions, files and worker starts on [Home](/use/home#approvals). Skips the automatic looking and asleep reactions. |
 | Marker | `:misha:` | Starts clone messages and calls the clone when you include it outside your DM with yourself. Enter at least one non-space character and click **Save marker**. |
 | Stealth: no marker, no italics | Off | Removes both from outgoing clone messages except in your DM with yourself. You still use the marker to call the clone. |
 

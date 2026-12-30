@@ -116,9 +116,9 @@ The browser helper's launcher and socket are in `~/.misha/browser-bridge`. They 
 
 ### Retention {#retention}
 
-Nothing in `~/.misha/app` is deleted on a schedule or when a message or worker is done: the queue, the call records, `files/` and `workers/` stay until you delete them. The settings are replaced on each change, and deleting a project or a note leaves the queue and call records already made. Temporary working files are removed when each read ends, and a killed read can leave one behind.
+Nothing in `~/.misha/app` is deleted on a schedule or when a message or worker is done: the queue, the call records, `files/` and `workers/` stay until you delete them. The entries the clone keeps for a project are the exception: it replaces or drops them as the work moves on. The settings are replaced on each change, and deleting a project or a note leaves the queue and call records already made. Temporary working files are removed when each read ends, and a killed read can leave one behind.
 
-**Start fresh** on a project makes the clone's next message start a new conversation in your AI app. The project's notes and settings stay in Misha, and the earlier conversation stays in the AI app. What the clone kept for that project is deleted.
+**Start fresh** on a project makes the clone's next message start a new conversation in your AI app. The project's notes and settings stay in Misha, and the earlier conversation stays in the AI app. The entries the clone kept for that project are removed from `settings.db`. Earlier messages, call records and worker records stay.
 
 ### In the browser {#browser-storage}
 

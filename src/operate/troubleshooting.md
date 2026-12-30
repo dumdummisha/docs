@@ -30,7 +30,7 @@ Before resuming, check for other drafts on Home. If the clone was missing a fact
 ## Find a missing reply {#not-answered}
 
 1. Open **Home › Waiting for your OK**. On a new setup, Misha shows drafts here. Slack won't show a reply or even a looking reaction while you decide.
-2. Check **Recently**. **No reply** means the clone handled the message without posting. **Not answered** or **Failed** gives a reason. **Outcome not known** means check Slack before you send anything again.
+2. Check **Recently**. **No reply** means Misha posted nothing for the message. **Not answered** or **Failed** gives a reason. **Outcome not known** means check Slack before you send anything again.
 3. If there's no row or draft, check the [status](#which-card). Reload the signed-in Slack tab in the browser with Misha Browser, then [send a new question to yourself](/start/get-started#first-reply). Don't rely on a message from before setup or while paused.
 4. If that works but a colleague's message doesn't, check [who Misha answers](/use/projects#who-gets-a-turn). In particular, a colleague's DM won't reach the clone unless a project lists them.
 
@@ -64,7 +64,7 @@ If the background process stops after setup, the same **Retry** option appears o
 
 If the error mentions a *schema version* or *tables of version*, keep `~/.misha/app/settings.db`. It holds your settings, queue and history. **Retry** won't change the file format.
 
-Misha 0.4.2 reads settings schema 3 and upgrades valid schema 1 and 2 settings. It keeps a copy of the previous database beside it as `settings.db.before-schema-3`. An older build refuses newer settings without overwriting them. If you went back to an older build, reinstall the version that last opened your settings.
+Misha 0.4.3 reads settings schema 4 and upgrades valid schema 1, 2 and 3 settings. It keeps a copy of the previous database beside it as `settings.db.before-schema-4`. An older build refuses newer settings without overwriting them. If you went back to an older build, reinstall the version that last opened your settings.
 
 If the upgrade stops, keep `settings.db` and its backup if present. [Send the full error](#asking-for-help), including both version numbers, with private paths removed.
 

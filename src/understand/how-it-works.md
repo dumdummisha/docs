@@ -47,7 +47,7 @@ Your account posts the reply. By default, the clone's marker comes first and the
 
 ## What goes to your AI provider {#model-provider}
 
-The providers of the models **Your AI** lists receive the messages Misha handles, project instructions and notes, tool results and anything the clone reads, including code, files, images and video frames. Workers send their own briefs and results to their models' providers. [Coding session summaries](/privacy#session-catch-up) can involve another provider.
+The providers of the models **Your AI** lists can receive the messages Misha handles with project instructions and notes. The answering model's provider also receives tool results and anything the clone reads, including code, files, images and video frames. Workers send their own briefs and results to their models' providers. [Coding session summaries](/privacy#session-catch-up) can involve another provider.
 
 Each project gets one continuing conversation per AI app. That lets Misha remember a job across Slack threads. It also means the model may have context from a DM when it answers in a channel. It's instructed to keep them separate. To start over, use [Start a fresh conversation](/use/make-it-yours#conversation).
 

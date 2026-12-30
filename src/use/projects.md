@@ -47,7 +47,7 @@ A colleague's DM or group DM reaches Misha only if at least one project lists th
 
 For example, Max can ask for work in Shop but lose that ability in a DM if you add him to Support too. The DM now goes to General. Misha checks **Can start work** there.
 
-When you call your clone with your marker in a one-to-one DM, Misha handles your message where that person's DMs go.
+When you call your clone with your marker in a one-to-one DM, the other person's lists pick the project: the one named project that lists them, otherwise General. Your own message gets a turn even if no project lists them.
 
 Your DM with yourself uses General. One exception: if Misha sent you a private brief, your replies in that thread go back to the project that sent it. If you've since deleted that project, they go to General.
 

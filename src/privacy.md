@@ -54,7 +54,7 @@ It reads no other site's tabs, sees no other site's requests and records no brow
 ## Where data goes {#data-flows}
 
 1. **From Slack to Misha.** The extension reads new messages that arrive in your signed-in Slack tab (not edits or deletions), cuts each to the text, author, conversation, time, thread and the ids of attached files, and passes it through the native host to the app. The app saves a message only if it earns a turn under your settings. Others are dropped, and the native host writes nothing to disk.
-2. **From Misha to your AI app.** For a message that earns a turn, the app gives the clone, a session of your AI app, the new messages with their authors and your settings for the project: personality traits, workflows, notes, channels, who may ask for work and linked folders. The AI app sends that, and everything the clone reads (files, images, video frames, code and tool results), to the provider of the model it runs on.
+2. **From Misha to your AI app.** For a message that earns a turn, the app gives the clone, a session of your AI app, the new messages with their authors and your settings for the project: personality traits, workflows, notes, channels, who may ask for work and linked folders. It also gives the clone what it kept for the project, and on a turn in your DM with yourself every project's workflows, people, channels and linked folders. The AI app sends that, and everything the clone reads (files, images, video frames, code and tool results), to the provider of the model it runs on.
 3. **What the clone can read.** The clone keeps one long session per project, so something it read in one conversation can inform a reply in another conversation of the same project. It can read code in any folder on your Mac, uncommitted work included. Linked folders tell it where to look, and Misha doesn't check which folder a read names. On a turn made up of your own messages, the clone can also read other Slack conversations by ID.
 4. **From Misha to Slack.** The clone's reads, replies, reactions and uploads go through the extension to your Slack tab and reach Slack as you.
 5. **Workers.** A request from you, or from a person you allowed to start work, can start workers: further sessions of the same AI app, one task each, subject to your OK while **Require my approval** is on. A worker sends its task, the code it reads and its tool results to the provider of its model, and loads your whole setup as a session you start yourself would: instruction files, skills, agents, commands, hooks, plugins and MCP servers. Through its shell it can also reach whatever your setup lets it, such as a git remote, a package registry or a cloud CLI. Misha doesn't see or limit those.
@@ -106,7 +106,7 @@ Misha's records are in `~/.misha/app`. Its permissions let only your account ope
 
 | In `~/.misha/app` | What it holds |
 | --- | --- |
-| `settings.db` | Your settings: the Slack account, AI app and model choices, personality traits, workflows, and each project's channels, people, linked folder paths and notes. The queue of messages that earned a turn, with their text and how each ended. A record of each Slack write and worker start made through the gate, with its arguments as sent. The ids of the threads you are in. |
+| `settings.db` | Your settings: the Slack account, AI app and model choices, personality traits, workflows, and each project's channels, people, linked folder paths and notes. The queue of messages that earned a turn, with their text and how each ended. A record of each Slack write and worker start made through the gate, with its arguments as sent. The ids of the threads you are in. What the clone kept for each project: a rule you gave it to follow from now on, or a piece of work that is still open. |
 | `settings.db.before-schema-3` | When upgrading earlier settings, Misha keeps a local copy of the database as it was before the upgrade, including the messages and actions listed above. |
 | `files/` | Slack files the clone or a worker fetched, and files workers write for the clone to post. |
 | `clone/`, `work/` | The clone's working folder, and a worker's when its task has no repository. |
@@ -118,7 +118,7 @@ The browser helper's launcher and socket are in `~/.misha/browser-bridge`. They 
 
 Nothing in `~/.misha/app` is deleted on a schedule or when a message or worker is done: the queue, the call records, `files/` and `workers/` stay until you delete them. The settings are replaced on each change, and deleting a project or a note leaves the queue and call records already made. Temporary working files are removed when each read ends, and a killed read can leave one behind.
 
-**Start fresh** on a project makes the clone's next message start a new conversation in your AI app. The project's notes and settings stay in Misha, and the earlier conversation stays in the AI app.
+**Start fresh** on a project makes the clone's next message start a new conversation in your AI app. The project's notes and settings stay in Misha, and the earlier conversation stays in the AI app. What the clone kept for that project is deleted.
 
 ### In the browser {#browser-storage}
 

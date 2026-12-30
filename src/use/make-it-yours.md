@@ -40,7 +40,7 @@ If a display name changes, update the entry. Misha may still know the person by 
 
 ### Our conversation {#conversation}
 
-**Start a fresh conversation** when you want the clone to stop using earlier exchanges in this project. It starts over in the selected AI app. Your notes stay, as do the app's [old transcripts](/privacy#other-records).
+**Start a fresh conversation** when you want the clone to stop using earlier exchanges in this project. It starts over in the selected AI app and forgets the rules you gave it in Slack and the open work it was tracking. Your notes stay, as do the app's [old transcripts](/privacy#other-records).
 
 ## How I work
 

@@ -120,7 +120,7 @@ Click the title, edit it and choose **Save name** or **Cancel**. Misha trims spa
 
 ### Our conversation {#conversation}
 
-**Start a fresh Shop conversation in Claude Code** names the project and app you're using. It clears that conversation link, keeping settings, notes, Recently and the app's transcript. You need a selected app. If you switched apps while the page was open, Misha refuses the reset.
+**Start a fresh Shop conversation in Claude Code** names the project and app you're using. It clears that conversation link and what the clone kept for the project, keeping settings, notes, Recently and the app's transcript. You need a selected app. If you switched apps while the page was open, Misha refuses the reset.
 
 ### Delete project {#delete}
 

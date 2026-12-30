@@ -47,7 +47,7 @@ If Misha refuses an action before it starts, the card shows why and you can stil
 
 With approval off, Misha tries to add `:misha-looking:` (or `:eyes:`) while it reads a message, except in one-to-one DMs with colleagues.
 
-If the clone couldn't answer because the AI app was signed out or out of usage, or every try failed, Misha leaves `:misha-asleep:` (or `:zzz:`) on the message, so the person who wrote it can see that in Slack. It marks DMs, mentions, your own messages to the clone and the request a worker's report belonged to. Replies it only follows in a thread and messages in a channel it answers without a mention get no mark.
+If the clone couldn't answer because the AI app was signed out or out of usage, or every try failed, Misha tries to leave `:misha-asleep:` (or `:zzz:`) on the message, so the person who wrote it can see that in Slack. It does this for a DM, a mention, your own message to the clone and the request a worker's update or report belonged to. A message that reached the clone only because it's in a thread you're in, or only because its channel has **Answer without a mention** on, gets no mark. Slack can refuse the reaction.
 
 With approval on it skips both reactions everywhere.
 

@@ -65,7 +65,7 @@ The programs Misha starts, your AI apps and what a worker runs in its shell, mak
 
 | Recipient | What it receives | Under |
 | --- | --- | --- |
-| The providers of the models **Your AI** lists for your AI app | Any of them can receive a message with the settings of step 2. The answering model's provider also receives what the clone reads and any session summaries catch-up returns | Your account with that provider and its terms |
+| The provider of each model that handles a message, among the ones **Your AI** lists | The message with the settings of step 2. The answering model's provider also receives what the clone reads and any session summaries catch-up returns | Your account with that provider and its terms |
 | The provider of each worker's model | A worker's brief, the code it reads and its tool results | Your account with that provider and its terms |
 | Slack | What the clone posts, edits, uploads and reacts with, and the reads Misha makes | Your Slack account |
 | Your own services and sites, such as GitHub | What a worker sends them or asks of them. Misha adds none of its own | Your sign-in to each and their terms |

@@ -30,7 +30,7 @@ Before resuming, check for other drafts on Home. If the clone was missing a fact
 ## Find a missing reply {#not-answered}
 
 1. Open **Home › Waiting for your OK**. On a new setup, Misha shows drafts here. Slack won't show a reply or even a looking reaction while you decide.
-2. Check **Recently**. **No reply** means the clone handled the message without posting. **Not answered** or **Failed** gives a reason. **Outcome not known** means check Slack before you send anything again.
+2. Check **Recently**. **No reply** means Misha posted nothing for the message. **Not answered** or **Failed** gives a reason. **Outcome not known** means check Slack before you send anything again.
 3. If there's no row or draft, check the [status](#which-card). Reload the signed-in Slack tab in the browser with Misha Browser, then [send a new question to yourself](/start/get-started#first-reply). Don't rely on a message from before setup or while paused.
 4. If that works but a colleague's message doesn't, check [who Misha answers](/use/projects#who-gets-a-turn). In particular, a colleague's DM won't reach the clone unless a project lists them.
 

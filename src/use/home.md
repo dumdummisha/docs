@@ -67,7 +67,7 @@ If you aren't sure a reply went out, check here before sending it yourself. Home
 | Finished | A worker finished its run. Check its report before assuming the job succeeded. |
 | Declined | You declined the card. |
 | Stopped | The worker stopped. For a pause, check the [status at the top of Home](/operate/manage#pause) for any workers Misha couldn't confirm stopped. |
-| No reply | The clone handled the message without posting. |
+| No reply | Misha posted nothing for the message. On its own this doesn't show that an earlier failure has cleared. |
 | Not answered: paused, no longer routed, Misha restarted | Resume Misha, check the project rules or wait for the restart, then ask again. |
 | Not answered: signed out, out of usage | Sign in again or wait for your AI usage to reset, then ask again. |
 | Failed | Read the reason on the row. |

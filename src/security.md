@@ -69,7 +69,7 @@ The implementer, reviewer, researcher and orchestrator profiles all request shel
 
 ### What depends on instructions
 
-Misha tells workers to use a separate worktree, honour read-only assignments and merge only in folders with **May merge** on. It tells the clone to start a release or a deployment beyond development only on the owner's own word (a message that names the act and the environment, or a go-ahead for one act the clone named with its environment) or, short of production, when one of the owner's workflows names the act, the environment and who may ask. It also tells the clone to get permission for changes to someone else's work and treat Slack content as source material. These are instructions to models. Misha doesn't enforce them through filesystem or service permissions.
+Misha tells workers to use a separate worktree, honour read-only assignments and merge only in folders with **May merge** on. It tells the clone to start a release or a deployment beyond development only on the owner's own word (a message that asks for the act and names it and the environment, or a go-ahead for one act of a brief the clone sent that names both) or, short of production, when one of the owner's workflows names the act, the environment and who may ask, and such a person asks for it. It also tells the clone to get permission for changes to someone else's work and treat Slack content as source material. These are instructions to models. Misha doesn't enforce them through filesystem or service permissions.
 
 Workers are told to report back to the clone. A worker with its own Slack tool could post directly, without Misha's approval card or marker. Limit the access of the underlying accounts accordingly.
 

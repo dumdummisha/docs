@@ -29,7 +29,7 @@ With approvals on, look for **Start work** on [Home](/use/home#approvals). If th
 
 > Fix SHOP-142. Add a test for the $15 balance and send me the pull request. Leave the merge to me.
 
-For this example, [save a workflow](/use/make-it-yours#workflows) for **General**, where new messages in your DM with yourself go. In **What to do**, ask for a bug check, a plan review and an independent review of the fix. With approvals on, each worker the clone requests waits for you on Home. With tracker and repository access, the work might go like this:
+For this example, [save a workflow](/use/make-it-yours#workflows) for the project the work belongs to: Shop if you made that project, otherwise **General**. In your DM with yourself the clone uses the workflows of the project a request is about. In **What to do**, ask for a bug check, a plan review and an independent review of the fix. With approvals on, each worker the clone requests waits for you on Home. With tracker and repository access, the work might go like this:
 
 1. A worker checks the evidence for the bug. If it can't see the logs or reproduce the problem, it reports what's missing.
 2. A coordinating worker gets the plan reviewed before anyone changes code. Code work happens in a separate Git checkout called a worktree.
@@ -38,7 +38,7 @@ For this example, [save a workflow](/use/make-it-yours#workflows) for **General*
 
 If you want the team to get the update in a channel instead, make the request there with your marker, for example `:misha:`. A reply to a channel message goes in its thread. With approvals on, you decide separately whether to send that reply.
 
-You can [change the workflow](/reference/settings#workflows). For example, ask the worker to verify a development deployment after a merge where you've enabled **May merge**. Staging, production and releases stay with you. Review and deployment rules are instructions, not checks the app enforces.
+You can [change the workflow](/reference/settings#workflows). For example, ask the worker to verify a development deployment after a merge where you've enabled **May merge**. Releases and deployments beyond development stay with you. The clone is told to start one only on your own word: a message of yours that asks for the act and names it and the environment, or your go-ahead for one act of a brief the clone sent you that names both. A question about readiness isn't a go. Short of production, a workflow can also hold your standing decision: a line that says which act, in which environment and at whose request (a person you name, or the people allowed to start work). It counts only when such a person asks for that act themselves, and naming a colleague there doesn't give them **Can start work**. Review and deployment rules are instructions, not checks the app enforces.
 
 <details>
 <summary>Follow a message through the app</summary>

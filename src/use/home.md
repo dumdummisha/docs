@@ -45,7 +45,11 @@ If Misha refuses an action before it starts, the card shows why and you can stil
 
 [Require my approval](/use/make-it-yours#approvals) starts on. Turn it off and the clone can send new replies, edits, reactions and files and start permitted work automatically. Two things still need your OK: cards already waiting and messages you ask it to send to another conversation, including files.
 
-With approval off, Misha tries to add `:misha-looking:` (or `:eyes:`) while it reads a message, except in one-to-one DMs with colleagues. With approval on it skips that reaction everywhere.
+With approval off, Misha tries to add `:misha-looking:` (or `:eyes:`) while it reads a message, except in one-to-one DMs with colleagues.
+
+If the clone couldn't answer because the AI app was signed out or out of usage, or every try failed, Misha tries to leave `:misha-asleep:` (or `:zzz:`) on the message, so the person who wrote it can see that in Slack. It does this for a DM, a mention, your own message to the clone and the request a worker's update or report belonged to. A message that reached the clone only because it's in a thread you're in, or only because its channel has **Answer without a mention** on, gets no mark when its own turn fails. If it started work, a failed turn on that worker's update or report can still mark it. Slack can refuse the reaction.
+
+With approval on it skips both reactions everywhere.
 
 While [paused](/operate/manage#pause), you can send a draft or decline a card. You can't start work or add a decline note. Pausing won't cancel an approved send.
 
@@ -63,7 +67,7 @@ If you aren't sure a reply went out, check here before sending it yourself. Home
 | Finished | A worker finished its run. Check its report before assuming the job succeeded. |
 | Declined | You declined the card. |
 | Stopped | The worker stopped. For a pause, check the [status at the top of Home](/operate/manage#pause) for any workers Misha couldn't confirm stopped. |
-| No reply | The clone handled the message without posting. |
+| No reply | Misha posted nothing for the message. On its own this doesn't show that an earlier failure has cleared. |
 | Not answered: paused, no longer routed, Misha restarted | Resume Misha, check the project rules or wait for the restart, then ask again. |
 | Not answered: signed out, out of usage | Sign in again or wait for your AI usage to reset, then ask again. |
 | Failed | Read the reason on the row. |

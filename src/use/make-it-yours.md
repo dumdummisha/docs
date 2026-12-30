@@ -40,7 +40,7 @@ If a display name changes, update the entry. Misha may still know the person by 
 
 ### Our conversation {#conversation}
 
-**Start a fresh conversation** when you want the clone to stop using earlier exchanges in this project. It starts over in the selected AI app. Your notes stay, as do the app's [old transcripts](/privacy#other-records).
+**Start a fresh conversation** when the clone keeps bringing earlier exchanges into this project. It starts a new conversation in the selected AI app and removes the standing instructions and the record of open work the clone had saved for the project. Running workers keep going. Your notes stay, as do Misha's record of earlier messages and the app's [old transcripts](/privacy#other-records).
 
 ## How I work
 
@@ -60,7 +60,9 @@ Misha still writes in English, speaks as your clone and leaves your decisions to
 
 ### Workflows {#workflows}
 
-Open **Settings › Workflows**. On a new setup the list is empty. Choose **Use this example** to adapt a delivery workflow and replace any commands you don't have. Or choose **Start blank** to write one like this:
+Open **Settings › Workflows**. On a new setup the list is empty. Choose **Use this example** to adapt a backend workflow for bug reports, code changes and release questions. It needs no custom skills or commands. A worker still needs access to the code to change it.
+
+Or choose **Start blank** to write your own workflow, like this one for a team that uses a ticket tracker:
 
 | Field | Example |
 | --- | --- |

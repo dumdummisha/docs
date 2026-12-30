@@ -27,7 +27,7 @@ Once setup finishes, [mentions and thread replies](/use/projects#general) can re
 
 If you used Misha 0.1, [uninstall it first](#from-misha-0-1).
 
-1. Open the [Misha 0.4.2 release](https://github.com/dumdummisha/desktop-downloads/releases/tag/v0.4.2). Under **Assets**, download `Misha-0.4.2-darwin-arm64.zip`. The JSON file is for automatic updates.
+1. Open the [Misha 0.4.3 release](https://github.com/dumdummisha/desktop-downloads/releases/tag/v0.4.3). Under **Assets**, download `Misha-0.4.3-darwin-arm64.zip`. The JSON file is for automatic updates.
 2. Unzip it, move `Misha.app` to Applications and open it. This version doesn't ask for an invite key.
 3. Look for Misha's face in the menu bar and **Your AI** in the window. If you see “I couldn't start”, [check the reason](/operate/troubleshooting#couldnt-start).
 

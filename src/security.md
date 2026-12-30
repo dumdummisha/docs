@@ -46,7 +46,7 @@ There are two other destinations:
 
 Files must come from the current conversation's folder, including when the owner sends a file elsewhere. Home holds the proposed path and accompanying text. Misha checks the path again at send time and reads the contents then. The approval doesn't bind a copy of the bytes.
 
-**Require my approval** holds the clone's Slack writes and worker starts. While it's on, Misha skips the automatic looking reaction. Turning it off doesn't release existing cards. If Slack is unreachable, an approved send can [wait for reconnection](/operate/troubleshooting#waiting-for-slack).
+**Require my approval** holds the clone's Slack writes and worker starts. While it's on, Misha skips its automatic looking and asleep reactions. Turning it off doesn't release existing cards. If Slack is unreachable, an approved send can [wait for reconnection](/operate/troubleshooting#waiting-for-slack).
 
 ### Starting and stopping work
 
@@ -69,7 +69,7 @@ The implementer, reviewer, researcher and orchestrator profiles all request shel
 
 ### What depends on instructions
 
-Misha tells workers to use a separate worktree, honour read-only assignments and merge only in folders with **May merge** on. It tells the clone to leave releases and deployments beyond development to the owner, get permission for changes to someone else's work and treat Slack content as source material. These are instructions to models. Misha doesn't enforce them through filesystem or service permissions.
+Misha tells workers to use a separate worktree, honour read-only assignments and merge only in folders with **May merge** on. It tells the clone to start a release or a deployment beyond development only on the owner's own word (a message that asks for the act and names it and the environment, or a go-ahead for one act of a brief the clone sent that names both) or, short of production, when one of the owner's workflows names the act, the environment and who may ask, and such a person asks for it. It also tells the clone to get permission for changes to someone else's work and treat Slack content as source material. These are instructions to models. Misha doesn't enforce them through filesystem or service permissions.
 
 Workers are told to report back to the clone. A worker with its own Slack tool could post directly, without Misha's approval card or marker. Limit the access of the underlying accounts accordingly.
 
@@ -95,7 +95,7 @@ Only the top frame of Misha's own page can call app commands. The app restricts 
 
 ## Signing and notarization {#signing}
 
-Apple notarized [Misha 0.4.2](https://github.com/dumdummisha/desktop-downloads/releases/tag/v0.4.2). The build requires a Developer ID signature (Michal Jarnot, team `869HU54VRB`) and uses the hardened runtime. [Check your download](https://github.com/dumdummisha/desktop-downloads#check-your-download) before opening it.
+Apple notarized [Misha 0.4.3](https://github.com/dumdummisha/desktop-downloads/releases/tag/v0.4.3). The build requires a Developer ID signature (Michal Jarnot, team `869HU54VRB`) and uses the hardened runtime. [Check your download](https://github.com/dumdummisha/desktop-downloads#check-your-download) before opening it.
 
 The app's one entitlement permits just-in-time compilation. Electron's Node inspector switches, `NODE_OPTIONS` and extra `file:` privileges are off. Running the executable as Node stays enabled for the local servers, relay and native host installer. Another program can run it that way under Misha's signature too. Consider any macOS grants to Misha available to such a program.
 

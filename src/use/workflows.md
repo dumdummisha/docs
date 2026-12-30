@@ -29,7 +29,7 @@ With approvals on, look for **Start work** on [Home](/use/home#approvals). If th
 
 > Fix SHOP-142. Add a test for the $15 balance and send me the pull request. Leave the merge to me.
 
-For this example, [save a workflow](/use/make-it-yours#workflows) for **General**, where new messages in your DM with yourself go. In **What to do**, ask for a bug check, a plan review and an independent review of the fix. With approvals on, each worker the clone requests waits for you on Home. With tracker and repository access, the work might go like this:
+For this example, [save a workflow](/use/make-it-yours#workflows) for the project the work belongs to: Shop if you made that project, otherwise **General**. In your DM with yourself the clone uses the workflows of the project a request is about. In **What to do**, ask for a bug check, a plan review and an independent review of the fix. With approvals on, each worker the clone requests waits for you on Home. With tracker and repository access, the work might go like this:
 
 1. A worker checks the evidence for the bug. If it can't see the logs or reproduce the problem, it reports what's missing.
 2. A coordinating worker gets the plan reviewed before anyone changes code. Code work happens in a separate Git checkout called a worktree.

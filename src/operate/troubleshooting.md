@@ -64,7 +64,7 @@ If the background process stops after setup, the same **Retry** option appears o
 
 If the error mentions a *schema version* or *tables of version*, keep `~/.misha/app/settings.db`. It holds your settings, queue and history. **Retry** won't change the file format.
 
-Misha 0.4.2 reads settings schema 3 and upgrades valid schema 1 and 2 settings. It keeps a copy of the previous database beside it as `settings.db.before-schema-3`. An older build refuses newer settings without overwriting them. If you went back to an older build, reinstall the version that last opened your settings.
+Misha 0.4.3 reads settings schema 4 and upgrades valid schema 1, 2 and 3 settings. It keeps a copy of the previous database beside it as `settings.db.before-schema-4`. An older build refuses newer settings without overwriting them. If you went back to an older build, reinstall the version that last opened your settings.
 
 If the upgrade stops, keep `settings.db` and its backup if present. [Send the full error](#asking-for-help), including both version numbers, with private paths removed.
 

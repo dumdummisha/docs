@@ -107,7 +107,7 @@ Misha's records are in `~/.misha/app`. Its permissions let only your account ope
 | In `~/.misha/app` | What it holds |
 | --- | --- |
 | `settings.db` | Your settings: the Slack account, AI app and model choices, personality traits, workflows, and each project's channels, people, linked folder paths and notes. The queue of messages that earned a turn, with their text and how each ended. A record of each Slack write and worker start made through the gate, with its arguments as sent. The ids of the threads you are in. What the clone kept for each project: a rule you gave it to follow from now on, or a piece of work that is still open. |
-| `settings.db.before-schema-3` | When upgrading earlier settings, Misha keeps a local copy of the database as it was before the upgrade, including the messages and actions listed above. |
+| `settings.db.before-schema-3`, `settings.db.before-schema-4` | When upgrading earlier settings, Misha keeps a local copy of the database as it was before the upgrade, including the messages and actions listed above. |
 | `files/` | Slack files the clone or a worker fetched, and files workers write for the clone to post. |
 | `clone/`, `work/` | The clone's working folder, and a worker's when its task has no repository. |
 | `workers/` | The worker server's state for every run of a worker or the clone: status, prompt, progress log and error output, plus any worktrees a run asked for. |

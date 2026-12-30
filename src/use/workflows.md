@@ -38,7 +38,7 @@ For this example, [save a workflow](/use/make-it-yours#workflows) for **General*
 
 If you want the team to get the update in a channel instead, make the request there with your marker, for example `:misha:`. A reply to a channel message goes in its thread. With approvals on, you decide separately whether to send that reply.
 
-You can [change the workflow](/reference/settings#workflows). For example, ask the worker to verify a development deployment after a merge where you've enabled **May merge**. Releases and deployments beyond development stay with you. The clone is told to start one only when your own message names the act and the environment. Short of production, a workflow can also say which act the clone carries out, in which environment and at whose request. Review and deployment rules are instructions, not checks the app enforces.
+You can [change the workflow](/reference/settings#workflows). For example, ask the worker to verify a development deployment after a merge where you've enabled **May merge**. Releases and deployments beyond development stay with you. The clone is told to start one only on your own word: a message of yours that names the act and the environment, or your go-ahead for one act the clone named to you with its environment. Short of production, a workflow can also hold your standing decision: which act the clone carries out, in which environment and at whose request. Naming a colleague there doesn't give them **Can start work**. Review and deployment rules are instructions, not checks the app enforces.
 
 <details>
 <summary>Follow a message through the app</summary>

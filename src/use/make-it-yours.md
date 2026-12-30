@@ -40,7 +40,7 @@ If a display name changes, update the entry. Misha may still know the person by 
 
 ### Our conversation {#conversation}
 
-**Start a fresh conversation** when the clone keeps bringing earlier exchanges into this project. It starts a new conversation in the selected AI app and removes the standing instructions and open work the clone had saved for the project. Your notes stay, as do Misha's record of earlier messages and the app's [old transcripts](/privacy#other-records).
+**Start a fresh conversation** when the clone keeps bringing earlier exchanges into this project. It starts a new conversation in the selected AI app and removes the standing instructions and the record of open work the clone had saved for the project. Running workers keep going. Your notes stay, as do Misha's record of earlier messages and the app's [old transcripts](/privacy#other-records).
 
 ## How I work
 
